@@ -6,3 +6,6 @@ packages/
 .vs/
 .idea/
 .nuget/
+*.code-workspace
+*.SdkResolver.*.Backup.tmp
+/publish/

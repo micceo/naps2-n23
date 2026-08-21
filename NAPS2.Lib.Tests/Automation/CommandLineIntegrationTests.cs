@@ -1162,6 +1162,8 @@ public class CommandLineIntegrationTests : ContextualTests
             {
                 Source = ScanSource.Feeder,
                 BitDepth = ConsoleBitDepth.Gray,
+                BlackWhiteThreshold = 500,
+                ThresholdMode = ConsoleThresholdMode.Software,
                 Dpi = 300,
                 PageSize = "a4",
                 Driver = "escl",
@@ -1175,6 +1177,8 @@ public class CommandLineIntegrationTests : ContextualTests
             Arg.Is<ScanOptions>(options =>
                 options.PaperSource == PaperSource.Feeder &&
                 options.BitDepth == BitDepth.Grayscale &&
+                options.BlackWhiteThreshold == 500 &&
+                options.BlackWhiteThresholdMode == BlackWhiteThresholdMode.Software &&
                 options.Dpi == 300 &&
                 options.PageSize == PageSize.A4 &&
                 options.Driver == Driver.Escl &&

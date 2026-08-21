@@ -92,6 +92,18 @@ public class AutomatedScanningOptions
     [Option("bitdepth", HelpText = "The bit depth (color/gray/bw) to use when scanning.")]
     public ConsoleBitDepth? BitDepth { get; set; }
 
+    [Option("threshold", HelpText = "The black and white threshold to use when scanning with --bitdepth bw," +
+                                    " in the range -1000 (more white) to 1000 (more black), default 0.")]
+    public int? BlackWhiteThreshold { get; set; }
+
+    [Option("thresholdmode", HelpText = "How --threshold is applied. \"native\" uses the scanner/driver's own" +
+                                        " threshold capability (only supported by the twain and wia drivers;" +
+                                        " falls back to software if unsupported). \"software\" always scans in" +
+                                        " grayscale and thresholds the image afterwards, which works with any" +
+                                        " driver but is slower and may reduce quality. \"auto\" (default) uses" +
+                                        " native if available, otherwise software.")]
+    public ConsoleThresholdMode? ThresholdMode { get; set; }
+
     #endregion
 
     #region Post-Processing Options

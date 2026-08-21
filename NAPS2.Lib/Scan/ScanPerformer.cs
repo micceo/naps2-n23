@@ -284,6 +284,8 @@ internal class ScanPerformer : IScanPerformer
             OcrParams = scanParams.OcrParams ?? OcrParams.Empty,
             Brightness = scanProfile.Brightness,
             Contrast = scanProfile.Contrast,
+            BlackWhiteThreshold = scanProfile.BlackWhiteThreshold,
+            BlackWhiteThresholdMode = scanProfile.BlackWhiteThresholdMode,
             Dpi = scanProfile.Resolution.Dpi,
             Quality = scanProfile.Quality,
             AutoDeskew = scanProfile.AutoDeskew,

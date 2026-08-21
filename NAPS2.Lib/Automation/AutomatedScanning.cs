@@ -826,6 +826,20 @@ internal class AutomatedScanning
                 _ => ScanBitDepth.C24Bit
             };
         }
+        if (_options.BlackWhiteThreshold != null)
+        {
+            profile.BlackWhiteThreshold = _options.BlackWhiteThreshold.Value;
+        }
+        if (_options.ThresholdMode != null)
+        {
+            profile.BlackWhiteThresholdMode = _options.ThresholdMode switch
+            {
+                ConsoleThresholdMode.Auto => BlackWhiteThresholdMode.Auto,
+                ConsoleThresholdMode.Native => BlackWhiteThresholdMode.Native,
+                ConsoleThresholdMode.Software => BlackWhiteThresholdMode.Software,
+                _ => BlackWhiteThresholdMode.Auto
+            };
+        }
         if (_options.Deskew)
         {
             profile.AutoDeskew = true;

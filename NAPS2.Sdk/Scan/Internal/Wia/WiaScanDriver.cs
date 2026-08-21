@@ -144,6 +144,10 @@ internal class WiaScanDriver : IScanDriver
 
     private class WiaScanContext
     {
+        // WIA_IPS_THRESHOLD (0x180F): not defined in the NAPS2.Wia WiaPropertyId set, but a standard WIA item
+        // property used for black-and-white/line-art thresholding.
+        private const int WIA_IPS_THRESHOLD = 6159;
+
         private readonly ScanningContext _scanningContext;
         private readonly ILogger _logger;
         private readonly ScanOptions _options;
@@ -431,7 +435,24 @@ internal class WiaScanDriver : IScanDriver
                     SafeSetProperty(item, WiaPropertyId.IPA_DATATYPE, 3);
                     break;
                 case BitDepth.BlackAndWhite:
-                    SafeSetProperty(item, WiaPropertyId.IPA_DATATYPE, 0);
+                    bool useNativeThreshold = _options.BlackWhiteThresholdMode != BlackWhiteThresholdMode.Software
+                                              && item.Properties.GetOrNull(WIA_IPS_THRESHOLD) != null;
+                    if (useNativeThreshold)
+                    {
+                        SafeSetProperty(item, WiaPropertyId.IPA_DATATYPE, 0);
+                        SafeSetPropertyRange(item, WIA_IPS_THRESHOLD, _options.BlackWhiteThreshold, -1000, 1000);
+                    }
+                    else
+                    {
+                        if (_options.BlackWhiteThresholdMode == BlackWhiteThresholdMode.Native)
+                        {
+                            _logger.LogWarning(
+                                "The scanner does not support a native black and white threshold; falling back " +
+                                "to software thresholding.");
+                        }
+                        // Scan in grayscale and let RemotePostProcessor apply BlackWhiteThreshold in software.
+                        SafeSetProperty(item, WiaPropertyId.IPA_DATATYPE, 2);
+                    }
                     break;
             }
 

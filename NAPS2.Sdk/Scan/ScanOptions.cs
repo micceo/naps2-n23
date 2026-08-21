@@ -41,7 +41,6 @@ public class ScanOptions
     /// </summary>
     public PageSize? PageSize { get; set; }
 
-    // TODO: Use this as threshold for B/W scans
     /// <summary>
     /// A brightness adjustment to be used for the scan, in the range -1000 (all black) to +1000 (all white).
     /// </summary>
@@ -51,6 +50,19 @@ public class ScanOptions
     /// A contrast adjustment to be used for the scan, in the range -1000 (no contrast) to +1000 (max contrast).
     /// </summary>
     public int Contrast { get; set; }
+
+    /// <summary>
+    /// The threshold used to convert a pixel to black or white when BitDepth is BlackAndWhite, in the range
+    /// -1000 (more white) to +1000 (more black).
+    /// </summary>
+    public int BlackWhiteThreshold { get; set; }
+
+    /// <summary>
+    /// Determines how BlackWhiteThreshold is applied. Defaults to Auto, which uses the scanner/driver's native
+    /// threshold capability if supported (currently Twain and Wia), otherwise scans in grayscale and thresholds
+    /// in software.
+    /// </summary>
+    public BlackWhiteThresholdMode BlackWhiteThresholdMode { get; set; }
 
     /// <summary>
     /// Options specific to the WIA driver.

@@ -378,8 +378,28 @@ internal class TwainScanRunner
                 source.Capabilities.ICapBitDepth.SetValue(8);
                 break;
             case BitDepth.BlackAndWhite:
-                source.Capabilities.ICapPixelType.SetValue(PixelType.BlackWhite);
-                source.Capabilities.ICapBitDepth.SetValue(1);
+                bool useNativeThreshold = _options.BlackWhiteThresholdMode != BlackWhiteThresholdMode.Software
+                                          && source.Capabilities.ICapThreshold.IsSupported;
+                if (useNativeThreshold)
+                {
+                    source.Capabilities.ICapPixelType.SetValue(PixelType.BlackWhite);
+                    source.Capabilities.ICapBitDepth.SetValue(1);
+                    // Conveniently, the range of values used in settings (-1000 to +1000) is the same range
+                    // TWAIN supports (same as for ICapBrightness/ICapContrast above).
+                    source.Capabilities.ICapThreshold.SetValue(_options.BlackWhiteThreshold);
+                }
+                else
+                {
+                    if (_options.BlackWhiteThresholdMode == BlackWhiteThresholdMode.Native)
+                    {
+                        _logger.LogWarning(
+                            "The scanner does not support a native black and white threshold; falling back to " +
+                            "software thresholding.");
+                    }
+                    // Scan in grayscale and let RemotePostProcessor apply BlackWhiteThreshold in software.
+                    source.Capabilities.ICapPixelType.SetValue(PixelType.Gray);
+                    source.Capabilities.ICapBitDepth.SetValue(8);
+                }
                 break;
         }
 

@@ -77,6 +77,17 @@ public class ScanProfile
 
     public ScanBitDepth BitDepth { get; set; }
 
+    /// <summary>
+    /// The threshold used to convert a pixel to black or white when BitDepth is BlackWhite, in the range
+    /// -1000 (more white) to +1000 (more black).
+    /// </summary>
+    public int BlackWhiteThreshold { get; set; }
+
+    /// <summary>
+    /// Determines how BlackWhiteThreshold is applied. See NAPS2.Scan.BlackWhiteThresholdMode.
+    /// </summary>
+    public BlackWhiteThresholdMode BlackWhiteThresholdMode { get; set; }
+
     public ScanHorizontalAlign PageAlign { get; set; }
 
     public ScanPageSize PageSize { get; set; }

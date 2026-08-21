@@ -66,7 +66,7 @@ internal class RemotePostProcessor : IRemotePostProcessor
         if (!options.UseNativeUI && options.BitDepth == BitDepth.BlackAndWhite)
         {
             // Ensure we actually have a black & white image (this is a no-op if we already do)
-            original = original.PerformTransform(new BlackWhiteTransform(-options.Brightness));
+            original = original.PerformTransform(new BlackWhiteTransform(options.BlackWhiteThreshold));
         }
 
         var scaled = original;

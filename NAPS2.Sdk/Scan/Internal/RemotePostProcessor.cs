@@ -63,6 +63,17 @@ internal class RemotePostProcessor : IRemotePostProcessor
 
     private IMemoryImage DoInitialTransforms(IMemoryImage original, ScanOptions options)
     {
+        // Scale before thresholding to black & white (rather than after) so that scanning at a higher resolution
+        // and scaling down acts as oversampling: the downscale step can blend/antialias the source pixels, and
+        // then the threshold is applied once at the final target resolution instead of on the raw high-res data.
+        // Thresholding first would just binarize at full resolution and let the scale step re-blend black/white
+        // pixels into gray, leaving a grayscale (not black & white) result.
+        if (!options.UseNativeUI && options.ScaleRatio > 1)
+        {
+            var scaleFactor = 1.0 / options.ScaleRatio;
+            original = original.PerformTransform(new ScaleTransform(scaleFactor));
+        }
+
         if (!options.UseNativeUI && options.BitDepth == BitDepth.BlackAndWhite)
         {
             // Ensure we actually have a black & white image (this is a no-op if we already do)
@@ -70,12 +81,6 @@ internal class RemotePostProcessor : IRemotePostProcessor
         }
 
         var scaled = original;
-        if (!options.UseNativeUI && options.ScaleRatio > 1)
-        {
-            var scaleFactor = 1.0 / options.ScaleRatio;
-            scaled = scaled.PerformTransform(new ScaleTransform(scaleFactor));
-        }
-
         if (!options.UseNativeUI && (options.StretchToPageSize || options.CropToPageSize))
         {
             scaled = CropAndStretch(original, options, scaled);

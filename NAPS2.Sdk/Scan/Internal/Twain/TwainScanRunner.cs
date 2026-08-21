@@ -408,6 +408,17 @@ internal class TwainScanRunner
         float pageHeight = _options.PageSize.HeightInThousandthsOfAnInch / 1000.0f;
         var pageMaxWidthFixed = source.Capabilities.ICapPhysicalWidth.GetCurrent();
         float pageMaxWidth = pageMaxWidthFixed.Whole + (pageMaxWidthFixed.Fraction / (float) UInt16.MaxValue);
+        var pageMaxHeightFixed = source.Capabilities.ICapPhysicalHeight.GetCurrent();
+        float pageMaxHeight = pageMaxHeightFixed.Whole + (pageMaxHeightFixed.Fraction / (float) UInt16.MaxValue);
+
+        // Unlike the WIA driver, TWAIN doesn't clamp an out-of-range frame for us - it can instead fail with an
+        // opaque error (or return corrupt image data) partway through the transfer. Fail fast with a clear message.
+        if (pageWidth > pageMaxWidth + 0.01f || pageHeight > pageMaxHeight + 0.01f)
+        {
+            throw new DeviceException(
+                $"The requested page size ({pageWidth:0.00}x{pageHeight:0.00} in) is larger than the scanner's " +
+                $"physical scan area ({pageMaxWidth:0.00}x{pageMaxHeight:0.00} in). Use a smaller --pagesize.");
+        }
 
         float horizontalOffset = 0.0f;
         if (_options.PageAlign == HorizontalAlign.Center)

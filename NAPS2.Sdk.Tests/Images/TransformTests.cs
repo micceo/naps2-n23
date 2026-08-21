@@ -311,6 +311,22 @@ public class TransformTests : ContextualTests
     }
 
     [Fact]
+    public void Scale50PercentPreservesPhysicalSize()
+    {
+        var original = LoadImage(ImageResources.dog);
+        original.SetResolution(300, 300);
+        var originalPhysicalWidth = original.Width / original.HorizontalResolution;
+        var originalPhysicalHeight = original.Height / original.VerticalResolution;
+
+        var transformed = original.PerformTransform(new ScaleTransform(0.5));
+
+        var transformedPhysicalWidth = transformed.Width / transformed.HorizontalResolution;
+        var transformedPhysicalHeight = transformed.Height / transformed.VerticalResolution;
+        Assert.Equal(originalPhysicalWidth, transformedPhysicalWidth, 2);
+        Assert.Equal(originalPhysicalHeight, transformedPhysicalHeight, 2);
+    }
+
+    [Fact]
     public void Scale50PercentWithAlpha()
     {
         var original = LoadImage(ImageResources.dog_alpha);

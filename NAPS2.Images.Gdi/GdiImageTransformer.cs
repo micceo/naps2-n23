@@ -79,9 +79,10 @@ internal class GdiImageTransformer : AbstractImageTransformer<GdiImage>
             srcH++;
         }
         g.DrawImage(image.Bitmap, destRect, 0, 0, srcW, srcH, GraphicsUnit.Pixel, imageAttrs);
+        // Adjust resolution so the physical (inch) size of the image is preserved after the pixel dimensions change
         result.SetResolution(
-            image.HorizontalResolution * image.Width / transform.Width,
-            image.VerticalResolution * image.Height / transform.Height);
+            image.HorizontalResolution * transform.Width / image.Width,
+            image.VerticalResolution * transform.Height / image.Height);
         image.Dispose();
         return new GdiImage(result);
     }

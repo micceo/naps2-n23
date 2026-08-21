@@ -104,6 +104,56 @@ public class AutomatedScanningOptions
                                         " native if available, otherwise software.")]
     public ConsoleThresholdMode? ThresholdMode { get; set; }
 
+    [Option("brightness", HelpText = "A brightness adjustment to use when scanning, in the range -1000 (all" +
+                                     " black) to +1000 (all white).")]
+    public int? Brightness { get; set; }
+
+    [Option("contrast", HelpText = "A contrast adjustment to use when scanning, in the range -1000 (no" +
+                                   " contrast) to +1000 (max contrast).")]
+    public int? Contrast { get; set; }
+
+    [Option("brightnesscontrastafterscan", HelpText = "Apply --brightness/--contrast as a post-processing step" +
+                                                       " after scanning instead of during the scan itself.")]
+    public bool BrightnessContrastAfterScan { get; set; }
+
+    [Option("scale", HelpText = "Shrinks the scanned image's resolution by the given factor (x1/x2/x4/x8) to" +
+                                " reduce file size. The physical page size (--pagesize) is unchanged; only the" +
+                                " pixel density (effective DPI) is reduced.")]
+    public ConsoleScale? Scale { get; set; }
+
+    [Option("align", HelpText = "The horizontal alignment of the page within the scan area (left/center/right).")]
+    public ScanHorizontalAlign? Align { get; set; }
+
+    [Option("quality", HelpText = "The quality (0-100, default 75) used to internally encode the scanned image" +
+                                  " before further processing. Distinct from --jpegquality, which only affects" +
+                                  " the final output file.")]
+    public int? Quality { get; set; }
+
+    [Option("maxquality", HelpText = "Scan at the highest quality supported by the scanner. Results in larger" +
+                                     " files.")]
+    public bool MaxQuality { get; set; }
+
+    [Option("excludeblankpages", HelpText = "Automatically detect and exclude blank pages.")]
+    public bool ExcludeBlankPages { get; set; }
+
+    [Option("blankpagewhitethreshold", HelpText = "How white a pixel needs to be to count as blank for" +
+                                                   " --excludeblankpages (0-100, default 70). Higher values" +
+                                                   " require the pixel to be closer to pure white.")]
+    public int? BlankPageWhiteThreshold { get; set; }
+
+    [Option("blankpagecoveragethreshold", HelpText = "How much of the page can be covered by non-white pixels" +
+                                                      " and still count as blank for --excludeblankpages" +
+                                                      " (0-100, default 15).")]
+    public int? BlankPageCoverageThreshold { get; set; }
+
+    [Option("wiaoffsetwidth", HelpText = "Offset the scan area width based on the page alignment. Only" +
+                                         " applicable to the wia driver.")]
+    public bool WiaOffsetWidth { get; set; }
+
+    [Option("twainprogress", HelpText = "Show the native TWAIN progress UI while scanning. Only applicable to" +
+                                        " the twain driver.")]
+    public bool TwainProgress { get; set; }
+
     #endregion
 
     #region Post-Processing Options
@@ -113,6 +163,15 @@ public class AutomatedScanningOptions
 
     [Option("rotate", HelpText = "Rotates pages clockwise by the specified number of degrees.")]
     public double? RotateDegrees { get; set; }
+
+    [Option("forcepagesize", HelpText = "Stretch the scanned image to match --pagesize.")]
+    public bool ForcePageSize { get; set; }
+
+    [Option("croptopagesize", HelpText = "Crop the scanned image to match --pagesize.")]
+    public bool ForcePageSizeCrop { get; set; }
+
+    [Option("flipduplexpages", HelpText = "Flip the back side of duplex-scanned pages.")]
+    public bool FlipDuplexedPages { get; set; }
 
     #endregion
 

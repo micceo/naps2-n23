@@ -53,9 +53,10 @@ internal class WpfImageTransformer : AbstractImageTransformer<WpfImage>
         newImage.LogicalPixelFormat = image.LogicalPixelFormat == ImagePixelFormat.BW1
             ? ImagePixelFormat.Gray8
             : image.LogicalPixelFormat;
+        // Adjust resolution so the physical (inch) size of the image is preserved after the pixel dimensions change
         newImage.SetResolution(
-            image.HorizontalResolution * image.Width / transform.Width,
-            image.VerticalResolution * image.Height / transform.Height);
+            image.HorizontalResolution * transform.Width / image.Width,
+            image.VerticalResolution * transform.Height / image.Height);
         image.Dispose();
         return newImage;
     }

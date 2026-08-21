@@ -45,13 +45,20 @@ internal class ImageSharpImageTransformer : AbstractImageTransformer<ImageSharpI
 
     protected override ImageSharpImage PerformTransform(ImageSharpImage image, ResizeTransform transform)
     {
+        // Capture the pre-resize dimensions/resolution - Mutate below changes image.Width/Height in place, so
+        // reading them afterwards would no longer reflect the original size.
+        var oldWidth = image.Width;
+        var oldHeight = image.Height;
+        var oldHorizontalResolution = image.HorizontalResolution;
+        var oldVerticalResolution = image.VerticalResolution;
         image.Image.Mutate(x => x.Resize(transform.Width, transform.Height));
         image.LogicalPixelFormat = image.LogicalPixelFormat == ImagePixelFormat.BW1
             ? ImagePixelFormat.Gray8
             : image.LogicalPixelFormat;
+        // Adjust resolution so the physical (inch) size of the image is preserved after the pixel dimensions change
         image.SetResolution(
-            image.HorizontalResolution * image.Width / transform.Width,
-            image.VerticalResolution * image.Height / transform.Height);
+            oldHorizontalResolution * transform.Width / oldWidth,
+            oldVerticalResolution * transform.Height / oldHeight);
         return image;
     }
 

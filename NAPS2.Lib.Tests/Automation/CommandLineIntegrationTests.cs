@@ -1169,7 +1169,22 @@ public class CommandLineIntegrationTests : ContextualTests
                 Driver = "escl",
                 Device = "name1",
                 OutputPath = $"{FolderPath}/test.jpg",
-                Verbose = true
+                Verbose = true,
+                Brightness = 100,
+                Contrast = -100,
+                BrightnessContrastAfterScan = true,
+                Scale = ConsoleScale.X2,
+                Align = ScanHorizontalAlign.Center,
+                Quality = 50,
+                MaxQuality = true,
+                ExcludeBlankPages = true,
+                BlankPageWhiteThreshold = 60,
+                BlankPageCoverageThreshold = 10,
+                WiaOffsetWidth = true,
+                TwainProgress = true,
+                ForcePageSize = true,
+                ForcePageSizeCrop = true,
+                FlipDuplexedPages = true
             },
             scanDriverFactoryMock);
 
@@ -1182,7 +1197,22 @@ public class CommandLineIntegrationTests : ContextualTests
                 options.Dpi == 300 &&
                 options.PageSize == PageSize.A4 &&
                 options.Driver == Driver.Escl &&
-                options.Device.Name == "test_name1"),
+                options.Device.Name == "test_name1" &&
+                options.Brightness == 100 &&
+                options.Contrast == -100 &&
+                options.BrightnessContrastAfterScan &&
+                options.ScaleRatio == 2 &&
+                options.PageAlign == HorizontalAlign.Center &&
+                options.Quality == 50 &&
+                options.MaxQuality &&
+                options.ExcludeBlankPages &&
+                options.BlankPageWhiteThreshold == 60 &&
+                options.BlankPageCoverageThreshold == 10 &&
+                options.WiaOptions.OffsetWidth &&
+                options.TwainOptions.ShowProgress &&
+                options.StretchToPageSize &&
+                options.CropToPageSize &&
+                options.FlipDuplexedPages),
             Arg.Any<CancellationToken>(),
             Arg.Any<IScanEvents>(),
             Arg.Any<Action<IMemoryImage>>());

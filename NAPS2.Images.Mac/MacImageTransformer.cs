@@ -42,9 +42,10 @@ internal class MacImageTransformer : AbstractImageTransformer<MacImage>
     protected override MacImage PerformTransform(MacImage image, ResizeTransform transform)
     {
         var newImage = (MacImage) ImageContext.Create(transform.Width, transform.Height, GetDrawingPixelFormat(image));
+        // Adjust resolution so the physical (inch) size of the image is preserved after the pixel dimensions change
         newImage.SetResolution(
-            image.HorizontalResolution * image.Width / transform.Width,
-            image.VerticalResolution * image.Height / transform.Height);
+            image.HorizontalResolution * transform.Width / image.Width,
+            image.VerticalResolution * transform.Height / image.Height);
         using CGBitmapContext c = MacBitmapHelper.CreateContext(newImage);
         CGRect rect = new CGRect(0, 0, transform.Width, transform.Height);
         // TODO: This changes the image size to match the original which we probably don't want.

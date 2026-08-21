@@ -848,6 +848,73 @@ internal class AutomatedScanning
         {
             profile.RotateDegrees = _options.RotateDegrees.Value;
         }
+        if (_options.ForcePageSize)
+        {
+            profile.ForcePageSize = true;
+        }
+        if (_options.ForcePageSizeCrop)
+        {
+            profile.ForcePageSizeCrop = true;
+        }
+        if (_options.FlipDuplexedPages)
+        {
+            profile.FlipDuplexedPages = true;
+        }
+        if (_options.Brightness != null)
+        {
+            profile.Brightness = _options.Brightness.Value;
+        }
+        if (_options.Contrast != null)
+        {
+            profile.Contrast = _options.Contrast.Value;
+        }
+        if (_options.BrightnessContrastAfterScan)
+        {
+            profile.BrightnessContrastAfterScan = true;
+        }
+        if (_options.Scale != null)
+        {
+            profile.AfterScanScale = _options.Scale switch
+            {
+                ConsoleScale.X1 => ScanScale.OneToOne,
+                ConsoleScale.X2 => ScanScale.OneToTwo,
+                ConsoleScale.X4 => ScanScale.OneToFour,
+                ConsoleScale.X8 => ScanScale.OneToEight,
+                _ => ScanScale.OneToOne
+            };
+        }
+        if (_options.Align != null)
+        {
+            profile.PageAlign = _options.Align.Value;
+        }
+        if (_options.Quality != null)
+        {
+            profile.Quality = _options.Quality.Value;
+        }
+        if (_options.MaxQuality)
+        {
+            profile.MaxQuality = true;
+        }
+        if (_options.ExcludeBlankPages)
+        {
+            profile.ExcludeBlankPages = true;
+        }
+        if (_options.BlankPageWhiteThreshold != null)
+        {
+            profile.BlankPageWhiteThreshold = _options.BlankPageWhiteThreshold.Value;
+        }
+        if (_options.BlankPageCoverageThreshold != null)
+        {
+            profile.BlankPageCoverageThreshold = _options.BlankPageCoverageThreshold.Value;
+        }
+        if (_options.WiaOffsetWidth)
+        {
+            profile.WiaOffsetWidth = true;
+        }
+        if (_options.TwainProgress)
+        {
+            profile.TwainProgress = true;
+        }
 
         if (!string.IsNullOrEmpty(_options.Device))
         {

@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: naps2\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2016-04-19 21:51+0000\n"
-"PO-Revision-Date: 2026-07-18 19:02\n"
+"PO-Revision-Date: 2026-11-19 01:21\n"
 "Last-Translator: \n"
 "Language-Team: Bengali\n"
 "Language: bn\n"
@@ -72,6 +72,30 @@ msgstr "উন্নত"
 msgid "Advanced Profile Settings"
 msgstr "উন্নত প্রোফাইল সেটিংস"
 
+#: UiStrings.resx$AlignBottom$Message
+msgid "Align Bottom"
+msgstr ""
+
+#: UiStrings.resx$AlignCenter$Message
+msgid "Align Center"
+msgstr ""
+
+#: UiStrings.resx$AlignLeft$Message
+msgid "Align Left"
+msgstr ""
+
+#: UiStrings.resx$AlignMiddle$Message
+msgid "Align Middle"
+msgstr ""
+
+#: UiStrings.resx$AlignRight$Message
+msgid "Align Right"
+msgstr ""
+
+#: UiStrings.resx$AlignTop$Message
+msgid "Align Top"
+msgstr ""
+
 #: MiscResources.resx$AllCount$Message
 msgid "All ({0})"
 msgstr "সব ({0})"
@@ -108,9 +132,17 @@ msgstr "ফর্ম পূরণের অনুমতি দিন"
 msgid "Allow Full Quality Printing"
 msgstr "ফুল কোয়ালিটি প্রিন্টিং-এর অনুমতি দিন"
 
+#: UiStrings.resx$AllowJbig2Compression$Message
+msgid "Allow JBIG2 compression"
+msgstr ""
+
 #: UiStrings.resx$AllowPrinting$Message
 msgid "Allow Printing"
 msgstr "প্রিন্টিং-এর অনুমতি দিন"
+
+#: UiStrings.resx$AltKey$Message
+msgid "Alt"
+msgstr ""
 
 #: UiStrings.resx$AltDeinterleave$Message
 msgid "Alternate Deinterleave"
@@ -129,9 +161,9 @@ msgstr "সবসময় জিজ্ঞেস করুন"
 msgid "Always Prompt"
 msgstr "সবসময় প্রম্পট করুন"
 
-#: MiscResources.resx$PdfImportComponentNeeded$Message
-msgid "An additional component is needed to import this PDF file. Would you like to download it now?"
-msgstr "এই PDF ফাইলটি আমদানি করতে একটি অতিরিক্ত উপাদান প্রয়োজন। আপনি কি এখনই এটি ডাউনলোড করতে চান?"
+#: UiStrings.resx$AlwaysShowPreview$Message
+msgid "Always show preview"
+msgstr ""
 
 #: SdkResources.resx$OcrError$Message
 msgid "An error occurred running OCR."
@@ -178,13 +210,13 @@ msgstr "ব্যাচ স্ক্যানের সময় একটি �
 msgid "An update is available."
 msgstr "একটি আপডেট পাওয়া যাচ্ছে."
 
-#: MiscResources.resx$OcrUpdateAvailable$Message
-msgid "An update to OCR is available."
-msgstr "OCR-এর একটি আপডেট পাওয়া যাচ্ছে."
-
 #: UiStrings.resx$AppleDriver$Message
 msgid "Apple Driver"
 msgstr "Apple ড্রাইভার"
+
+#: UiStrings.resx$AppleImplLabel$Message
+msgid "Apple Driver Implementation:"
+msgstr ""
 
 #: SettingsResources.resx$EmailProviderType_AppleMail$Message
 msgid "Apple Mail"
@@ -222,10 +254,6 @@ msgstr "আপনি কি নিশ্চিত \"{0}\" টি প্রোফ
 msgid "Are you sure you want to delete {0} item(s)?"
 msgstr "আপনি কি নিশ্চিত যে আপনি \"{0}\"টি জিনিসকে অবলুপ্ত করতে চান?"
 
-#: MiscResources.resx$ConfirmDeleteMultipleProfiles$Message
-msgid "Are you sure you want to delete {0} profiles?"
-msgstr "আপনি কি নিশ্চিত যে আপনি \"{0}\"টি প্রোফাইলকে অবলুপ্ত করতে চান?"
-
 #: UiStrings.resx$ConfirmDeleteSharedDevice$Message
 msgid "Are you sure you want to stop sharing {0}?"
 msgstr "আপনি কি নিশ্চিত যে আপনি {0} শেয়ার করা বন্ধ করতে চান?"
@@ -258,6 +286,14 @@ msgstr "স্বয়ংক্রিয়"
 #: UiStrings.resx$AutoSaveSettingsFormTitle$Message
 msgid "Auto Save Settings"
 msgstr "স্বয়ংক্রিয় সংরক্ষণ সেটিংস"
+
+#: UiStrings.resx$AutoCrop$Message
+msgid "Auto-Crop"
+msgstr ""
+
+#: UiStrings.resx$AutoCropScannedPages$Message
+msgid "Auto-crop scanned pages"
+msgstr ""
 
 #: UiStrings.resx$AutoIncrementing1Digit$Message
 msgid "Auto-incrementing number (1 digits)"
@@ -325,6 +361,10 @@ msgstr "সাদা-কালো"
 msgid "Blank Pages"
 msgstr "খালি পৃষ্ঠা"
 
+#: SettingsResources.resx$DockStyle_Bottom$Message
+msgid "Bottom"
+msgstr ""
+
 #: UiStrings.resx$BrightnessContrast$Message
 msgid "Brightness / Contrast"
 msgstr "উজ্জ্বলতা / বৈপরীত্য"
@@ -332,6 +372,10 @@ msgstr "উজ্জ্বলতা / বৈপরীত্য"
 #: UiStrings.resx$BrightnessLabel$Message
 msgid "Brightness:"
 msgstr "উজ্জ্বলতা:"
+
+#: UiStrings.resx$ButtonsLabel$Message
+msgid "Buttons:"
+msgstr ""
 
 #: SettingsResources.resx$TiffComp_Ccitt4$Message
 msgid "CCITT4"
@@ -395,6 +439,10 @@ msgstr "সবকিছু অপসারন করুন"
 msgid "Clear images after saving"
 msgstr "সংরক্ষণের পর চিত্রসমূহ অপসারন করুন"
 
+#: UiStrings.resx$SplitHelp$Message
+msgid "Click the buttons or use the arrow keys to change the split orientation."
+msgstr ""
+
 #: MiscResources.resx$Close$Message
 msgid "Close"
 msgstr "বন্ধ করুন"
@@ -411,6 +459,10 @@ msgstr "স্ক্যানিং ডিভাইসের সাথে যো
 msgid "Compatibility"
 msgstr "উপযোগিতা (Compatibility)"
 
+#: UiStrings.resx$Compress$Message
+msgid "Compress"
+msgstr ""
+
 #: UiStrings.resx$CompressionLabel$Message
 msgid "Compression:"
 msgstr "সংকোচন:"
@@ -419,9 +471,17 @@ msgstr "সংকোচন:"
 msgid "Connect"
 msgstr "সংযোগ করুন"
 
+#: UiStrings.resx$Connecting$Message
+msgid "Connecting..."
+msgstr ""
+
 #: UiStrings.resx$ConnectionError$Message
 msgid "Connection error."
 msgstr "সংযোগ ত্রুটি."
+
+#: UiStrings.resx$ConnectionTimedOut$Message
+msgid "Connection timed out."
+msgstr ""
 
 #: UiStrings.resx$ContrastLabel$Message
 msgid "Contrast:"
@@ -455,6 +515,10 @@ msgstr "পার্শ্ব ছাঁটাই"
 msgid "Crop to page size"
 msgstr "পৃষ্ঠার আকারে ছাঁটাই"
 
+#: UiStrings.resx$ControlKey$Message
+msgid "Ctrl"
+msgstr ""
+
 #: MiscResources.resx$CustomPageSizeFormat$Message
 msgid "Custom ({0}x{1} {2})"
 msgstr "নিজের মতো ({0}x{1} {2})"
@@ -480,6 +544,10 @@ msgstr ""
 msgid "Custom..."
 msgstr ""
 
+#: UiStrings.resx$CustomizeToolbar$Message
+msgid "Customize Toolbar"
+msgstr ""
+
 #: SettingsResources.resx$Theme_Dark$Message
 msgid "Dark"
 msgstr ""
@@ -488,6 +556,7 @@ msgstr ""
 msgid "Day (01-31)"
 msgstr ""
 
+#: SettingsResources.resx$AppleImpl_Default$Message
 #: SettingsResources.resx$PdfCompat_Default$Message
 #: SettingsResources.resx$Theme_Default$Message
 #: SettingsResources.resx$TwainImpl_Default$Message
@@ -533,6 +602,10 @@ msgstr ""
 msgid "Dimensions"
 msgstr ""
 
+#: UiStrings.resx$DimensionsLabel$Message
+msgid "Dimensions:"
+msgstr ""
+
 #: UiStrings.resx$DisplayNameLabel$Message
 msgid "Display name:"
 msgstr ""
@@ -558,10 +631,6 @@ msgstr ""
 msgid "Download Error"
 msgstr ""
 
-#: MiscResources.resx$DownloadNeeded$Message
-msgid "Download Needed"
-msgstr ""
-
 #: UiStrings.resx$DownloadProgressFormTitle$Message
 msgid "Download Progress"
 msgstr ""
@@ -576,14 +645,6 @@ msgstr ""
 
 #: UiStrings.resx$EsclDriver$Message
 msgid "ESCL Driver"
-msgstr ""
-
-#: UiStrings.resx$EsclNetworkDriver$Message
-msgid "ESCL Network Driver"
-msgstr ""
-
-#: UiStrings.resx$EsclUsbDriver$Message
-msgid "ESCL USB Driver"
 msgstr ""
 
 #: UiStrings.resx$Edit$Message
@@ -625,7 +686,6 @@ msgid "Email Selected as PDF"
 msgstr ""
 
 #: UiStrings.resx$EmailSettings$Message
-#: UiStrings.resx$EmailSettingsFormTitle$Message
 msgid "Email Settings"
 msgstr ""
 
@@ -645,10 +705,6 @@ msgstr ""
 msgid "Encryption"
 msgstr ""
 
-#: MiscResources.resx$FileTypeEmf$Message
-msgid "Enhanced Windows MetaFile (*.emf)"
-msgstr ""
-
 #: MiscResources.resx$Error$Message
 #: UiStrings.resx$ErrorFormTitle$Message
 msgid "Error"
@@ -661,10 +717,6 @@ msgstr ""
 #: MiscResources.resx$EstimatedDownloadSize$Message
 #: UiStrings.resx$EstimatedDownloadSize$Message
 msgid "Estimated download size: {0} MB"
-msgstr ""
-
-#: MiscResources.resx$FileTypeExif$Message
-msgid "Exchangeable Image File (*.exif)"
 msgstr ""
 
 #: UiStrings.resx$ExcludeBlankPages$Message
@@ -687,7 +739,11 @@ msgstr ""
 msgid "File Path:"
 msgstr ""
 
-#: UiStrings.resx$OcrPreProcessing$Message
+#: SettingsResources.resx$AppleImpl_FileTransfer$Message
+msgid "File Transfer"
+msgstr ""
+
+#: UiStrings.resx$FixWhiteBalanceAndRemoveNoise$Message
 msgid "Fix white balance and remove noise"
 msgstr ""
 
@@ -707,8 +763,8 @@ msgstr ""
 msgid "For high JPEG qualities (80+), also increase Image Quality in your profile for best results."
 msgstr ""
 
-#: MiscResources.resx$FileTypeGif$Message
-msgid "GIF File (*.gif)"
+#: UiStrings.resx$GeneralSettings$Message
+msgid "General Settings"
 msgstr ""
 
 #: UiStrings.resx$GetMoreLanguages$Message
@@ -725,6 +781,10 @@ msgstr ""
 
 #: SettingsResources.resx$BitDepth_8Grayscale$Message
 msgid "Grayscale"
+msgstr ""
+
+#: UiStrings.resx$Help$Message
+msgid "Help"
 msgstr ""
 
 #: UiStrings.resx$HorizontalAlignLabel$Message
@@ -760,7 +820,6 @@ msgid "Image Quality"
 msgstr ""
 
 #: UiStrings.resx$ImageSettings$Message
-#: UiStrings.resx$ImageSettingsFormTitle$Message
 msgid "Image Settings"
 msgstr ""
 
@@ -788,22 +847,6 @@ msgstr ""
 msgid "Install {0}"
 msgstr ""
 
-#: MiscResources.resx$InstallComplete$Message
-msgid "Installation Complete"
-msgstr ""
-
-#: MiscResources.resx$InstallFailedTitle$Message
-msgid "Installation Failed"
-msgstr ""
-
-#: MiscResources.resx$InstallCompletePromptRestart$Message
-msgid "Installation complete. Do you want to restart NAPS2 now?"
-msgstr ""
-
-#: MiscResources.resx$InstallFailed$Message
-msgid "Installation failed."
-msgstr ""
-
 #: UiStrings.resx$Interface$Message
 msgid "Interface"
 msgstr ""
@@ -814,6 +857,10 @@ msgstr ""
 
 #: MiscResources.resx$FileTypeJpeg$Message
 msgid "JPEG File (*.jpg, *.jpeg)"
+msgstr ""
+
+#: UiStrings.resx$JpegQualityLabel$Message
+msgid "JPEG quality:"
 msgstr ""
 
 #: MiscResources.resx$FileTypeJp2$Message
@@ -829,7 +876,6 @@ msgid "Keep images across sessions"
 msgstr ""
 
 #: UiStrings.resx$KeyboardShortcuts$Message
-#: UiStrings.resx$KeyboardShortcutsFormTitle$Message
 msgid "Keyboard Shortcuts"
 msgstr ""
 
@@ -849,6 +895,7 @@ msgstr ""
 msgid "Leave a Review"
 msgstr ""
 
+#: SettingsResources.resx$DockStyle_Left$Message
 #: SettingsResources.resx$HorizontalAlign_Left$Message
 msgid "Left"
 msgstr ""
@@ -873,6 +920,15 @@ msgstr ""
 msgid "Make PDFs searchable using OCR"
 msgstr ""
 
+#: UiStrings.resx$ManualDuplex$Message
+#: UiStrings.resx$ManualDuplexFormTitle$Message
+msgid "Manual Duplex"
+msgstr ""
+
+#: UiStrings.resx$ManualDuplexPreview$Message
+msgid "Manual Duplex (preview)"
+msgstr ""
+
 #: UiStrings.resx$ManualIp$Message
 #: UiStrings.resx$ManualIpFormTitle$Message
 msgid "Manual IP"
@@ -882,6 +938,7 @@ msgstr ""
 msgid "Maximum quality (large files)"
 msgstr ""
 
+#: SettingsResources.resx$AppleImpl_MemoryTransfer$Message
 #: SettingsResources.resx$TwainImpl_MemXfer$Message
 msgid "Memory Transfer"
 msgstr ""
@@ -894,6 +951,10 @@ msgstr ""
 msgid "Minute (00-59)"
 msgstr ""
 
+#: UiStrings.resx$MissingFileExtension$Message
+msgid "Missing file extension (e.g. \".pdf\")"
+msgstr ""
+
 #: UiStrings.resx$Month2Digit$Message
 msgid "Month (01-12)"
 msgstr ""
@@ -902,12 +963,35 @@ msgstr ""
 msgid "More info"
 msgstr ""
 
+#: UiStrings.resx$CropHelp$Message
+msgid "Mouse:\n"
+"Click and drag to move the crop handles.\n"
+"Or click and drag to draw the full area.\n\n"
+"Keyboard:\n"
+"Arrow keys move the bottom-right crop handle.\n"
+"Hold \"{0}\" to move the top-left handle instead.\n"
+"Hold \"{1}\" to move the whole selection at once.\n"
+"Hold \"{2}\" to move faster."
+msgstr ""
+
+#: UiStrings.resx$CombineHelp$Message
+msgid "Mouse:\n"
+"Click the buttons to change the combine orientation and alignment.\n\n"
+"Keyboard:\n"
+"Arrow keys change the combine orientation.\n"
+"Hold \"Shift\" to change the alignment instead (if the images aren't the same size)."
+msgstr ""
+
 #: UiStrings.resx$MoveDown$Message
 msgid "Move Down"
 msgstr ""
 
 #: UiStrings.resx$MoveUp$Message
 msgid "Move Up"
+msgstr ""
+
+#: UiStrings.resx$MoveUpDown$Message
+msgid "Move Up/Down"
 msgstr ""
 
 #: UiStrings.resx$OcrMultiLangFormTitle$Message
@@ -1096,7 +1180,6 @@ msgid "PDF Document (*.pdf)"
 msgstr ""
 
 #: UiStrings.resx$PdfSettings$Message
-#: UiStrings.resx$PdfSettingsFormTitle$Message
 msgid "PDF Settings"
 msgstr ""
 
@@ -1128,6 +1211,10 @@ msgstr ""
 msgid "Page size:"
 msgstr ""
 
+#: UiStrings.resx$PagesReordered$Message
+msgid "Pages reordered."
+msgstr ""
+
 #: UiStrings.resx$PaperSourceLabel$Message
 msgid "Paper source:"
 msgstr ""
@@ -1140,6 +1227,10 @@ msgstr ""
 msgid "Paste"
 msgstr ""
 
+#: UiStrings.resx$PixelDimensionsLabel$Message
+msgid "Pixel dimensions:"
+msgstr ""
+
 #: UiStrings.resx$Placeholders$Message
 #: UiStrings.resx$PlaceholdersFormTitle$Message
 msgid "Placeholders"
@@ -1147,6 +1238,10 @@ msgstr ""
 
 #: UiStrings.resx$Port$Message
 msgid "Port"
+msgstr ""
+
+#: UiStrings.resx$PositionLabel$Message
+msgid "Position:"
 msgstr ""
 
 #: UiStrings.resx$PostProcessing$Message
@@ -1161,6 +1256,7 @@ msgstr ""
 msgid "Press Start when ready."
 msgstr ""
 
+#: UiStrings.resx$Preview$Message
 #: UiStrings.resx$PreviewFormTitle$Message
 msgid "Preview"
 msgstr ""
@@ -1189,6 +1285,10 @@ msgstr ""
 #: UiStrings.resx$Profiles$Message
 #: UiStrings.resx$ProfilesFormTitle$Message
 msgid "Profiles"
+msgstr ""
+
+#: UiStrings.resx$ProfilesToolbar$Message
+msgid "Profiles toolbar"
 msgstr ""
 
 #: SettingsResources.resx$SaveButtonDefaultAction_PromptIfSelected$Message
@@ -1247,12 +1347,20 @@ msgstr ""
 msgid "Reset Image"
 msgstr ""
 
+#: UiStrings.resx$ResolutionDpiLabel$Message
+msgid "Resolution (dpi):"
+msgstr ""
+
 #: UiStrings.resx$ResolutionLabel$Message
 msgid "Resolution:"
 msgstr ""
 
 #: UiStrings.resx$RestoreDefaults$Message
 msgid "Restore Defaults"
+msgstr ""
+
+#: UiStrings.resx$Retry$Message
+msgid "Retry"
 msgstr ""
 
 #: UiStrings.resx$Reverse$Message
@@ -1267,10 +1375,15 @@ msgstr ""
 msgid "Reverse Selected"
 msgstr ""
 
+#: UiStrings.resx$ReverseBackSides$Message
+msgid "Reverse back sides"
+msgstr ""
+
 #: UiStrings.resx$Revert$Message
 msgid "Revert"
 msgstr ""
 
+#: SettingsResources.resx$DockStyle_Right$Message
 #: SettingsResources.resx$HorizontalAlign_Right$Message
 msgid "Right"
 msgstr ""
@@ -1402,10 +1515,6 @@ msgstr ""
 msgid "Scanner Sharing"
 msgstr ""
 
-#: MiscResources.resx$ScanPageProgress$Message
-msgid "Scanning page {0}"
-msgstr ""
-
 #: MiscResources.resx$BatchStatusScanPage$Message
 msgid "Scanning page {0} (scan {1})..."
 msgstr ""
@@ -1447,6 +1556,11 @@ msgstr ""
 msgid "Select one or more languages:"
 msgstr ""
 
+#: UiStrings.resx$CustomRotationHelp$Message
+msgid "Select the angle to rotate.\n"
+"Or click and drag to draw a line aligned with the page (vertically or horizontally)."
+msgstr ""
+
 #: MiscResources.resx$SelectedCount$Message
 msgid "Selected ({0})"
 msgstr ""
@@ -1482,6 +1596,10 @@ msgstr ""
 
 #: UiStrings.resx$Sharpen$Message
 msgid "Sharpen"
+msgstr ""
+
+#: UiStrings.resx$ShiftKey$Message
+msgid "Shift"
 msgstr ""
 
 #: UiStrings.resx$Shortcut$Message
@@ -1524,6 +1642,14 @@ msgstr ""
 msgid "Split"
 msgstr ""
 
+#: UiStrings.resx$SplitHorizontally$Message
+msgid "Split Horizontally"
+msgstr ""
+
+#: UiStrings.resx$SplitVertically$Message
+msgid "Split Vertically"
+msgstr ""
+
 #: UiStrings.resx$Start$Message
 msgid "Start"
 msgstr ""
@@ -1540,6 +1666,10 @@ msgstr ""
 msgid "Subject:"
 msgstr ""
 
+#: UiStrings.resx$Swap$Message
+msgid "Swap"
+msgstr ""
+
 #: MiscResources.resx$FileTypeTiff$Message
 msgid "TIFF File (*.tiff, *.tif)"
 msgstr ""
@@ -1552,27 +1682,13 @@ msgstr ""
 msgid "Technical Details"
 msgstr ""
 
-#: MiscResources.resx$TesseractNotAvailable$Message
-#: SdkResources.resx$TesseractNotAvailable$Message
-msgid "The OCR engine is not available. Make sure to install the required package:"
-msgstr ""
-
 #: SdkResources.resx$OcrTimeout$Message
 msgid "The OCR operation timed out."
-msgstr ""
-
-#: MiscResources.resx$SaneNotAvailable$Message
-#: SdkResources.resx$SaneNotAvailable$Message
-msgid "The SANE driver is not available. Make sure to install the required packages:"
 msgstr ""
 
 #: MiscResources.resx$ImportErrorCouldNot$Message
 #: SdkResources.resx$ImportErrorCouldNot$Message
 msgid "The file '{0}' could not be imported."
-msgstr ""
-
-#: MiscResources.resx$ImportErrorNAPS2Pdf$Message
-msgid "The file '{0}' could not be imported. Only PDF files generated by NAPS2 can be imported."
 msgstr ""
 
 #: MiscResources.resx$FileInUse$Message
@@ -1660,8 +1776,39 @@ msgstr ""
 msgid "Title:"
 msgstr ""
 
+#: UiStrings.resx$ManualDuplexHelp$Message
+msgid "To scan both sides of a multi-page document with your feeder scanner, you can select \"Duplex\" as your paper source if your scanner supports it.\n"
+"      \n"
+"If your scanner doesn't support \"Duplex\" scanning, follow these instructions:\n"
+"1. Scan the front sides of the document\n"
+"2. Flip the document over\n"
+"3. Scan the back sides of the document\n"
+"4. Click \"Manual Duplex\"\n"
+"5. Depending on the physical orientation of your scanner, you may need to check \"Reverse back sides\""
+msgstr ""
+
+#: UiStrings.resx$ToggleOrientation$Message
+msgid "Toggle Orientation"
+msgstr ""
+
+#: UiStrings.resx$ToggleView$Message
+msgid "Toggle View"
+msgstr ""
+
+#: UiStrings.resx$Toolbar$Message
+msgid "Toolbar"
+msgstr ""
+
+#: UiStrings.resx$ToolbarSettings$Message
+msgid "Toolbar Settings"
+msgstr ""
+
 #: UiStrings.resx$Tools$Message
 msgid "Tools"
+msgstr ""
+
+#: SettingsResources.resx$DockStyle_Top$Message
+msgid "Top"
 msgstr ""
 
 #: UiStrings.resx$TwainImplLabel$Message
@@ -1712,6 +1859,10 @@ msgstr ""
 msgid "Uploading email..."
 msgstr ""
 
+#: UiStrings.resx$UseJpegCompression$Message
+msgid "Use JPEG compression"
+msgstr ""
+
 #: UiStrings.resx$UseNativeUi$Message
 msgid "Use native UI"
 msgstr ""
@@ -1753,6 +1904,10 @@ msgstr ""
 msgid "Waiting for scan {0}..."
 msgstr ""
 
+#: UiStrings.resx$WaitingToConnect$Message
+msgid "Waiting to connect."
+msgstr ""
+
 #: UiStrings.resx$WhiteThreshold$Message
 msgid "White Threshold"
 msgstr ""
@@ -1767,11 +1922,6 @@ msgstr ""
 
 #: UiStrings.resx$Year2Digit$Message
 msgid "Year (00-99)"
-msgstr ""
-
-#: MiscResources.resx$PdfNoPermissionToExtractContent$Message
-#: SdkResources.resx$PdfNoPermissionToExtractContent$Message
-msgid "You do not have permission to copy content from the file '{0}'."
 msgstr ""
 
 #: MiscResources.resx$DontHavePermission$Message
@@ -1808,10 +1958,6 @@ msgstr ""
 
 #: SettingsResources.resx$PageSizeUnit_Millimetre$Message
 msgid "mm"
-msgstr ""
-
-#: MiscResources.resx$OfN$Message
-msgid "of {0}"
 msgstr ""
 
 #: SettingsResources.resx$TwainImpl_X64$Message

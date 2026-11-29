@@ -24,12 +24,13 @@ public class SliderWithTextBox
     {
         _constraints = constraints;
         _textBox = constraints.IsInteger
-            ? new NumericMaskedTextBox<int>()
-            : new NumericMaskedTextBox<double>();
+            ? new UndoableNumericMaskedTextBox<int>()
+            : new UndoableNumericMaskedTextBox<double>();
         _slider.MinValue = constraints.SliderMinValue;
         _slider.MaxValue = constraints.SliderMaxValue;
         _slider.TickFrequency = constraints.SliderTickFrequency;
         _textBox.Text = 0.ToString("G");
+        EtoPlatform.Current.SetImageSize(_imageView, 16);
 
         _slider.ValueChanged += (_, _) => { IntValue = _slider.Value; };
         _textBox.TextChanged += (_, _) =>

@@ -21,6 +21,8 @@ internal abstract class WindowsSystemCompat : ISystemCompat
 
     public bool SupportsProfilesToolbar => true;
 
+    public bool SupportsToolbarCustomization => true;
+
     public bool SupportsButtonActions => true;
 
     public bool SupportsKeyboardShortcuts => true;
@@ -57,11 +59,40 @@ internal abstract class WindowsSystemCompat : ISystemCompat
 
     public string PdfiumLibraryName => "pdfium.dll";
 
+    public string JpegLibraryName => "naps2_jpeg.dll";
+
     public string[]? SaneLibraryDeps => null;
 
     public string SaneLibraryName => "sane.dll";
 
     public bool IsLibUsbReliable => true;
+
+    // A null locale name means the user's default locale
+    public PageSize? SystemDefaultPageSize => GetPaperSize(null);
+
+    /// <summary>
+    /// Gets the paper size for the given locale (e.g. "en-US"), or null if the locale isn't available.
+    /// </summary>
+    internal static PageSize? GetPaperSize(string? localeName)
+    {
+        const uint LOCALE_IPAPERSIZE = 0x100A;
+        const uint LOCALE_RETURN_NUMBER = 0x20000000;
+        // With LOCALE_RETURN_NUMBER the result is a DWORD, which is 2 characters in size
+        if (Win32.GetLocaleInfoEx(localeName, LOCALE_IPAPERSIZE | LOCALE_RETURN_NUMBER, out int paperSize, 2) == 0)
+        {
+            return null;
+        }
+        // These are the documented values (DMPAPER_* constants)
+        return paperSize switch
+        {
+            1 => PageSize.Letter,
+            5 => PageSize.Legal,
+            8 => PageSize.A3,
+            9 => PageSize.A4,
+            11 => PageSize.A5,
+            _ => null
+        };
+    }
 
     public IntPtr LoadLibrary(string path) => Win32.LoadLibrary(path);
 

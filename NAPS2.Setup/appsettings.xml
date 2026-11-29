@@ -24,7 +24,7 @@
   <HideDonateButton>false</HideDonateButton>
   <HideSidebar>false</HideSidebar>
   <HideManualDuplex>false</HideManualDuplex>
-  <HideInterleave>true</HideInterleave>
+  <HideInterleave>false</HideInterleave>
   <DisableAutoSave>false</DisableAutoSave>
   <LockSystemProfiles>false</LockSystemProfiles>
   <LockUnspecifiedDevices>false</LockUnspecifiedDevices>
@@ -55,7 +55,7 @@
     <UseNativeUI>false</UseNativeUI>
     <PaperSource>Glass</PaperSource>
     <BitDepth>C24Bit</BitDepth>
-    <PageSize>Letter</PageSize>
+    <PageSize>SystemDefault</PageSize>
     <!--
     <CustomPageSizeName></CustomPageSizeName>
     <CustomPageSize>
@@ -138,6 +138,8 @@
     <RotateCustom></RotateCustom>
     <MoveUp>Ctrl+Up</MoveUp>
     <MoveDown>Ctrl+Down</MoveDown>
+    <ReorderManualDuplex></ReorderManualDuplex>
+    <ReorderManualDuplexPreview></ReorderManualDuplexPreview>
     <ReorderInterleave></ReorderInterleave>
     <ReorderDeinterleave></ReorderDeinterleave>
     <ReorderAltInterleave></ReorderAltInterleave>

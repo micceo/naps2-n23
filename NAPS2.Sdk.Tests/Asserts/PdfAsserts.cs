@@ -1,5 +1,6 @@
 ﻿using System.Text.RegularExpressions;
 using Codeuctivity;
+using NAPS2.Ocr;
 using NAPS2.Pdf;
 using NAPS2.Pdf.Pdfium;
 using PdfSharpCore.Pdf.IO;
@@ -67,13 +68,44 @@ public static class PdfAsserts
             int startIndex = 0;
             int index;
             var normalized = Regex.Replace(pageText, "\\s+", " ");
-            while ((index = normalized.IndexOf(text, startIndex, StringComparison.InvariantCulture)) != -1)
+            while ((index = normalized.IndexOf(text, startIndex, StringComparison.Ordinal)) != -1)
             {
                 count++;
                 startIndex = index + 1;
             }
         }
         return count;
+    }
+
+    public static void AssertOcrText(OcrResult ocrResult, string filePath)
+    {
+        Assert.True(File.Exists(filePath));
+        var expectedChars = ocrResult.Words
+            .SelectMany(word => word.Text.Where(c => !char.IsWhiteSpace(c)).Select(c => (c, word.Bounds)))
+            .ToList();
+        lock (PdfiumNativeLibrary.Instance)
+        {
+            using var doc = PdfDocument.Load(filePath);
+            using var page = doc.GetPage(0);
+            using var text = page.GetText();
+            int j = 0;
+            for (int i = 0; i < text.CharCount; i++)
+            {
+                var c = (char) text.ReadUtf32(i);
+                if (char.IsWhiteSpace(c) || char.IsControl(c)) continue;
+                Assert.True(j < expectedChars.Count, $"Unexpected extra char '{c}'");
+                var (expectedChar, bounds) = expectedChars[j++];
+                Assert.Equal(expectedChar, c);
+                // The center of the char box, mapped to the page as displayed (accounting for cropping and rotation)
+                // and scaled to the OCR page bounds, should be within the word bounds
+                var box = text.GetCharBox(i);
+                var (x, y) = page.PageToDevice(ocrResult.PageBounds.w, ocrResult.PageBounds.h,
+                    (box.Left + box.Right) / 2, (box.Top + box.Bottom) / 2);
+                Assert.InRange(x, bounds.x, bounds.x + bounds.w);
+                Assert.InRange(y, bounds.y, bounds.y + bounds.h);
+            }
+            Assert.Equal(expectedChars.Count, j);
+        }
     }
 
     public static void AssertMetadata(PdfMetadata expected, string filePath, string password = null)
@@ -101,7 +133,14 @@ public static class PdfAsserts
     public static void AssertImages(string filePath, params byte[][] expectedImages) =>
         AssertImages(filePath, null, expectedImages);
 
-    public static void AssertImages(string filePath, string password, params byte[][] expectedImages)
+    public static void AssertImages(string filePath, double rmseThreshold, params byte[][] expectedImages) =>
+        AssertImages(filePath, null, rmseThreshold, expectedImages);
+
+    public static void AssertImages(string filePath, string password, params byte[][] expectedImages) =>
+        AssertImages(filePath, password, ImageAsserts.GENERAL_RMSE_THRESHOLD, expectedImages);
+
+    public static void AssertImages(string filePath, string password, double rmseThreshold,
+        params byte[][] expectedImages)
     {
         Assert.True(File.Exists(filePath));
         var renderer = new PdfiumPdfRenderer { NoExtraction = true };
@@ -114,7 +153,7 @@ public static class PdfAsserts
         for (int i = 0; i < expectedImages.Length; i++)
         {
             // TODO: Try and fix resolution here
-            ImageAsserts.Similar(expectedImagesRendered[i], actualImages[i], ignoreResolution: true);
+            ImageAsserts.Similar(expectedImagesRendered[i], actualImages[i], rmseThreshold, ignoreResolution: true);
         }
     }
 

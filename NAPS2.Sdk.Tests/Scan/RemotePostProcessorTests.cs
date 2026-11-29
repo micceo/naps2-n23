@@ -68,6 +68,35 @@ public class RemotePostProcessorTests : ContextualTests
     }
 
     [Fact]
+    public void AutoCrop()
+    {
+        var image = LoadImage(ImageResources.autocrop_doc);
+        var options = new ScanOptions
+        {
+            AutoCrop = true
+        };
+        var result = _remotePostProcessor.PostProcess(image, options, new PostProcessingContext());
+        using var rendered = result!.Render();
+        // The page fills the width of the scan, with some scanner background at the bottom
+        Assert.Equal(2550, rendered.Width);
+        const int expectedHeight = 3318;
+        const int autoCropTolerance = 20;
+        Assert.InRange(rendered.Height, expectedHeight - autoCropTolerance, expectedHeight + autoCropTolerance);
+    }
+
+    [Fact]
+    public void DocumentCorrection()
+    {
+        var image = LoadImage(ImageResources.dog);
+        var options = new ScanOptions
+        {
+            CorrectionMode = CorrectionMode.Document
+        };
+        var result = _remotePostProcessor.PostProcess(image, options, new PostProcessingContext());
+        Assert.Contains(new CorrectionTransform(CorrectionMode.Document), result!.TransformState.Transforms);
+    }
+
+    [Fact]
     public void Rotate()
     {
         var image = LoadImage(ImageResources.dog);
@@ -129,6 +158,39 @@ public class RemotePostProcessorTests : ContextualTests
         };
         var result = _remotePostProcessor.PostProcess(image, options, new PostProcessingContext());
         ImageAsserts.Similar(ImageResources.patcht_cropped_bl, result!.Render().PerformTransform(new RotationTransform(90)));
+    }
+
+    [Fact]
+    public void CropToPageSize_Scaled()
+    {
+        var image = LoadImage(ImageResources.patcht);
+        var options = new ScanOptions
+        {
+            CropToPageSize = true,
+            ScaleRatio = 2,
+            PageSize = new PageSize(8m, 10m, PageSizeUnit.Inch)
+        };
+        var result = _remotePostProcessor.PostProcess(image, options, new PostProcessingContext());
+        using var expected = LoadImage(ImageResources.patcht_cropped_br).PerformTransform(new ScaleTransform(0.5));
+        using var rendered = result!.Render();
+        ImageAsserts.Similar(expected, rendered, ImageAsserts.XPLAT_RMSE_THRESHOLD, ignoreResolution: true);
+    }
+
+    [Fact]
+    public void StretchToPageSize_Scaled()
+    {
+        var image = LoadImage(ImageResources.patcht);
+        int originalWidth = image.Width, originalHeight = image.Height;
+        var options = new ScanOptions
+        {
+            StretchToPageSize = true,
+            ScaleRatio = 2,
+            PageSize = new PageSize(8m, 10m, PageSizeUnit.Inch)
+        };
+        var result = _remotePostProcessor.PostProcess(image, options, new PostProcessingContext());
+        using var rendered = result!.Render();
+        Assert.Equal(Math.Round(originalWidth / 2.0), rendered.Width);
+        Assert.Equal(Math.Round(originalHeight / 2.0), rendered.Height);
     }
 
     // Only Linux can have zero resolution images

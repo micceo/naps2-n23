@@ -49,6 +49,7 @@ public class KeyboardShortcuts
     public string? ImageSaturation { get; set; }
     public string? ImageSharpen { get; set; }
     public string? ImageDocumentCorrection { get; set; }
+    public string? ImageCompress { get; set; }
     public string? ImageSplit { get; set; }
     public string? ImageCombine { get; set; }
     public string? ImageEditWith { get; set; }
@@ -63,6 +64,8 @@ public class KeyboardShortcuts
     public string? MoveUp { get; set; }
     public string? MoveDown { get; set; }
 
+    public string? ReorderManualDuplex { get; set; }
+    public string? ReorderManualDuplexPreview { get; set; }
     public string? ReorderInterleave { get; set; }
     public string? ReorderDeinterleave { get; set; }
     public string? ReorderAltInterleave { get; set; }

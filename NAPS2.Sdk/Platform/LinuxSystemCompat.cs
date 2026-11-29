@@ -1,4 +1,5 @@
-﻿using System.Runtime.InteropServices;
+﻿#if NET6_0_OR_GREATER
+using System.Runtime.InteropServices;
 using NAPS2.Platform.Linux;
 
 namespace NAPS2.Platform;
@@ -23,6 +24,8 @@ internal class LinuxSystemCompat : ISystemCompat
     public bool SupportsShowPageNumbers => false;
 
     public bool SupportsProfilesToolbar => true;
+
+    public bool SupportsToolbarCustomization => true;
 
     public bool SupportsButtonActions => true;
 
@@ -61,11 +64,56 @@ internal class LinuxSystemCompat : ISystemCompat
 
     public string PdfiumLibraryName => "libpdfium.so";
 
+    public string JpegLibraryName => "libnaps2_jpeg.so";
+
     public string[]? SaneLibraryDeps => null;
 
     public string SaneLibraryName => "libsane.so.1";
 
     public bool IsLibUsbReliable => true;
+
+    // An empty locale name means the user's locale from the environment (LC_ALL/LC_PAPER/LANG)
+    public PageSize? SystemDefaultPageSize => GetPaperSize("");
+
+    /// <summary>
+    /// Gets the paper size for the given locale (e.g. "en_US.UTF-8"), or null if the locale isn't available.
+    /// </summary>
+    internal static PageSize? GetPaperSize(string localeName)
+    {
+        const int LC_PAPER = 7;
+        const int LC_PAPER_MASK = 1 << LC_PAPER;
+        const int _NL_PAPER_HEIGHT = LC_PAPER << 16;
+        const int _NL_PAPER_WIDTH = (LC_PAPER << 16) | 1;
+        try
+        {
+            // Use a separate locale object rather than setlocale so we don't change the process-wide locale
+            var locale = LinuxInterop.newlocale(LC_PAPER_MASK, localeName, IntPtr.Zero);
+            if (locale == IntPtr.Zero)
+            {
+                return null;
+            }
+            try
+            {
+                // For these items, glibc returns the value in mm in place of a string pointer. The value is a
+                // 32-bit int in a union with the pointer, so the upper bits can be garbage and must be discarded.
+                int height = unchecked((int) LinuxInterop.nl_langinfo_l(_NL_PAPER_HEIGHT, locale));
+                int width = unchecked((int) LinuxInterop.nl_langinfo_l(_NL_PAPER_WIDTH, locale));
+                if (width is > 0 and < 10000 && height is > 0 and < 10000)
+                {
+                    return PageSize.FindWellKnownSize(width, height, PageSizeUnit.Millimetre);
+                }
+            }
+            finally
+            {
+                LinuxInterop.freelocale(locale);
+            }
+        }
+        catch (Exception)
+        {
+            // Ignore
+        }
+        return null;
+    }
 
     public IntPtr LoadLibrary(string path) => LinuxInterop.dlopen(path, RTLD_LAZY | RTLD_GLOBAL);
 
@@ -79,3 +127,4 @@ internal class LinuxSystemCompat : ISystemCompat
 
     public IDisposable FileWriteLock(string path) => new FileStream(path, FileMode.Open, FileAccess.Write);
 }
+#endif

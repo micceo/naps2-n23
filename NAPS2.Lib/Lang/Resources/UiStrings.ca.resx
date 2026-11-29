@@ -27,6 +27,9 @@
   <data name="OK" xml:space="preserve">
     <value>D'acord</value>
   </data>
+  <data name="Retry" xml:space="preserve">
+    <value>Reintenta</value>
+  </data>
   <data name="Donate" xml:space="preserve">
     <value>Donació</value>
   </data>
@@ -159,6 +162,9 @@
   <data name="MoveDown" xml:space="preserve">
     <value>Mou avall</value>
   </data>
+  <data name="MoveUpDown" xml:space="preserve">
+    <value>Mou amunt/avall</value>
+  </data>
   <data name="Reorder" xml:space="preserve">
     <value>Organitza</value>
   </data>
@@ -195,11 +201,14 @@
   <data name="Settings" xml:space="preserve">
     <value>Configuració</value>
   </data>
+  <data name="GeneralSettings" xml:space="preserve">
+    <value>Opcions generals</value>
+  </data>
   <data name="Interface" xml:space="preserve">
     <value>Interfície</value>
   </data>
   <data name="ScanChangesDefaultProfile" xml:space="preserve">
-    <value>El menú "Escaneja" canvia el perfil per defecte</value>
+    <value>El menú «Escaneja» canvia el perfil per defecte</value>
   </data>
   <data name="ShowProfilesToolbar" xml:space="preserve">
     <value>Mostra la barra d'eines «Perfils»</value>
@@ -208,10 +217,10 @@
     <value>Mostra els números de pàgina</value>
   </data>
   <data name="ScanButtonDefaultAction" xml:space="preserve">
-    <value>Acció predeterminada del botó "Escaneja":</value>
+    <value>Acció predeterminada del botó «Escaneja»:</value>
   </data>
   <data name="SaveButtonDefaultAction" xml:space="preserve">
-    <value>Acció predeterminada del botó "Desa":</value>
+    <value>Acció predeterminada del botó «Desa»:</value>
   </data>
   <data name="Application" xml:space="preserve">
     <value>Aplicació</value>
@@ -284,12 +293,6 @@
   </data>
   <data name="EsclDriver" xml:space="preserve">
     <value>Controlador ESCL</value>
-  </data>
-  <data name="EsclNetworkDriver" xml:space="preserve">
-    <value>Controlador de xarxa ESCL</value>
-  </data>
-  <data name="EsclUsbDriver" xml:space="preserve">
-    <value>Controlador USB ESCL</value>
   </data>
   <data name="AppleDriver" xml:space="preserve">
     <value>Controlador d'Apple</value>
@@ -381,7 +384,7 @@
   <data name="OcrModeLabel" xml:space="preserve">
     <value>Mode de l'OCR:</value>
   </data>
-  <data name="OcrPreProcessing" xml:space="preserve">
+  <data name="FixWhiteBalanceAndRemoveNoise" xml:space="preserve">
     <value>Corregeix el balanç de blancs i suprimeix el soroll</value>
   </data>
   <data name="RunOcrAfterScanning" xml:space="preserve">
@@ -426,6 +429,9 @@
   <data name="Revert" xml:space="preserve">
     <value>Restaura</value>
   </data>
+  <data name="AutoCrop" xml:space="preserve">
+    <value>Escapça automàticament</value>
+  </data>
   <data name="ApplyToSelected" xml:space="preserve">
     <value>Aplica a les {0} imatges seleccionades</value>
   </data>
@@ -453,6 +459,9 @@
   <data name="SinglePageFiles" xml:space="preserve">
     <value>Un fitxer per cada pàgina</value>
   </data>
+  <data name="AllowJbig2Compression" xml:space="preserve">
+    <value>Allow JBIG2 compression</value>
+  </data>
   <data name="EncryptPdf" xml:space="preserve">
     <value>Xifra el PDF</value>
   </data>
@@ -461,9 +470,6 @@
   </data>
   <data name="RestoreDefaults" xml:space="preserve">
     <value>Restaura als valors per defecte</value>
-  </data>
-  <data name="PdfSettingsFormTitle" xml:space="preserve">
-    <value>Opcions del PDF</value>
   </data>
   <data name="AllowPrinting" xml:space="preserve">
     <value>Permet la impressió</value>
@@ -579,12 +585,6 @@
   <data name="CompressionLabel" xml:space="preserve">
     <value>Compressió:</value>
   </data>
-  <data name="ImageSettingsFormTitle" xml:space="preserve">
-    <value>Opcions de la imatge</value>
-  </data>
-  <data name="EmailSettingsFormTitle" xml:space="preserve">
-    <value>Configuració del correu electrònic</value>
-  </data>
   <data name="SettingsFormTitle" xml:space="preserve">
     <value>Configuració</value>
   </data>
@@ -684,6 +684,9 @@
   <data name="DeskewScannedPages" xml:space="preserve">
     <value>Alinea les pàgines escanejades</value>
   </data>
+  <data name="AutoCropScannedPages" xml:space="preserve">
+    <value>Escapça automàticament les pàgines escanejades</value>
+  </data>
   <data name="BrightnessContrastAfterScan" xml:space="preserve">
     <value>Aplica brillantor/contrast després d'escanejar</value>
   </data>
@@ -707,6 +710,9 @@
   </data>
   <data name="TwainImplLabel" xml:space="preserve">
     <value>Implementació TWAIN:</value>
+  </data>
+  <data name="AppleImplLabel" xml:space="preserve">
+    <value>Implementació del controlador d'Apple:</value>
   </data>
   <data name="BatchScanFormTitle" xml:space="preserve">
     <value>Escaneig per lots</value>
@@ -816,8 +822,17 @@
   <data name="Connect" xml:space="preserve">
     <value>Connecta</value>
   </data>
+  <data name="WaitingToConnect" xml:space="preserve">
+    <value>En espera d'una connexió.</value>
+  </data>
+  <data name="Connecting" xml:space="preserve">
+    <value>S'està connectant...</value>
+  </data>
   <data name="ConnectionError" xml:space="preserve">
     <value>Error de connexió.</value>
+  </data>
+  <data name="ConnectionTimedOut" xml:space="preserve">
+    <value>S'ha esgotat el temps de connexió.</value>
   </data>
   <data name="AlwaysAsk" xml:space="preserve">
     <value>Demana sempre</value>
@@ -841,9 +856,6 @@
     <value>No trobeu el vostre escàner? Informeu-vos de les limitacions del NAPS2 en versió Flatpak.</value>
   </data>
   <data name="KeyboardShortcuts" xml:space="preserve">
-    <value>Dreceres de teclat</value>
-  </data>
-  <data name="KeyboardShortcutsFormTitle" xml:space="preserve">
     <value>Dreceres de teclat</value>
   </data>
   <data name="ScanWithProfile" xml:space="preserve">
@@ -884,5 +896,146 @@
   </data>
   <data name="StopScannerSharing" xml:space="preserve">
     <value>Atura la compartició d'escàner</value>
+  </data>
+  <data name="CropHelp" xml:space="preserve">
+    <value>Mouse:
+Click and drag to move the crop handles.
+Or click and drag to draw the full area.
+
+Keyboard:
+Arrow keys move the bottom-right crop handle.
+Hold "{0}" to move the top-left handle instead.
+Hold "{1}" to move the whole selection at once.
+Hold "{2}" to move faster.</value>
+  </data>
+  <data name="SplitHelp" xml:space="preserve">
+    <value>Feu clic als botons o utilitzeu les fletxes del vostre teclat per a canviar l'orientació de l'eina.</value>
+  </data>
+  <data name="CombineHelp" xml:space="preserve">
+    <value>Mouse:
+Click the buttons to change the combine orientation and alignment.
+
+Keyboard:
+Arrow keys change the combine orientation.
+Hold "Shift" to change the alignment instead (if the images aren't the same size).</value>
+  </data>
+  <data name="CustomRotationHelp" xml:space="preserve">
+    <value>Select the angle to rotate.
+Or click and drag to draw a line aligned with the page (vertically or horizontally).</value>
+  </data>
+  <data name="ManualDuplex" xml:space="preserve">
+    <value>Dúplex manual</value>
+  </data>
+  <data name="ManualDuplexPreview" xml:space="preserve">
+    <value>Dúplex manual (vista prèvia)</value>
+  </data>
+  <data name="ManualDuplexFormTitle" xml:space="preserve">
+    <value>Dúplex manual</value>
+  </data>
+  <data name="AlwaysShowPreview" xml:space="preserve">
+    <value>Mostra sempre la vista prèvia</value>
+  </data>
+  <data name="ReverseBackSides" xml:space="preserve">
+    <value>Inverteix el revers</value>
+  </data>
+  <data name="ManualDuplexHelp" xml:space="preserve">
+    <value>To scan both sides of a multi-page document with your feeder scanner, you can select "Duplex" as your paper source if your scanner supports it.
+      
+If your scanner doesn't support "Duplex" scanning, follow these instructions:
+1. Scan the front sides of the document
+2. Flip the document over
+3. Scan the back sides of the document
+4. Click "Manual Duplex"
+5. Depending on the physical orientation of your scanner, you may need to check "Reverse back sides"</value>
+  </data>
+  <data name="Preview" xml:space="preserve">
+    <value>Previsualitza</value>
+  </data>
+  <data name="PagesReordered" xml:space="preserve">
+    <value>Pàgines reorganitzades.</value>
+  </data>
+  <data name="ControlKey" xml:space="preserve">
+    <value>Ctrl</value>
+  </data>
+  <data name="AltKey" xml:space="preserve">
+    <value>Alt</value>
+  </data>
+  <data name="ShiftKey" xml:space="preserve">
+    <value>Maj</value>
+  </data>
+  <data name="Compress" xml:space="preserve">
+    <value>Compressió</value>
+  </data>
+  <data name="ResolutionDpiLabel" xml:space="preserve">
+    <value>Resolució (ppp):</value>
+  </data>
+  <data name="DimensionsLabel" xml:space="preserve">
+    <value>Mida d'impressió:</value>
+  </data>
+  <data name="PixelDimensionsLabel" xml:space="preserve">
+    <value>Mida en píxels:</value>
+  </data>
+  <data name="UseJpegCompression" xml:space="preserve">
+    <value>Utilitza la compressió JPEG</value>
+  </data>
+  <data name="JpegQualityLabel" xml:space="preserve">
+    <value>Qualitat JPEG:</value>
+  </data>
+  <data name="MissingFileExtension" xml:space="preserve">
+    <value>Falta l'extensió del fitxer (p. ex. «.pdf»)</value>
+  </data>
+  <data name="AlignLeft" xml:space="preserve">
+    <value>Alineació esquerra</value>
+  </data>
+  <data name="AlignCenter" xml:space="preserve">
+    <value>Alineació al centre</value>
+  </data>
+  <data name="AlignRight" xml:space="preserve">
+    <value>Alineació dreta</value>
+  </data>
+  <data name="AlignTop" xml:space="preserve">
+    <value>Alineació superior</value>
+  </data>
+  <data name="AlignMiddle" xml:space="preserve">
+    <value>Alineació centrada</value>
+  </data>
+  <data name="AlignBottom" xml:space="preserve">
+    <value>Alineació inferior</value>
+  </data>
+  <data name="Swap" xml:space="preserve">
+    <value>Inverteix</value>
+  </data>
+  <data name="SplitVertically" xml:space="preserve">
+    <value>Divideix verticalment</value>
+  </data>
+  <data name="SplitHorizontally" xml:space="preserve">
+    <value>Divideix horitzontalment</value>
+  </data>
+  <data name="Help" xml:space="preserve">
+    <value>Ajuda</value>
+  </data>
+  <data name="ToggleOrientation" xml:space="preserve">
+    <value>Canvia l'orientació</value>
+  </data>
+  <data name="ToggleView" xml:space="preserve">
+    <value>Canvia la vista</value>
+  </data>
+  <data name="ToolbarSettings" xml:space="preserve">
+    <value>Opcions de la Barra d'eines</value>
+  </data>
+  <data name="CustomizeToolbar" xml:space="preserve">
+    <value>Personalitza la barra d'eines</value>
+  </data>
+  <data name="Toolbar" xml:space="preserve">
+    <value>Barra d'eines</value>
+  </data>
+  <data name="ProfilesToolbar" xml:space="preserve">
+    <value>Perfils</value>
+  </data>
+  <data name="PositionLabel" xml:space="preserve">
+    <value>Posició:</value>
+  </data>
+  <data name="ButtonsLabel" xml:space="preserve">
+    <value>Botons:</value>
   </data>
 </root>

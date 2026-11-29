@@ -76,12 +76,13 @@ public abstract class LayoutLine : LayoutContainer
 
     private int GetSpacing(int i, LayoutContext context)
     {
-        if (Children.Skip(i + 1).All(child => !child.IsVisible))
+        var next = Children.Skip(i + 1).FirstOrDefault(child => child.IsVisible);
+        if (next == null)
         {
             return 0;
         }
         if (!Children[i].IsVisible) return 0;
-        return GetSpacingCore(i, context);
+        return GetSpacingCore(i, context) + (int) (context.Scale * next.SpacingBefore);
     }
 
     protected virtual int GetSpacingCore(int i, LayoutContext context)
@@ -97,7 +98,7 @@ public abstract class LayoutLine : LayoutContainer
             child.Alignment == LayoutAlignment.Fill
                 ? cellSize
                 : child.GetPreferredSize(childContext, new RectangleF(cellOrigin, cellSize)));
-        var remainingBreadth = GetBreadth(cellSize) - breadth;
+        var remainingBreadth = Math.Max(GetBreadth(cellSize) - breadth, 0);
         var alignmentOffset = child.Alignment switch
         {
             LayoutAlignment.Leading => 0,
@@ -111,11 +112,11 @@ public abstract class LayoutLine : LayoutContainer
 
     protected override SizeF GetPreferredSizeCore(LayoutContext context, RectangleF parentBounds)
     {
-        var childContext = GetChildContext(context, parentBounds, true);
-        if (childContext.ParentVisibility?.IsVisible == false)
+        if (!IsVisibleInContext(context))
         {
             return SizeF.Empty;
         }
+        var childContext = GetChildContext(context, parentBounds, true);
         var size = SizeF.Empty;
         GetInitialCellLengthsAndScaling(context, childContext, parentBounds, out var cellLengths, out var cellScaling);
         UpdateCellLengthsWithPreferredLength(cellLengths, cellScaling);

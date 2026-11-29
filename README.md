@@ -100,6 +100,9 @@ antialiased data. This also means `--thresholdmode software` combined with `--sc
 grayscale gradient all the way through to the final threshold step (native mode still discards it at capture
 time), giving the cleanest result of the available combinations for this technique.
 
+Upstream v8.6.0 independently moved crop/stretch (`--forcepagesize`/`--croptopagesize`) ahead of scaling,
+so the full order is now: crop/stretch, then scale, then black-and-white threshold.
+
 ### Portable single-file builds
 
 `NAPS2.App.Console.csproj` now sets `PublishSingleFile=true` (matching what `NAPS2.App.Worker.csproj` already

@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: naps2\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2016-04-19 21:51+0000\n"
-"PO-Revision-Date: 2025-08-30 22:28\n"
+"PO-Revision-Date: 2026-11-19 01:21\n"
 "Last-Translator: \n"
 "Language-Team: Vietnamese\n"
 "Language: vi\n"
@@ -72,6 +72,30 @@ msgstr "Nâng cao"
 msgid "Advanced Profile Settings"
 msgstr "Cài đặt chi tiết"
 
+#: UiStrings.resx$AlignBottom$Message
+msgid "Align Bottom"
+msgstr ""
+
+#: UiStrings.resx$AlignCenter$Message
+msgid "Align Center"
+msgstr ""
+
+#: UiStrings.resx$AlignLeft$Message
+msgid "Align Left"
+msgstr ""
+
+#: UiStrings.resx$AlignMiddle$Message
+msgid "Align Middle"
+msgstr ""
+
+#: UiStrings.resx$AlignRight$Message
+msgid "Align Right"
+msgstr ""
+
+#: UiStrings.resx$AlignTop$Message
+msgid "Align Top"
+msgstr ""
+
 #: MiscResources.resx$AllCount$Message
 msgid "All ({0})"
 msgstr "Tất cả ({0})"
@@ -108,9 +132,17 @@ msgstr "Cho phép Điền Form"
 msgid "Allow Full Quality Printing"
 msgstr "Cho phép cải thiện bản In"
 
+#: UiStrings.resx$AllowJbig2Compression$Message
+msgid "Allow JBIG2 compression"
+msgstr ""
+
 #: UiStrings.resx$AllowPrinting$Message
 msgid "Allow Printing"
 msgstr "Cho phép in"
+
+#: UiStrings.resx$AltKey$Message
+msgid "Alt"
+msgstr ""
 
 #: UiStrings.resx$AltDeinterleave$Message
 msgid "Alternate Deinterleave"
@@ -129,9 +161,9 @@ msgstr ""
 msgid "Always Prompt"
 msgstr ""
 
-#: MiscResources.resx$PdfImportComponentNeeded$Message
-msgid "An additional component is needed to import this PDF file. Would you like to download it now?"
-msgstr "Cần phải cài thêm phần mềm để nhập tập tin PDF này vào. Bạn có muốn tải ngay?"
+#: UiStrings.resx$AlwaysShowPreview$Message
+msgid "Always show preview"
+msgstr ""
 
 #: SdkResources.resx$OcrError$Message
 msgid "An error occurred running OCR."
@@ -178,12 +210,12 @@ msgstr ""
 msgid "An update is available."
 msgstr "Đã có phiên bản mới hơn.."
 
-#: MiscResources.resx$OcrUpdateAvailable$Message
-msgid "An update to OCR is available."
-msgstr "OCR có bản cập nhật mới.."
-
 #: UiStrings.resx$AppleDriver$Message
 msgid "Apple Driver"
+msgstr ""
+
+#: UiStrings.resx$AppleImplLabel$Message
+msgid "Apple Driver Implementation:"
 msgstr ""
 
 #: SettingsResources.resx$EmailProviderType_AppleMail$Message
@@ -222,10 +254,6 @@ msgstr "Bạn có chắc chắn bạn muốn xóa hồ sơ {0}?"
 msgid "Are you sure you want to delete {0} item(s)?"
 msgstr "Bạn có chắc chắn muốn xóa {0} mục?"
 
-#: MiscResources.resx$ConfirmDeleteMultipleProfiles$Message
-msgid "Are you sure you want to delete {0} profiles?"
-msgstr "Bạn có chắc chắn muốn xóa {0} hồ sơ?"
-
 #: UiStrings.resx$ConfirmDeleteSharedDevice$Message
 msgid "Are you sure you want to stop sharing {0}?"
 msgstr ""
@@ -258,6 +286,14 @@ msgstr "Tự động"
 #: UiStrings.resx$AutoSaveSettingsFormTitle$Message
 msgid "Auto Save Settings"
 msgstr "Cài đặt Tự động Lưu"
+
+#: UiStrings.resx$AutoCrop$Message
+msgid "Auto-Crop"
+msgstr ""
+
+#: UiStrings.resx$AutoCropScannedPages$Message
+msgid "Auto-crop scanned pages"
+msgstr ""
 
 #: UiStrings.resx$AutoIncrementing1Digit$Message
 msgid "Auto-incrementing number (1 digits)"
@@ -325,6 +361,10 @@ msgstr "Đen / Trắng"
 msgid "Blank Pages"
 msgstr "Trang Trắng"
 
+#: SettingsResources.resx$DockStyle_Bottom$Message
+msgid "Bottom"
+msgstr ""
+
 #: UiStrings.resx$BrightnessContrast$Message
 msgid "Brightness / Contrast"
 msgstr "Độ Sáng / Tương Phản"
@@ -332,6 +372,10 @@ msgstr "Độ Sáng / Tương Phản"
 #: UiStrings.resx$BrightnessLabel$Message
 msgid "Brightness:"
 msgstr "Độ sáng:"
+
+#: UiStrings.resx$ButtonsLabel$Message
+msgid "Buttons:"
+msgstr ""
 
 #: SettingsResources.resx$TiffComp_Ccitt4$Message
 msgid "CCITT4"
@@ -395,6 +439,10 @@ msgstr ""
 msgid "Clear images after saving"
 msgstr "Xóa ảnh sau khi lưu"
 
+#: UiStrings.resx$SplitHelp$Message
+msgid "Click the buttons or use the arrow keys to change the split orientation."
+msgstr ""
+
 #: MiscResources.resx$Close$Message
 msgid "Close"
 msgstr "Đóng"
@@ -411,6 +459,10 @@ msgstr ""
 msgid "Compatibility"
 msgstr "Khả năng tương thích"
 
+#: UiStrings.resx$Compress$Message
+msgid "Compress"
+msgstr ""
+
 #: UiStrings.resx$CompressionLabel$Message
 msgid "Compression:"
 msgstr "Nén:"
@@ -419,8 +471,16 @@ msgstr "Nén:"
 msgid "Connect"
 msgstr ""
 
+#: UiStrings.resx$Connecting$Message
+msgid "Connecting..."
+msgstr ""
+
 #: UiStrings.resx$ConnectionError$Message
 msgid "Connection error."
+msgstr ""
+
+#: UiStrings.resx$ConnectionTimedOut$Message
+msgid "Connection timed out."
 msgstr ""
 
 #: UiStrings.resx$ContrastLabel$Message
@@ -455,6 +515,10 @@ msgstr "Chỉnh sửa"
 msgid "Crop to page size"
 msgstr "Cắt về kích thước trang"
 
+#: UiStrings.resx$ControlKey$Message
+msgid "Ctrl"
+msgstr ""
+
 #: MiscResources.resx$CustomPageSizeFormat$Message
 msgid "Custom ({0}x{1} {2})"
 msgstr "Tùy chỉnh ({0}x{1} {2})"
@@ -480,6 +544,10 @@ msgstr "SMTP tự điền"
 msgid "Custom..."
 msgstr "Tùy chỉnh..."
 
+#: UiStrings.resx$CustomizeToolbar$Message
+msgid "Customize Toolbar"
+msgstr ""
+
 #: SettingsResources.resx$Theme_Dark$Message
 msgid "Dark"
 msgstr ""
@@ -488,6 +556,7 @@ msgstr ""
 msgid "Day (01-31)"
 msgstr "Ngày(01-31)"
 
+#: SettingsResources.resx$AppleImpl_Default$Message
 #: SettingsResources.resx$PdfCompat_Default$Message
 #: SettingsResources.resx$Theme_Default$Message
 #: SettingsResources.resx$TwainImpl_Default$Message
@@ -533,6 +602,10 @@ msgstr "Thiết bị:"
 msgid "Dimensions"
 msgstr "Kích thước"
 
+#: UiStrings.resx$DimensionsLabel$Message
+msgid "Dimensions:"
+msgstr ""
+
 #: UiStrings.resx$DisplayNameLabel$Message
 msgid "Display name:"
 msgstr "Hiển thị tên:"
@@ -558,10 +631,6 @@ msgstr "Tải Về"
 msgid "Download Error"
 msgstr "Tải Về lỗi"
 
-#: MiscResources.resx$DownloadNeeded$Message
-msgid "Download Needed"
-msgstr "Cần Tải Về"
-
 #: UiStrings.resx$DownloadProgressFormTitle$Message
 msgid "Download Progress"
 msgstr "Tiến độ tải về"
@@ -576,14 +645,6 @@ msgstr "Hai mặt"
 
 #: UiStrings.resx$EsclDriver$Message
 msgid "ESCL Driver"
-msgstr ""
-
-#: UiStrings.resx$EsclNetworkDriver$Message
-msgid "ESCL Network Driver"
-msgstr ""
-
-#: UiStrings.resx$EsclUsbDriver$Message
-msgid "ESCL USB Driver"
 msgstr ""
 
 #: UiStrings.resx$Edit$Message
@@ -625,7 +686,6 @@ msgid "Email Selected as PDF"
 msgstr ""
 
 #: UiStrings.resx$EmailSettings$Message
-#: UiStrings.resx$EmailSettingsFormTitle$Message
 msgid "Email Settings"
 msgstr "Cài đặt Email"
 
@@ -645,10 +705,6 @@ msgstr "Mã hóa PDF"
 msgid "Encryption"
 msgstr ""
 
-#: MiscResources.resx$FileTypeEmf$Message
-msgid "Enhanced Windows MetaFile (*.emf)"
-msgstr ""
-
 #: MiscResources.resx$Error$Message
 #: UiStrings.resx$ErrorFormTitle$Message
 msgid "Error"
@@ -662,10 +718,6 @@ msgstr ""
 #: UiStrings.resx$EstimatedDownloadSize$Message
 msgid "Estimated download size: {0} MB"
 msgstr "Ước tính kích thước download: {0} MB"
-
-#: MiscResources.resx$FileTypeExif$Message
-msgid "Exchangeable Image File (*.exif)"
-msgstr ""
 
 #: UiStrings.resx$ExcludeBlankPages$Message
 msgid "Exclude blank pages"
@@ -687,7 +739,11 @@ msgstr "Tên tệp"
 msgid "File Path:"
 msgstr "Đường dẫn:"
 
-#: UiStrings.resx$OcrPreProcessing$Message
+#: SettingsResources.resx$AppleImpl_FileTransfer$Message
+msgid "File Transfer"
+msgstr ""
+
+#: UiStrings.resx$FixWhiteBalanceAndRemoveNoise$Message
 msgid "Fix white balance and remove noise"
 msgstr ""
 
@@ -707,8 +763,8 @@ msgstr "Lật 2 mặt trang"
 msgid "For high JPEG qualities (80+), also increase Image Quality in your profile for best results."
 msgstr "Để JPEG được chất lượng cao, nhớ tăng chất lượng hình trong thiết lập mẫu có sẵn của bạn.."
 
-#: MiscResources.resx$FileTypeGif$Message
-msgid "GIF File (*.gif)"
+#: UiStrings.resx$GeneralSettings$Message
+msgid "General Settings"
 msgstr ""
 
 #: UiStrings.resx$GetMoreLanguages$Message
@@ -725,6 +781,10 @@ msgstr ""
 
 #: SettingsResources.resx$BitDepth_8Grayscale$Message
 msgid "Grayscale"
+msgstr ""
+
+#: UiStrings.resx$Help$Message
+msgid "Help"
 msgstr ""
 
 #: UiStrings.resx$HorizontalAlignLabel$Message
@@ -760,7 +820,6 @@ msgid "Image Quality"
 msgstr "Chất lượng ảnh"
 
 #: UiStrings.resx$ImageSettings$Message
-#: UiStrings.resx$ImageSettingsFormTitle$Message
 msgid "Image Settings"
 msgstr "Cài đặt ảnh"
 
@@ -788,22 +847,6 @@ msgstr "Đang chèn..."
 msgid "Install {0}"
 msgstr ""
 
-#: MiscResources.resx$InstallComplete$Message
-msgid "Installation Complete"
-msgstr "Cài đặt thành công"
-
-#: MiscResources.resx$InstallFailedTitle$Message
-msgid "Installation Failed"
-msgstr "Cài đặt bị lỗi"
-
-#: MiscResources.resx$InstallCompletePromptRestart$Message
-msgid "Installation complete. Do you want to restart NAPS2 now?"
-msgstr "Cài đặt hoàn tất. Bạn có muốn khởi động lại NAPS2 bây giờ?"
-
-#: MiscResources.resx$InstallFailed$Message
-msgid "Installation failed."
-msgstr "Cài đặt thất bại."
-
 #: UiStrings.resx$Interface$Message
 msgid "Interface"
 msgstr ""
@@ -814,6 +857,10 @@ msgstr ""
 
 #: MiscResources.resx$FileTypeJpeg$Message
 msgid "JPEG File (*.jpg, *.jpeg)"
+msgstr ""
+
+#: UiStrings.resx$JpegQualityLabel$Message
+msgid "JPEG quality:"
 msgstr ""
 
 #: MiscResources.resx$FileTypeJp2$Message
@@ -829,7 +876,6 @@ msgid "Keep images across sessions"
 msgstr ""
 
 #: UiStrings.resx$KeyboardShortcuts$Message
-#: UiStrings.resx$KeyboardShortcutsFormTitle$Message
 msgid "Keyboard Shortcuts"
 msgstr ""
 
@@ -849,6 +895,7 @@ msgstr "Ngôn ngữ"
 msgid "Leave a Review"
 msgstr ""
 
+#: SettingsResources.resx$DockStyle_Left$Message
 #: SettingsResources.resx$HorizontalAlign_Left$Message
 msgid "Left"
 msgstr "Trái"
@@ -873,6 +920,15 @@ msgstr "Tải hình ảnh vào NAPS2"
 msgid "Make PDFs searchable using OCR"
 msgstr "Hãy tìm kiếm các file PDF sử dụng OCR"
 
+#: UiStrings.resx$ManualDuplex$Message
+#: UiStrings.resx$ManualDuplexFormTitle$Message
+msgid "Manual Duplex"
+msgstr ""
+
+#: UiStrings.resx$ManualDuplexPreview$Message
+msgid "Manual Duplex (preview)"
+msgstr ""
+
 #: UiStrings.resx$ManualIp$Message
 #: UiStrings.resx$ManualIpFormTitle$Message
 msgid "Manual IP"
@@ -882,6 +938,7 @@ msgstr ""
 msgid "Maximum quality (large files)"
 msgstr "Chất lượng tối đa (tập tin lớn)"
 
+#: SettingsResources.resx$AppleImpl_MemoryTransfer$Message
 #: SettingsResources.resx$TwainImpl_MemXfer$Message
 msgid "Memory Transfer"
 msgstr ""
@@ -894,6 +951,10 @@ msgstr ""
 msgid "Minute (00-59)"
 msgstr "Phút (00-59)"
 
+#: UiStrings.resx$MissingFileExtension$Message
+msgid "Missing file extension (e.g. \".pdf\")"
+msgstr ""
+
 #: UiStrings.resx$Month2Digit$Message
 msgid "Month (01-12)"
 msgstr "Tháng (01-12)"
@@ -902,6 +963,25 @@ msgstr "Tháng (01-12)"
 msgid "More info"
 msgstr "Thêm thông tin"
 
+#: UiStrings.resx$CropHelp$Message
+msgid "Mouse:\n"
+"Click and drag to move the crop handles.\n"
+"Or click and drag to draw the full area.\n\n"
+"Keyboard:\n"
+"Arrow keys move the bottom-right crop handle.\n"
+"Hold \"{0}\" to move the top-left handle instead.\n"
+"Hold \"{1}\" to move the whole selection at once.\n"
+"Hold \"{2}\" to move faster."
+msgstr ""
+
+#: UiStrings.resx$CombineHelp$Message
+msgid "Mouse:\n"
+"Click the buttons to change the combine orientation and alignment.\n\n"
+"Keyboard:\n"
+"Arrow keys change the combine orientation.\n"
+"Hold \"Shift\" to change the alignment instead (if the images aren't the same size)."
+msgstr ""
+
 #: UiStrings.resx$MoveDown$Message
 msgid "Move Down"
 msgstr "Chuyển xuống"
@@ -909,6 +989,10 @@ msgstr "Chuyển xuống"
 #: UiStrings.resx$MoveUp$Message
 msgid "Move Up"
 msgstr "Chuyển lên"
+
+#: UiStrings.resx$MoveUpDown$Message
+msgid "Move Up/Down"
+msgstr ""
 
 #: UiStrings.resx$OcrMultiLangFormTitle$Message
 msgid "Multiple Languages"
@@ -1096,7 +1180,6 @@ msgid "PDF Document (*.pdf)"
 msgstr "Tài liệu PDF  (*.pdf)"
 
 #: UiStrings.resx$PdfSettings$Message
-#: UiStrings.resx$PdfSettingsFormTitle$Message
 msgid "PDF Settings"
 msgstr "Cài đặt PDF"
 
@@ -1128,6 +1211,10 @@ msgstr "Tệp PNG  (*.png)"
 msgid "Page size:"
 msgstr "Kích thước trang:"
 
+#: UiStrings.resx$PagesReordered$Message
+msgid "Pages reordered."
+msgstr ""
+
 #: UiStrings.resx$PaperSourceLabel$Message
 msgid "Paper source:"
 msgstr "Trang gốc:"
@@ -1140,6 +1227,10 @@ msgstr "Mật Khẩu"
 msgid "Paste"
 msgstr "Dán"
 
+#: UiStrings.resx$PixelDimensionsLabel$Message
+msgid "Pixel dimensions:"
+msgstr ""
+
 #: UiStrings.resx$Placeholders$Message
 #: UiStrings.resx$PlaceholdersFormTitle$Message
 msgid "Placeholders"
@@ -1147,6 +1238,10 @@ msgstr ""
 
 #: UiStrings.resx$Port$Message
 msgid "Port"
+msgstr ""
+
+#: UiStrings.resx$PositionLabel$Message
+msgid "Position:"
 msgstr ""
 
 #: UiStrings.resx$PostProcessing$Message
@@ -1161,6 +1256,7 @@ msgstr ""
 msgid "Press Start when ready."
 msgstr "Nhấn Start khi đã sẵn sàng."
 
+#: UiStrings.resx$Preview$Message
 #: UiStrings.resx$PreviewFormTitle$Message
 msgid "Preview"
 msgstr "Xem trước"
@@ -1189,6 +1285,10 @@ msgstr "Hồ sơ:"
 #: UiStrings.resx$Profiles$Message
 #: UiStrings.resx$ProfilesFormTitle$Message
 msgid "Profiles"
+msgstr ""
+
+#: UiStrings.resx$ProfilesToolbar$Message
+msgid "Profiles toolbar"
 msgstr ""
 
 #: SettingsResources.resx$SaveButtonDefaultAction_PromptIfSelected$Message
@@ -1247,6 +1347,10 @@ msgstr "Thiết lập lại"
 msgid "Reset Image"
 msgstr "Thiết lập lại hình ảnh"
 
+#: UiStrings.resx$ResolutionDpiLabel$Message
+msgid "Resolution (dpi):"
+msgstr ""
+
 #: UiStrings.resx$ResolutionLabel$Message
 msgid "Resolution:"
 msgstr "Nghị quyết:"
@@ -1254,6 +1358,10 @@ msgstr "Nghị quyết:"
 #: UiStrings.resx$RestoreDefaults$Message
 msgid "Restore Defaults"
 msgstr "Khôi phục mặc định"
+
+#: UiStrings.resx$Retry$Message
+msgid "Retry"
+msgstr ""
 
 #: UiStrings.resx$Reverse$Message
 msgid "Reverse"
@@ -1267,10 +1375,15 @@ msgstr ""
 msgid "Reverse Selected"
 msgstr ""
 
+#: UiStrings.resx$ReverseBackSides$Message
+msgid "Reverse back sides"
+msgstr ""
+
 #: UiStrings.resx$Revert$Message
 msgid "Revert"
 msgstr "Trở lại"
 
+#: SettingsResources.resx$DockStyle_Right$Message
 #: SettingsResources.resx$HorizontalAlign_Right$Message
 msgid "Right"
 msgstr "Phải"
@@ -1402,10 +1515,6 @@ msgstr "Quét Ảnh"
 msgid "Scanner Sharing"
 msgstr ""
 
-#: MiscResources.resx$ScanPageProgress$Message
-msgid "Scanning page {0}"
-msgstr "Trang quét {0}"
-
 #: MiscResources.resx$BatchStatusScanPage$Message
 msgid "Scanning page {0} (scan {1})..."
 msgstr "Đang quét trang {0} (Quét {1})..."
@@ -1447,6 +1556,11 @@ msgstr "Chọn một cấu hình trước khi bấm Scan."
 msgid "Select one or more languages:"
 msgstr "Chọn một hoặc nhiều ngôn ngữ:"
 
+#: UiStrings.resx$CustomRotationHelp$Message
+msgid "Select the angle to rotate.\n"
+"Or click and drag to draw a line aligned with the page (vertically or horizontally)."
+msgstr ""
+
 #: MiscResources.resx$SelectedCount$Message
 msgid "Selected ({0})"
 msgstr "Chọn ({0})"
@@ -1483,6 +1597,10 @@ msgstr ""
 #: UiStrings.resx$Sharpen$Message
 msgid "Sharpen"
 msgstr "Độ nét"
+
+#: UiStrings.resx$ShiftKey$Message
+msgid "Shift"
+msgstr ""
 
 #: UiStrings.resx$Shortcut$Message
 msgid "Shortcut"
@@ -1524,6 +1642,14 @@ msgstr "Bỏ qua Lưu nhanh "
 msgid "Split"
 msgstr ""
 
+#: UiStrings.resx$SplitHorizontally$Message
+msgid "Split Horizontally"
+msgstr ""
+
+#: UiStrings.resx$SplitVertically$Message
+msgid "Split Vertically"
+msgstr ""
+
 #: UiStrings.resx$Start$Message
 msgid "Start"
 msgstr "Bắt Đầu"
@@ -1540,6 +1666,10 @@ msgstr "Kéo dãn ra vừa kích thước trang"
 msgid "Subject:"
 msgstr "Tiêu đề:"
 
+#: UiStrings.resx$Swap$Message
+msgid "Swap"
+msgstr ""
+
 #: MiscResources.resx$FileTypeTiff$Message
 msgid "TIFF File (*.tiff, *.tif)"
 msgstr ""
@@ -1552,28 +1682,14 @@ msgstr ""
 msgid "Technical Details"
 msgstr "Chi tiết kỹ thuật"
 
-#: MiscResources.resx$TesseractNotAvailable$Message
-#: SdkResources.resx$TesseractNotAvailable$Message
-msgid "The OCR engine is not available. Make sure to install the required package:"
-msgstr "OCR chưa được cài. Vui lòng cài đặt gói liên quan để thao tác.:"
-
 #: SdkResources.resx$OcrTimeout$Message
 msgid "The OCR operation timed out."
-msgstr ""
-
-#: MiscResources.resx$SaneNotAvailable$Message
-#: SdkResources.resx$SaneNotAvailable$Message
-msgid "The SANE driver is not available. Make sure to install the required packages:"
 msgstr ""
 
 #: MiscResources.resx$ImportErrorCouldNot$Message
 #: SdkResources.resx$ImportErrorCouldNot$Message
 msgid "The file '{0}' could not be imported."
 msgstr "Các tập tin '{0}' không thể chèn được."
-
-#: MiscResources.resx$ImportErrorNAPS2Pdf$Message
-msgid "The file '{0}' could not be imported. Only PDF files generated by NAPS2 can be imported."
-msgstr "Các tập tin '{0}' không thể chèn được. Chỉ những tập tin PDF được tạo bởi NAPS2 có thể được chèn."
 
 #: MiscResources.resx$FileInUse$Message
 msgid "The file could not be overwritten because it is currently in use."
@@ -1660,8 +1776,39 @@ msgstr "Thời gian giữa quét (giây):"
 msgid "Title:"
 msgstr "Tiêu đề:"
 
+#: UiStrings.resx$ManualDuplexHelp$Message
+msgid "To scan both sides of a multi-page document with your feeder scanner, you can select \"Duplex\" as your paper source if your scanner supports it.\n"
+"      \n"
+"If your scanner doesn't support \"Duplex\" scanning, follow these instructions:\n"
+"1. Scan the front sides of the document\n"
+"2. Flip the document over\n"
+"3. Scan the back sides of the document\n"
+"4. Click \"Manual Duplex\"\n"
+"5. Depending on the physical orientation of your scanner, you may need to check \"Reverse back sides\""
+msgstr ""
+
+#: UiStrings.resx$ToggleOrientation$Message
+msgid "Toggle Orientation"
+msgstr ""
+
+#: UiStrings.resx$ToggleView$Message
+msgid "Toggle View"
+msgstr ""
+
+#: UiStrings.resx$Toolbar$Message
+msgid "Toolbar"
+msgstr ""
+
+#: UiStrings.resx$ToolbarSettings$Message
+msgid "Toolbar Settings"
+msgstr ""
+
 #: UiStrings.resx$Tools$Message
 msgid "Tools"
+msgstr ""
+
+#: SettingsResources.resx$DockStyle_Top$Message
+msgid "Top"
 msgstr ""
 
 #: UiStrings.resx$TwainImplLabel$Message
@@ -1712,6 +1859,10 @@ msgstr "Đang cập nhật..."
 msgid "Uploading email..."
 msgstr "Đang tải lên email..."
 
+#: UiStrings.resx$UseJpegCompression$Message
+msgid "Use JPEG compression"
+msgstr ""
+
 #: UiStrings.resx$UseNativeUi$Message
 msgid "Use native UI"
 msgstr "Sử dụng giao diện người dùng tự nhiên"
@@ -1753,6 +1904,10 @@ msgstr "Đang đợi cho phép..."
 msgid "Waiting for scan {0}..."
 msgstr "Đang chờ quét {0}..."
 
+#: UiStrings.resx$WaitingToConnect$Message
+msgid "Waiting to connect."
+msgstr ""
+
 #: UiStrings.resx$WhiteThreshold$Message
 msgid "White Threshold"
 msgstr "Ngưỡng trắng"
@@ -1768,11 +1923,6 @@ msgstr "Năm"
 #: UiStrings.resx$Year2Digit$Message
 msgid "Year (00-99)"
 msgstr "Năm (00-99)"
-
-#: MiscResources.resx$PdfNoPermissionToExtractContent$Message
-#: SdkResources.resx$PdfNoPermissionToExtractContent$Message
-msgid "You do not have permission to copy content from the file '{0}'."
-msgstr "Bạn không có quyền sao chép nội dung từ file '{0}'."
 
 #: MiscResources.resx$DontHavePermission$Message
 msgid "You don't have permission to save files at this location."
@@ -1804,14 +1954,10 @@ msgstr ""
 
 #: SettingsResources.resx$PageSizeUnit_Inch$Message
 msgid "in"
-msgstr "trong"
+msgstr "inch"
 
 #: SettingsResources.resx$PageSizeUnit_Millimetre$Message
 msgid "mm"
-msgstr ""
-
-#: MiscResources.resx$OfN$Message
-msgid "of {0}"
 msgstr ""
 
 #: SettingsResources.resx$TwainImpl_X64$Message

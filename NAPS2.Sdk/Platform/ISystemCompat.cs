@@ -17,6 +17,8 @@ internal interface ISystemCompat
     bool SupportsShowPageNumbers { get; }
     
     bool SupportsProfilesToolbar { get; }
+
+    bool SupportsToolbarCustomization { get; }
     
     bool SupportsButtonActions { get; }
 
@@ -52,11 +54,19 @@ internal interface ISystemCompat
 
     string PdfiumLibraryName { get; }
 
+    string JpegLibraryName { get; }
+
     string[]? SaneLibraryDeps { get; }
 
     string SaneLibraryName { get; }
 
     bool IsLibUsbReliable { get; }
+
+    /// <summary>
+    /// The default paper size for the user's system (e.g. Letter in the US, A4 in most other places), or null if it
+    /// can't be determined or isn't a well-known size.
+    /// </summary>
+    PageSize? SystemDefaultPageSize { get; }
 
     IntPtr LoadLibrary(string path);
 

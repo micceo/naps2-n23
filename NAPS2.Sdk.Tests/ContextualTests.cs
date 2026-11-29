@@ -20,7 +20,7 @@ public class ContextualTests : IDisposable
 
         ImageContext = TestImageContextFactory.Get();
         ScanningContext = new ScanningContext(ImageContext);
-        ScanningContext.TempFolderPath = Path.Combine(FolderPath, "temp");
+        ScanningContext.TempFolderPath = P("temp");
         Directory.CreateDirectory(ScanningContext.TempFolderPath);
     }
 
@@ -42,6 +42,8 @@ public class ContextualTests : IDisposable
 
     public DirectoryInfo Folder { get; }
 
+    public string P(params string[] paths) => Path.Combine([FolderPath, ..paths]);
+
     public IMemoryImage LoadImage(byte[] resource)
     {
         return ImageContext.Load(new MemoryStream(resource));
@@ -59,15 +61,15 @@ public class ContextualTests : IDisposable
 
     public void SetUpFileStorage()
     {
-        ScanningContext.RecoveryPath = Path.Combine(FolderPath, "recovery");
+        ScanningContext.RecoveryPath = P("recovery");
         ScanningContext.FileStorageManager = FileStorageManager.CreateFolder(ScanningContext.RecoveryPath);
     }
 
     public void SetUpOcr()
     {
-        var best = Path.Combine(FolderPath, "best");
+        var best = P("best");
         Directory.CreateDirectory(best);
-        var fast = Path.Combine(FolderPath, "fast");
+        var fast = P("fast");
         Directory.CreateDirectory(fast);
 
         var depsRoot = Environment.GetEnvironmentVariable("NAPS2_TEST_DEPS");
@@ -77,27 +79,21 @@ public class ContextualTests : IDisposable
         ScanningContext.OcrEngine = TesseractOcrEngine.CustomWithModes(tesseractPath, FolderPath);
     }
 
-    public void SetUpFakeOcr(Dictionary<IMemoryImage, string> ocrTextByImage = null, string ifNoMatch = null, int delay = 200)
+    public void SetUpFakeOcr(Dictionary<IMemoryImage, string> ocrTextByImage = null, string ifNoMatch = null, int delay = 200,
+        bool splitWords = false)
     {
         var ocrMock = Substitute.For<IOcrEngine>();
         ocrMock.ProcessImage(ScanningContext, Arg.Any<string>(), Arg.Any<OcrParams>(), Arg.Any<CancellationToken>())
             .Returns(
                 async x =>
                 {
-                    var path = (string) x[1];
-                    var ocrParams = (OcrParams) x[2];
+                    var path = (string) x[1]!;
+                    var ocrParams = (OcrParams) x[2]!;
                     var ocrImage = ImageContext.Load(path);
                     await Task.Delay(delay);
 
-                    OcrResult CreateOcrResult(string text)
-                    {
-                        var word = new OcrResultElement(text, ocrParams.LanguageCode!, false,
-                            (10, 10, 10, 10), 20, 10, ImmutableList<OcrResultElement>.Empty);
-                        var line = new OcrResultElement(text, ocrParams.LanguageCode!, false,
-                            (10, 10, 10, 10), 20, 10, ImmutableList.Create(word));
-                        var list = ImmutableList.Create(line);
-                        return new((0, 0, 100, 100), list, list);
-                    }
+                    OcrResult CreateOcrResult(string text) =>
+                        CreateFakeOcrResult(text, ocrParams.LanguageCode!, splitWords);
 
                     if (ocrTextByImage != null)
                     {
@@ -120,6 +116,45 @@ public class ContextualTests : IDisposable
                     return null;
                 });
         ScanningContext.OcrEngine = ocrMock;
+    }
+
+    /// <summary>
+    /// Creates the OCR result used by SetUpFakeOcr, with page bounds of 100x100. If splitWords is true, the text is
+    /// split into lines (by "\n") and words (by " "), with each word's width proportional to its length.
+    /// Otherwise, the whole text is a single word.
+    /// </summary>
+    public static OcrResult CreateFakeOcrResult(string text, string languageCode, bool splitWords)
+    {
+        if (splitWords)
+        {
+            var allWords = new List<OcrResultElement>();
+            var lines = new List<OcrResultElement>();
+            int y = 10;
+            foreach (var lineText in text.Split('\n'))
+            {
+                var words = new List<OcrResultElement>();
+                int x = 10;
+                foreach (var wordText in lineText.Split(' '))
+                {
+                    // Width proportional to the word length, with a gap between words
+                    int w = wordText.Length * 2;
+                    words.Add(new OcrResultElement(wordText, languageCode, false,
+                        (x, y, w, 10), y + 10, 10, ImmutableList<OcrResultElement>.Empty));
+                    x += w + 2;
+                }
+                lines.Add(new OcrResultElement(lineText, languageCode, false,
+                    (10, y, x - 12, 10), y + 10, 10, words.ToImmutableList()));
+                allWords.AddRange(words);
+                y += 15;
+            }
+            return new((0, 0, 100, 100), allWords.ToImmutableList(), lines.ToImmutableList());
+        }
+        var word = new OcrResultElement(text, languageCode, false,
+            (10, 10, 10, 10), 20, 10, ImmutableList<OcrResultElement>.Empty);
+        var line = new OcrResultElement(text, languageCode, false,
+            (10, 10, 10, 10), 20, 10, ImmutableList.Create(word));
+        var list = ImmutableList.Create(line);
+        return new((0, 0, 100, 100), list, list);
     }
 
     public string CopyResourceToFile(byte[] resource, string folder, string fileName)
@@ -194,10 +229,17 @@ public class ContextualTests : IDisposable
             // We don't log tracing to the test output as it fills up the limited output space too quickly
             if (logLevel == LogLevel.Trace) return;
 
-            _testOutputHelper.WriteLine(state.ToString());
-            if (exception != null)
+            try
             {
-                _testOutputHelper.WriteLine(exception.ToString());
+                _testOutputHelper.WriteLine(state.ToString());
+                if (exception != null)
+                {
+                    _testOutputHelper.WriteLine(exception.ToString());
+                }
+            }
+            catch (InvalidOperationException)
+            {
+                // Background work (e.g. timers) can log after the test has finished, which xunit doesn't allow
             }
         }
 

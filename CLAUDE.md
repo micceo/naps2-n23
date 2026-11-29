@@ -106,8 +106,9 @@ plumbing since the feature didn't work at all before).
 
 `ScanController` dispatches by `ScanOptions.Driver` to the matching bridge under `NAPS2.Sdk/Scan/Internal/`.
 After the physical scan, `RemotePostProcessor.DoInitialTransforms` (`NAPS2.Sdk/Scan/Internal/RemotePostProcessor.cs`)
-applies software-side transforms in a specific, load-bearing order - currently: scale, then black/white
-threshold, then crop/stretch. Scale is deliberately applied *before* thresholding so that scanning at a
+applies software-side transforms in a specific, load-bearing order - currently: crop/stretch, then scale,
+then black/white threshold (crop/stretch first since upstream v8.6.0, because it derives page dimensions from
+the full-resolution image's DPI). Scale is deliberately applied *before* thresholding so that scanning at a
 higher DPI and downscaling acts as oversampling (antialiases before the final binarize) instead of just
 producing a grayscale result; see the comment in that method before reordering anything there.
 

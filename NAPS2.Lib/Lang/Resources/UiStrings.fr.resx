@@ -27,6 +27,9 @@
   <data name="OK" xml:space="preserve">
     <value>OK</value>
   </data>
+  <data name="Retry" xml:space="preserve">
+    <value>Ressayer</value>
+  </data>
   <data name="Donate" xml:space="preserve">
     <value>Faire un don</value>
   </data>
@@ -159,6 +162,9 @@
   <data name="MoveDown" xml:space="preserve">
     <value>Descendre</value>
   </data>
+  <data name="MoveUpDown" xml:space="preserve">
+    <value>Monter/Descendre</value>
+  </data>
   <data name="Reorder" xml:space="preserve">
     <value>Réordonner</value>
   </data>
@@ -194,6 +200,9 @@
   </data>
   <data name="Settings" xml:space="preserve">
     <value>Paramètres</value>
+  </data>
+  <data name="GeneralSettings" xml:space="preserve">
+    <value>Paramètres généraux</value>
   </data>
   <data name="Interface" xml:space="preserve">
     <value>Interface</value>
@@ -285,12 +294,6 @@
   <data name="EsclDriver" xml:space="preserve">
     <value>Pilote eSCL</value>
   </data>
-  <data name="EsclNetworkDriver" xml:space="preserve">
-    <value>Pilote réseau eSCL</value>
-  </data>
-  <data name="EsclUsbDriver" xml:space="preserve">
-    <value>Pilote USB eSCL</value>
-  </data>
   <data name="AppleDriver" xml:space="preserve">
     <value>Pilote Apple</value>
   </data>
@@ -381,7 +384,7 @@
   <data name="OcrModeLabel" xml:space="preserve">
     <value>Mode de l'OCR :</value>
   </data>
-  <data name="OcrPreProcessing" xml:space="preserve">
+  <data name="FixWhiteBalanceAndRemoveNoise" xml:space="preserve">
     <value>Corriger la balance des blancs et supprimer le bruit</value>
   </data>
   <data name="RunOcrAfterScanning" xml:space="preserve">
@@ -426,6 +429,9 @@
   <data name="Revert" xml:space="preserve">
     <value>Rétablir</value>
   </data>
+  <data name="AutoCrop" xml:space="preserve">
+    <value>Recadrage automatique</value>
+  </data>
   <data name="ApplyToSelected" xml:space="preserve">
     <value>Appliquer aux {0} images sélectionnées</value>
   </data>
@@ -453,6 +459,9 @@
   <data name="SinglePageFiles" xml:space="preserve">
     <value>Fichiers à page unique</value>
   </data>
+  <data name="AllowJbig2Compression" xml:space="preserve">
+    <value>Allow JBIG2 compression</value>
+  </data>
   <data name="EncryptPdf" xml:space="preserve">
     <value>Chiffrer le PDF</value>
   </data>
@@ -461,9 +470,6 @@
   </data>
   <data name="RestoreDefaults" xml:space="preserve">
     <value>Valeurs par défaut</value>
-  </data>
-  <data name="PdfSettingsFormTitle" xml:space="preserve">
-    <value>Paramètres PDF</value>
   </data>
   <data name="AllowPrinting" xml:space="preserve">
     <value>Permettre l'impression</value>
@@ -579,12 +585,6 @@
   <data name="CompressionLabel" xml:space="preserve">
     <value>Compression :</value>
   </data>
-  <data name="ImageSettingsFormTitle" xml:space="preserve">
-    <value>Paramètres d'image</value>
-  </data>
-  <data name="EmailSettingsFormTitle" xml:space="preserve">
-    <value>Paramètres de messagerie</value>
-  </data>
   <data name="SettingsFormTitle" xml:space="preserve">
     <value>Paramètres</value>
   </data>
@@ -684,6 +684,9 @@
   <data name="DeskewScannedPages" xml:space="preserve">
     <value>Réaligner les pages numérisées</value>
   </data>
+  <data name="AutoCropScannedPages" xml:space="preserve">
+    <value>Recadrage automatique des pages numérisées</value>
+  </data>
   <data name="BrightnessContrastAfterScan" xml:space="preserve">
     <value>Appliquer la luminosité/contraste après acquisition</value>
   </data>
@@ -707,6 +710,9 @@
   </data>
   <data name="TwainImplLabel" xml:space="preserve">
     <value>Implémentation TWAIN :</value>
+  </data>
+  <data name="AppleImplLabel" xml:space="preserve">
+    <value>Mise en œuvre du pilote d’Apple :</value>
   </data>
   <data name="BatchScanFormTitle" xml:space="preserve">
     <value>Acquisition par lot</value>
@@ -816,8 +822,17 @@
   <data name="Connect" xml:space="preserve">
     <value>Connecter</value>
   </data>
+  <data name="WaitingToConnect" xml:space="preserve">
+    <value>Attente de connexion.</value>
+  </data>
+  <data name="Connecting" xml:space="preserve">
+    <value>Connexion en cours…</value>
+  </data>
   <data name="ConnectionError" xml:space="preserve">
     <value>Erreur de connexion.</value>
+  </data>
+  <data name="ConnectionTimedOut" xml:space="preserve">
+    <value>Délai de connexion expiré.</value>
   </data>
   <data name="AlwaysAsk" xml:space="preserve">
     <value>Toujours demander</value>
@@ -841,9 +856,6 @@
     <value>Scanner introuvable ? Afficher les limites du Flatpak NAPS2.</value>
   </data>
   <data name="KeyboardShortcuts" xml:space="preserve">
-    <value>Raccourcis clavier</value>
-  </data>
-  <data name="KeyboardShortcutsFormTitle" xml:space="preserve">
     <value>Raccourcis clavier</value>
   </data>
   <data name="ScanWithProfile" xml:space="preserve">
@@ -884,5 +896,146 @@
   </data>
   <data name="StopScannerSharing" xml:space="preserve">
     <value>Arrêter le partage de scanner</value>
+  </data>
+  <data name="CropHelp" xml:space="preserve">
+    <value>Mouse:
+Click and drag to move the crop handles.
+Or click and drag to draw the full area.
+
+Keyboard:
+Arrow keys move the bottom-right crop handle.
+Hold "{0}" to move the top-left handle instead.
+Hold "{1}" to move the whole selection at once.
+Hold "{2}" to move faster.</value>
+  </data>
+  <data name="SplitHelp" xml:space="preserve">
+    <value>Cliquer sur les boutons ou utiliser les touches fléchées pour modifier l’orientation de l'outil.</value>
+  </data>
+  <data name="CombineHelp" xml:space="preserve">
+    <value>Mouse:
+Click the buttons to change the combine orientation and alignment.
+
+Keyboard:
+Arrow keys change the combine orientation.
+Hold "Shift" to change the alignment instead (if the images aren't the same size).</value>
+  </data>
+  <data name="CustomRotationHelp" xml:space="preserve">
+    <value>Select the angle to rotate.
+Or click and drag to draw a line aligned with the page (vertically or horizontally).</value>
+  </data>
+  <data name="ManualDuplex" xml:space="preserve">
+    <value>Duplex manuel</value>
+  </data>
+  <data name="ManualDuplexPreview" xml:space="preserve">
+    <value>Duplex manuel (aperçu)</value>
+  </data>
+  <data name="ManualDuplexFormTitle" xml:space="preserve">
+    <value>Duplex manuel</value>
+  </data>
+  <data name="AlwaysShowPreview" xml:space="preserve">
+    <value>Toujours afficher l’aperçu</value>
+  </data>
+  <data name="ReverseBackSides" xml:space="preserve">
+    <value>Inverser les versos</value>
+  </data>
+  <data name="ManualDuplexHelp" xml:space="preserve">
+    <value>To scan both sides of a multi-page document with your feeder scanner, you can select "Duplex" as your paper source if your scanner supports it.
+      
+If your scanner doesn't support "Duplex" scanning, follow these instructions:
+1. Scan the front sides of the document
+2. Flip the document over
+3. Scan the back sides of the document
+4. Click "Manual Duplex"
+5. Depending on the physical orientation of your scanner, you may need to check "Reverse back sides"</value>
+  </data>
+  <data name="Preview" xml:space="preserve">
+    <value>Aperçu</value>
+  </data>
+  <data name="PagesReordered" xml:space="preserve">
+    <value>Pages réordonnées.</value>
+  </data>
+  <data name="ControlKey" xml:space="preserve">
+    <value>Ctrl</value>
+  </data>
+  <data name="AltKey" xml:space="preserve">
+    <value>Alt</value>
+  </data>
+  <data name="ShiftKey" xml:space="preserve">
+    <value>Maj</value>
+  </data>
+  <data name="Compress" xml:space="preserve">
+    <value>Compression</value>
+  </data>
+  <data name="ResolutionDpiLabel" xml:space="preserve">
+    <value>Résolution (ppp) :</value>
+  </data>
+  <data name="DimensionsLabel" xml:space="preserve">
+    <value>Dimensions :</value>
+  </data>
+  <data name="PixelDimensionsLabel" xml:space="preserve">
+    <value>Dimensions en pixels :</value>
+  </data>
+  <data name="UseJpegCompression" xml:space="preserve">
+    <value>JPEG compressé</value>
+  </data>
+  <data name="JpegQualityLabel" xml:space="preserve">
+    <value>Qualité JPEG :</value>
+  </data>
+  <data name="MissingFileExtension" xml:space="preserve">
+    <value>Extension de fichier manquante (par ex. « .pdf »)</value>
+  </data>
+  <data name="AlignLeft" xml:space="preserve">
+    <value>Aligner à gauche</value>
+  </data>
+  <data name="AlignCenter" xml:space="preserve">
+    <value>Centrer</value>
+  </data>
+  <data name="AlignRight" xml:space="preserve">
+    <value>Aligner à droite</value>
+  </data>
+  <data name="AlignTop" xml:space="preserve">
+    <value>Aligner en haut</value>
+  </data>
+  <data name="AlignMiddle" xml:space="preserve">
+    <value>Centrer</value>
+  </data>
+  <data name="AlignBottom" xml:space="preserve">
+    <value>Aligner en bas</value>
+  </data>
+  <data name="Swap" xml:space="preserve">
+    <value>Permuter</value>
+  </data>
+  <data name="SplitVertically" xml:space="preserve">
+    <value>Diviser verticalement</value>
+  </data>
+  <data name="SplitHorizontally" xml:space="preserve">
+    <value>Diviser horizontalement</value>
+  </data>
+  <data name="Help" xml:space="preserve">
+    <value>Aide</value>
+  </data>
+  <data name="ToggleOrientation" xml:space="preserve">
+    <value>Basculer l’orientation</value>
+  </data>
+  <data name="ToggleView" xml:space="preserve">
+    <value>Basculer l’affichage</value>
+  </data>
+  <data name="ToolbarSettings" xml:space="preserve">
+    <value>Paramètres de barre d’outils</value>
+  </data>
+  <data name="CustomizeToolbar" xml:space="preserve">
+    <value>Personnaliser la barre d’outils</value>
+  </data>
+  <data name="Toolbar" xml:space="preserve">
+    <value>Barre d’outils</value>
+  </data>
+  <data name="ProfilesToolbar" xml:space="preserve">
+    <value>Barre d’outils de profiles</value>
+  </data>
+  <data name="PositionLabel" xml:space="preserve">
+    <value>Position :</value>
+  </data>
+  <data name="ButtonsLabel" xml:space="preserve">
+    <value>Boutons :</value>
   </data>
 </root>

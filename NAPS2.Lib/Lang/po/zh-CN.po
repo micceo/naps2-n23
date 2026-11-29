@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: naps2\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2016-04-19 21:51+0000\n"
-"PO-Revision-Date: 2025-08-30 22:28\n"
+"PO-Revision-Date: 2026-11-19 01:21\n"
 "Last-Translator: \n"
 "Language-Team: Chinese Simplified\n"
 "Language: zh\n"
@@ -49,7 +49,7 @@ msgstr "A4 (210 x 297 毫米)"
 
 #: SettingsResources.resx$PageSize_A5$Message
 msgid "A5 (148x210 mm)"
-msgstr "A5(149 x 210 毫米)"
+msgstr "A5(148 x 210 毫米)"
 
 #: UiStrings.resx$About$Message
 #: UiStrings.resx$AboutFormTitle$Message
@@ -71,6 +71,30 @@ msgstr "高级"
 #: UiStrings.resx$AdvancedProfileFormTitle$Message
 msgid "Advanced Profile Settings"
 msgstr "高级配置文件设置"
+
+#: UiStrings.resx$AlignBottom$Message
+msgid "Align Bottom"
+msgstr "底部对齐"
+
+#: UiStrings.resx$AlignCenter$Message
+msgid "Align Center"
+msgstr "居中对齐"
+
+#: UiStrings.resx$AlignLeft$Message
+msgid "Align Left"
+msgstr "左对齐"
+
+#: UiStrings.resx$AlignMiddle$Message
+msgid "Align Middle"
+msgstr "垂直居中"
+
+#: UiStrings.resx$AlignRight$Message
+msgid "Align Right"
+msgstr "右对齐"
+
+#: UiStrings.resx$AlignTop$Message
+msgid "Align Top"
+msgstr "顶端对齐"
 
 #: MiscResources.resx$AllCount$Message
 msgid "All ({0})"
@@ -108,9 +132,17 @@ msgstr "允许填写表单"
 msgid "Allow Full Quality Printing"
 msgstr "允许完全质量打印"
 
+#: UiStrings.resx$AllowJbig2Compression$Message
+msgid "Allow JBIG2 compression"
+msgstr ""
+
 #: UiStrings.resx$AllowPrinting$Message
 msgid "Allow Printing"
 msgstr "允许打印"
+
+#: UiStrings.resx$AltKey$Message
+msgid "Alt"
+msgstr "Alt"
 
 #: UiStrings.resx$AltDeinterleave$Message
 msgid "Alternate Deinterleave"
@@ -129,9 +161,9 @@ msgstr "总是询问"
 msgid "Always Prompt"
 msgstr "总是提示"
 
-#: MiscResources.resx$PdfImportComponentNeeded$Message
-msgid "An additional component is needed to import this PDF file. Would you like to download it now?"
-msgstr "需要额外的组件来导入这个 PDF 文件，您想要现在开始下载吗？"
+#: UiStrings.resx$AlwaysShowPreview$Message
+msgid "Always show preview"
+msgstr "始终显示预览"
 
 #: SdkResources.resx$OcrError$Message
 msgid "An error occurred running OCR."
@@ -178,13 +210,13 @@ msgstr "批量扫描时发生未知错误."
 msgid "An update is available."
 msgstr "有可用的更新."
 
-#: MiscResources.resx$OcrUpdateAvailable$Message
-msgid "An update to OCR is available."
-msgstr "OCR 有可用的更新."
-
 #: UiStrings.resx$AppleDriver$Message
 msgid "Apple Driver"
 msgstr "Apple 驱动程序"
+
+#: UiStrings.resx$AppleImplLabel$Message
+msgid "Apple Driver Implementation:"
+msgstr "苹果驱动器实现："
 
 #: SettingsResources.resx$EmailProviderType_AppleMail$Message
 msgid "Apple Mail"
@@ -222,10 +254,6 @@ msgstr "您确定要删除这个{0} 配置吗？"
 msgid "Are you sure you want to delete {0} item(s)?"
 msgstr "您确定要删除{0} 个项目吗?"
 
-#: MiscResources.resx$ConfirmDeleteMultipleProfiles$Message
-msgid "Are you sure you want to delete {0} profiles?"
-msgstr "您确定要删除{0} 个配置吗？"
-
 #: UiStrings.resx$ConfirmDeleteSharedDevice$Message
 msgid "Are you sure you want to stop sharing {0}?"
 msgstr "您确定想要停止分享 {0} 吗？"
@@ -258,6 +286,14 @@ msgstr "自动"
 #: UiStrings.resx$AutoSaveSettingsFormTitle$Message
 msgid "Auto Save Settings"
 msgstr "自动保存设置"
+
+#: UiStrings.resx$AutoCrop$Message
+msgid "Auto-Crop"
+msgstr "自动裁剪"
+
+#: UiStrings.resx$AutoCropScannedPages$Message
+msgid "Auto-crop scanned pages"
+msgstr "自动裁剪已扫描页面"
 
 #: UiStrings.resx$AutoIncrementing1Digit$Message
 msgid "Auto-incrementing number (1 digits)"
@@ -325,6 +361,10 @@ msgstr "黑白"
 msgid "Blank Pages"
 msgstr "空白页"
 
+#: SettingsResources.resx$DockStyle_Bottom$Message
+msgid "Bottom"
+msgstr "底部"
+
 #: UiStrings.resx$BrightnessContrast$Message
 msgid "Brightness / Contrast"
 msgstr "亮度/对比度"
@@ -332,6 +372,10 @@ msgstr "亮度/对比度"
 #: UiStrings.resx$BrightnessLabel$Message
 msgid "Brightness:"
 msgstr "亮度:"
+
+#: UiStrings.resx$ButtonsLabel$Message
+msgid "Buttons:"
+msgstr "按钮："
 
 #: SettingsResources.resx$TiffComp_Ccitt4$Message
 msgid "CCITT4"
@@ -395,6 +439,10 @@ msgstr "清除全部"
 msgid "Clear images after saving"
 msgstr "保存后清除图片"
 
+#: UiStrings.resx$SplitHelp$Message
+msgid "Click the buttons or use the arrow keys to change the split orientation."
+msgstr "点击按钮或使用方向键更改分割方向。"
+
 #: MiscResources.resx$Close$Message
 msgid "Close"
 msgstr "关闭"
@@ -411,6 +459,10 @@ msgstr "与扫描设备的通信中断"
 msgid "Compatibility"
 msgstr "兼容性"
 
+#: UiStrings.resx$Compress$Message
+msgid "Compress"
+msgstr "压缩"
+
 #: UiStrings.resx$CompressionLabel$Message
 msgid "Compression:"
 msgstr "压缩:"
@@ -419,9 +471,17 @@ msgstr "压缩:"
 msgid "Connect"
 msgstr "连接"
 
+#: UiStrings.resx$Connecting$Message
+msgid "Connecting..."
+msgstr "正在连接……"
+
 #: UiStrings.resx$ConnectionError$Message
 msgid "Connection error."
 msgstr "连接出错"
+
+#: UiStrings.resx$ConnectionTimedOut$Message
+msgid "Connection timed out."
+msgstr "连接超时。"
 
 #: UiStrings.resx$ContrastLabel$Message
 msgid "Contrast:"
@@ -455,6 +515,10 @@ msgstr "裁剪"
 msgid "Crop to page size"
 msgstr "裁剪到页面大小"
 
+#: UiStrings.resx$ControlKey$Message
+msgid "Ctrl"
+msgstr "Ctrl"
+
 #: MiscResources.resx$CustomPageSizeFormat$Message
 msgid "Custom ({0}x{1} {2})"
 msgstr "自定义 ({0}x{1} {2})"
@@ -480,6 +544,10 @@ msgstr "自定义 SMTP"
 msgid "Custom..."
 msgstr "自定义..."
 
+#: UiStrings.resx$CustomizeToolbar$Message
+msgid "Customize Toolbar"
+msgstr "自定义工具栏"
+
 #: SettingsResources.resx$Theme_Dark$Message
 msgid "Dark"
 msgstr "深色"
@@ -488,6 +556,7 @@ msgstr "深色"
 msgid "Day (01-31)"
 msgstr "日 (01-31)"
 
+#: SettingsResources.resx$AppleImpl_Default$Message
 #: SettingsResources.resx$PdfCompat_Default$Message
 #: SettingsResources.resx$Theme_Default$Message
 #: SettingsResources.resx$TwainImpl_Default$Message
@@ -533,6 +602,10 @@ msgstr "设备:"
 msgid "Dimensions"
 msgstr "尺寸"
 
+#: UiStrings.resx$DimensionsLabel$Message
+msgid "Dimensions:"
+msgstr "尺寸:"
+
 #: UiStrings.resx$DisplayNameLabel$Message
 msgid "Display name:"
 msgstr "显示名称:"
@@ -558,10 +631,6 @@ msgstr "下载"
 msgid "Download Error"
 msgstr "下载错误"
 
-#: MiscResources.resx$DownloadNeeded$Message
-msgid "Download Needed"
-msgstr "需要下载"
-
 #: UiStrings.resx$DownloadProgressFormTitle$Message
 msgid "Download Progress"
 msgstr "下载进度"
@@ -577,14 +646,6 @@ msgstr "输稿器（双面）"
 #: UiStrings.resx$EsclDriver$Message
 msgid "ESCL Driver"
 msgstr "ESCL 驱动程序"
-
-#: UiStrings.resx$EsclNetworkDriver$Message
-msgid "ESCL Network Driver"
-msgstr "ESCL 网络驱动程序"
-
-#: UiStrings.resx$EsclUsbDriver$Message
-msgid "ESCL USB Driver"
-msgstr "ESCL USB 驱动程序"
 
 #: UiStrings.resx$Edit$Message
 msgid "Edit"
@@ -625,7 +686,6 @@ msgid "Email Selected as PDF"
 msgstr "发送所选页（PDF）"
 
 #: UiStrings.resx$EmailSettings$Message
-#: UiStrings.resx$EmailSettingsFormTitle$Message
 msgid "Email Settings"
 msgstr "邮件设置"
 
@@ -645,10 +705,6 @@ msgstr "加密 PDF"
 msgid "Encryption"
 msgstr "加密"
 
-#: MiscResources.resx$FileTypeEmf$Message
-msgid "Enhanced Windows MetaFile (*.emf)"
-msgstr "增强的 Windows 图元文件 (*.emf)"
-
 #: MiscResources.resx$Error$Message
 #: UiStrings.resx$ErrorFormTitle$Message
 msgid "Error"
@@ -662,10 +718,6 @@ msgstr "启动应用程序 {0} 出错"
 #: UiStrings.resx$EstimatedDownloadSize$Message
 msgid "Estimated download size: {0} MB"
 msgstr "估计下载大小: {0} MB"
-
-#: MiscResources.resx$FileTypeExif$Message
-msgid "Exchangeable Image File (*.exif)"
-msgstr "可交换图像文件 (*.exif)"
 
 #: UiStrings.resx$ExcludeBlankPages$Message
 msgid "Exclude blank pages"
@@ -687,7 +739,11 @@ msgstr "文件名"
 msgid "File Path:"
 msgstr "文件路径:"
 
-#: UiStrings.resx$OcrPreProcessing$Message
+#: SettingsResources.resx$AppleImpl_FileTransfer$Message
+msgid "File Transfer"
+msgstr "文件传输"
+
+#: UiStrings.resx$FixWhiteBalanceAndRemoveNoise$Message
 msgid "Fix white balance and remove noise"
 msgstr "修复白平衡并移除噪点"
 
@@ -707,9 +763,9 @@ msgstr "翻转偶数页面"
 msgid "For high JPEG qualities (80+), also increase Image Quality in your profile for best results."
 msgstr "对于 JPEG 高质量 (80+)，还可以在配置文件中增加图像质量，以获得最佳效果."
 
-#: MiscResources.resx$FileTypeGif$Message
-msgid "GIF File (*.gif)"
-msgstr "GIF 文件 (*.gif)"
+#: UiStrings.resx$GeneralSettings$Message
+msgid "General Settings"
+msgstr "一般设置"
 
 #: UiStrings.resx$GetMoreLanguages$Message
 msgid "Get more languages"
@@ -726,6 +782,10 @@ msgstr "Gmail"
 #: SettingsResources.resx$BitDepth_8Grayscale$Message
 msgid "Grayscale"
 msgstr "灰阶"
+
+#: UiStrings.resx$Help$Message
+msgid "Help"
+msgstr "帮助"
 
 #: UiStrings.resx$HorizontalAlignLabel$Message
 msgid "Horizontal align:"
@@ -760,7 +820,6 @@ msgid "Image Quality"
 msgstr "图像质量"
 
 #: UiStrings.resx$ImageSettings$Message
-#: UiStrings.resx$ImageSettingsFormTitle$Message
 msgid "Image Settings"
 msgstr "图像设定"
 
@@ -788,22 +847,6 @@ msgstr "正在导入..."
 msgid "Install {0}"
 msgstr "安装 {0}"
 
-#: MiscResources.resx$InstallComplete$Message
-msgid "Installation Complete"
-msgstr "安装完成"
-
-#: MiscResources.resx$InstallFailedTitle$Message
-msgid "Installation Failed"
-msgstr "安装失败"
-
-#: MiscResources.resx$InstallCompletePromptRestart$Message
-msgid "Installation complete. Do you want to restart NAPS2 now?"
-msgstr "安装完成。您需要立即重新启动 NAPS2 吗？"
-
-#: MiscResources.resx$InstallFailed$Message
-msgid "Installation failed."
-msgstr "安装失败."
-
 #: UiStrings.resx$Interface$Message
 msgid "Interface"
 msgstr "界面"
@@ -815,6 +858,10 @@ msgstr "取消奇偶页分别排列"
 #: MiscResources.resx$FileTypeJpeg$Message
 msgid "JPEG File (*.jpg, *.jpeg)"
 msgstr "JPEG 文件(*.jpg, *.jpeg)"
+
+#: UiStrings.resx$JpegQualityLabel$Message
+msgid "JPEG quality:"
+msgstr "JPEG 质量："
 
 #: MiscResources.resx$FileTypeJp2$Message
 msgid "JPEG2000 File (*.jp2, *.jpx)"
@@ -829,7 +876,6 @@ msgid "Keep images across sessions"
 msgstr "在整个会话期间保留图像"
 
 #: UiStrings.resx$KeyboardShortcuts$Message
-#: UiStrings.resx$KeyboardShortcutsFormTitle$Message
 msgid "Keyboard Shortcuts"
 msgstr "键盘快捷键"
 
@@ -849,6 +895,7 @@ msgstr "语言"
 msgid "Leave a Review"
 msgstr "撰写评论"
 
+#: SettingsResources.resx$DockStyle_Left$Message
 #: SettingsResources.resx$HorizontalAlign_Left$Message
 msgid "Left"
 msgstr "左对齐"
@@ -873,6 +920,15 @@ msgstr "载入图片至 NAPS2"
 msgid "Make PDFs searchable using OCR"
 msgstr "通过 OCR 生成可搜索的 PDF 文件"
 
+#: UiStrings.resx$ManualDuplex$Message
+#: UiStrings.resx$ManualDuplexFormTitle$Message
+msgid "Manual Duplex"
+msgstr "手动双印"
+
+#: UiStrings.resx$ManualDuplexPreview$Message
+msgid "Manual Duplex (preview)"
+msgstr "手动双面 (预览)"
+
 #: UiStrings.resx$ManualIp$Message
 #: UiStrings.resx$ManualIpFormTitle$Message
 msgid "Manual IP"
@@ -882,6 +938,7 @@ msgstr "手动IP地址"
 msgid "Maximum quality (large files)"
 msgstr "最佳质量（大文件）"
 
+#: SettingsResources.resx$AppleImpl_MemoryTransfer$Message
 #: SettingsResources.resx$TwainImpl_MemXfer$Message
 msgid "Memory Transfer"
 msgstr "内存传输"
@@ -894,6 +951,10 @@ msgstr "元数据"
 msgid "Minute (00-59)"
 msgstr "分钟 (00-59)"
 
+#: UiStrings.resx$MissingFileExtension$Message
+msgid "Missing file extension (e.g. \".pdf\")"
+msgstr "缺少文件扩展名 (例如\".pdf\")"
+
 #: UiStrings.resx$Month2Digit$Message
 msgid "Month (01-12)"
 msgstr "月份 (01-12)"
@@ -902,6 +963,36 @@ msgstr "月份 (01-12)"
 msgid "More info"
 msgstr "更多信息"
 
+#: UiStrings.resx$CropHelp$Message
+msgid "Mouse:\n"
+"Click and drag to move the crop handles.\n"
+"Or click and drag to draw the full area.\n\n"
+"Keyboard:\n"
+"Arrow keys move the bottom-right crop handle.\n"
+"Hold \"{0}\" to move the top-left handle instead.\n"
+"Hold \"{1}\" to move the whole selection at once.\n"
+"Hold \"{2}\" to move faster."
+msgstr "鼠标：\n"
+"单击并拖动移动裁剪区域。\n"
+"或者单击并拖动绘制完整区域。\n\n"
+"键盘：\n"
+"方向键移动右下方的裁剪区域。\n"
+"按住 \"Ctrl\" 移动左上角裁剪区域。\n"
+"按住 \"Alt\" 同时移动整个所选区域。\n"
+"按住 \"Shift\" 加速移动。"
+
+#: UiStrings.resx$CombineHelp$Message
+msgid "Mouse:\n"
+"Click the buttons to change the combine orientation and alignment.\n\n"
+"Keyboard:\n"
+"Arrow keys change the combine orientation.\n"
+"Hold \"Shift\" to change the alignment instead (if the images aren't the same size)."
+msgstr "鼠标：\n"
+"单击按钮更改合并方向和对齐。\n\n"
+"键盘：\n"
+"方向键更改合并方向。\n"
+"按住 \"Shift\" 更改对齐 (如果推按尺寸不同)。"
+
 #: UiStrings.resx$MoveDown$Message
 msgid "Move Down"
 msgstr "下移"
@@ -909,6 +1000,10 @@ msgstr "下移"
 #: UiStrings.resx$MoveUp$Message
 msgid "Move Up"
 msgstr "上移"
+
+#: UiStrings.resx$MoveUpDown$Message
+msgid "Move Up/Down"
+msgstr "上移/下移"
 
 #: UiStrings.resx$OcrMultiLangFormTitle$Message
 msgid "Multiple Languages"
@@ -1096,7 +1191,6 @@ msgid "PDF Document (*.pdf)"
 msgstr "PDF 文档(*.pdf)"
 
 #: UiStrings.resx$PdfSettings$Message
-#: UiStrings.resx$PdfSettingsFormTitle$Message
 msgid "PDF Settings"
 msgstr "PDF 设置"
 
@@ -1128,6 +1222,10 @@ msgstr "PNG 文件 (*.png)"
 msgid "Page size:"
 msgstr "纸张大小:"
 
+#: UiStrings.resx$PagesReordered$Message
+msgid "Pages reordered."
+msgstr "页面顺序已调整。"
+
 #: UiStrings.resx$PaperSourceLabel$Message
 msgid "Paper source:"
 msgstr "纸张来源:"
@@ -1140,6 +1238,10 @@ msgstr "密码"
 msgid "Paste"
 msgstr "粘贴"
 
+#: UiStrings.resx$PixelDimensionsLabel$Message
+msgid "Pixel dimensions:"
+msgstr "像素尺寸："
+
 #: UiStrings.resx$Placeholders$Message
 #: UiStrings.resx$PlaceholdersFormTitle$Message
 msgid "Placeholders"
@@ -1148,6 +1250,10 @@ msgstr "格式符"
 #: UiStrings.resx$Port$Message
 msgid "Port"
 msgstr "端口"
+
+#: UiStrings.resx$PositionLabel$Message
+msgid "Position:"
+msgstr "位置："
 
 #: UiStrings.resx$PostProcessing$Message
 msgid "Post-processing"
@@ -1161,6 +1267,7 @@ msgstr "扫描后自动运行 OCR"
 msgid "Press Start when ready."
 msgstr "准备好后点击开始."
 
+#: UiStrings.resx$Preview$Message
 #: UiStrings.resx$PreviewFormTitle$Message
 msgid "Preview"
 msgstr "预览"
@@ -1190,6 +1297,10 @@ msgstr "配置文件:"
 #: UiStrings.resx$ProfilesFormTitle$Message
 msgid "Profiles"
 msgstr "配置文件"
+
+#: UiStrings.resx$ProfilesToolbar$Message
+msgid "Profiles toolbar"
+msgstr "配置文件工具栏"
 
 #: SettingsResources.resx$SaveButtonDefaultAction_PromptIfSelected$Message
 msgid "Prompt If Selected"
@@ -1247,6 +1358,10 @@ msgstr "重置"
 msgid "Reset Image"
 msgstr "重置图像"
 
+#: UiStrings.resx$ResolutionDpiLabel$Message
+msgid "Resolution (dpi):"
+msgstr "分辨率 (dpi)："
+
 #: UiStrings.resx$ResolutionLabel$Message
 msgid "Resolution:"
 msgstr "分辨率:"
@@ -1254,6 +1369,10 @@ msgstr "分辨率:"
 #: UiStrings.resx$RestoreDefaults$Message
 msgid "Restore Defaults"
 msgstr "还原默认值"
+
+#: UiStrings.resx$Retry$Message
+msgid "Retry"
+msgstr "重试"
 
 #: UiStrings.resx$Reverse$Message
 msgid "Reverse"
@@ -1267,10 +1386,15 @@ msgstr "反转全部"
 msgid "Reverse Selected"
 msgstr "反转所选项"
 
+#: UiStrings.resx$ReverseBackSides$Message
+msgid "Reverse back sides"
+msgstr "颠倒背面"
+
 #: UiStrings.resx$Revert$Message
 msgid "Revert"
 msgstr "还原"
 
+#: SettingsResources.resx$DockStyle_Right$Message
 #: SettingsResources.resx$HorizontalAlign_Right$Message
 msgid "Right"
 msgstr "右对齐"
@@ -1402,10 +1526,6 @@ msgstr "已扫描的图像"
 msgid "Scanner Sharing"
 msgstr "扫描仪共享"
 
-#: MiscResources.resx$ScanPageProgress$Message
-msgid "Scanning page {0}"
-msgstr "正在扫描页面 {0}"
-
 #: MiscResources.resx$BatchStatusScanPage$Message
 msgid "Scanning page {0} (scan {1})..."
 msgstr "正在扫描页面 {0} (扫描 {1})..."
@@ -1447,6 +1567,12 @@ msgstr "请先选择配置文件，然后点击 [扫描] ."
 msgid "Select one or more languages:"
 msgstr "请选择一个或多个语言:"
 
+#: UiStrings.resx$CustomRotationHelp$Message
+msgid "Select the angle to rotate.\n"
+"Or click and drag to draw a line aligned with the page (vertically or horizontally)."
+msgstr "选择要旋转的角度。\n"
+"或单击并拖动以绘制与页面对齐的线(垂直或水平)。"
+
 #: MiscResources.resx$SelectedCount$Message
 msgid "Selected ({0})"
 msgstr "已选择 ({0})"
@@ -1483,6 +1609,10 @@ msgstr "共享的扫描仪可以通过在其他计算机的 NAPS2 配置中选�
 #: UiStrings.resx$Sharpen$Message
 msgid "Sharpen"
 msgstr "锐化"
+
+#: UiStrings.resx$ShiftKey$Message
+msgid "Shift"
+msgstr "Shift"
 
 #: UiStrings.resx$Shortcut$Message
 msgid "Shortcut"
@@ -1524,6 +1654,14 @@ msgstr "跳过保存提示"
 msgid "Split"
 msgstr "拆分"
 
+#: UiStrings.resx$SplitHorizontally$Message
+msgid "Split Horizontally"
+msgstr "水平拆分"
+
+#: UiStrings.resx$SplitVertically$Message
+msgid "Split Vertically"
+msgstr "垂直分割"
+
 #: UiStrings.resx$Start$Message
 msgid "Start"
 msgstr "启动"
@@ -1540,6 +1678,10 @@ msgstr "扩展至纸张大小"
 msgid "Subject:"
 msgstr "主题:"
 
+#: UiStrings.resx$Swap$Message
+msgid "Swap"
+msgstr "交换"
+
 #: MiscResources.resx$FileTypeTiff$Message
 msgid "TIFF File (*.tiff, *.tif)"
 msgstr "TIFF 文件 (*.tiff, *.tif)"
@@ -1552,28 +1694,14 @@ msgstr "TWAIN 驱动"
 msgid "Technical Details"
 msgstr "技术细节"
 
-#: MiscResources.resx$TesseractNotAvailable$Message
-#: SdkResources.resx$TesseractNotAvailable$Message
-msgid "The OCR engine is not available. Make sure to install the required package:"
-msgstr "OCR 组件不可用。请确认已安装所需的软件包:"
-
 #: SdkResources.resx$OcrTimeout$Message
 msgid "The OCR operation timed out."
 msgstr "OCR操作超时"
-
-#: MiscResources.resx$SaneNotAvailable$Message
-#: SdkResources.resx$SaneNotAvailable$Message
-msgid "The SANE driver is not available. Make sure to install the required packages:"
-msgstr "SANE 驱动不可用。请确认已安装所需的软件包:"
 
 #: MiscResources.resx$ImportErrorCouldNot$Message
 #: SdkResources.resx$ImportErrorCouldNot$Message
 msgid "The file '{0}' could not be imported."
 msgstr "无法导入文件 '{0}'."
-
-#: MiscResources.resx$ImportErrorNAPS2Pdf$Message
-msgid "The file '{0}' could not be imported. Only PDF files generated by NAPS2 can be imported."
-msgstr "无法导入文件 '{0}'。 只有 NAPS2 生成的 PDF 才能被导入."
 
 #: MiscResources.resx$FileInUse$Message
 msgid "The file could not be overwritten because it is currently in use."
@@ -1660,9 +1788,47 @@ msgstr "扫描之间的间隔（秒）:"
 msgid "Title:"
 msgstr "标题:"
 
+#: UiStrings.resx$ManualDuplexHelp$Message
+msgid "To scan both sides of a multi-page document with your feeder scanner, you can select \"Duplex\" as your paper source if your scanner supports it.\n"
+"      \n"
+"If your scanner doesn't support \"Duplex\" scanning, follow these instructions:\n"
+"1. Scan the front sides of the document\n"
+"2. Flip the document over\n"
+"3. Scan the back sides of the document\n"
+"4. Click \"Manual Duplex\"\n"
+"5. Depending on the physical orientation of your scanner, you may need to check \"Reverse back sides\""
+msgstr "要用 feeder 扫描仪扫描多页文档的两面，如果你的扫描仪支持，你可以选择“双面”作为纸张源。\n"
+"      \n"
+"如果你的扫描仪不支持“双面”扫描，请照着这些步骤做：\n"
+"1. 扫描文档的正面\n"
+"2. 翻转文档\n"
+"3. 扫描文档背面\n"
+"4. 单击 \"手动双面\"\n"
+"5. 根据扫描仪的物理方向，可能需要勾选 \"颠倒背面\""
+
+#: UiStrings.resx$ToggleOrientation$Message
+msgid "Toggle Orientation"
+msgstr "切换方向"
+
+#: UiStrings.resx$ToggleView$Message
+msgid "Toggle View"
+msgstr "切换视图"
+
+#: UiStrings.resx$Toolbar$Message
+msgid "Toolbar"
+msgstr "工具栏"
+
+#: UiStrings.resx$ToolbarSettings$Message
+msgid "Toolbar Settings"
+msgstr "工具栏设置"
+
 #: UiStrings.resx$Tools$Message
 msgid "Tools"
 msgstr "工具"
+
+#: SettingsResources.resx$DockStyle_Top$Message
+msgid "Top"
+msgstr "顶部"
 
 #: UiStrings.resx$TwainImplLabel$Message
 msgid "Twain Implementation:"
@@ -1674,7 +1840,7 @@ msgstr "US Legal (8.5x14 英寸)"
 
 #: SettingsResources.resx$PageSize_Letter$Message
 msgid "US Letter (8.5x11 in)"
-msgstr "US Legal (8.5x14 英寸)"
+msgstr "US Letter (8.5x11 英寸)"
 
 #: UiStrings.resx$Unassign$Message
 msgid "Unassign"
@@ -1711,6 +1877,10 @@ msgstr "正在更新..."
 #: MiscResources.resx$UploadingEmail$Message
 msgid "Uploading email..."
 msgstr "上传邮件..."
+
+#: UiStrings.resx$UseJpegCompression$Message
+msgid "Use JPEG compression"
+msgstr "使用 JPEG 压缩"
 
 #: UiStrings.resx$UseNativeUi$Message
 msgid "Use native UI"
@@ -1753,6 +1923,10 @@ msgstr "等待授权..."
 msgid "Waiting for scan {0}..."
 msgstr "正在等待扫描 {0}..."
 
+#: UiStrings.resx$WaitingToConnect$Message
+msgid "Waiting to connect."
+msgstr "正在等待连接。"
+
 #: UiStrings.resx$WhiteThreshold$Message
 msgid "White Threshold"
 msgstr "白色阀值"
@@ -1768,11 +1942,6 @@ msgstr "年份"
 #: UiStrings.resx$Year2Digit$Message
 msgid "Year (00-99)"
 msgstr "年份 (00-99)"
-
-#: MiscResources.resx$PdfNoPermissionToExtractContent$Message
-#: SdkResources.resx$PdfNoPermissionToExtractContent$Message
-msgid "You do not have permission to copy content from the file '{0}'."
-msgstr "您没有从文件 '{0}' 中复制内容的权限."
 
 #: MiscResources.resx$DontHavePermission$Message
 msgid "You don't have permission to save files at this location."
@@ -1804,15 +1973,11 @@ msgstr "厘米"
 
 #: SettingsResources.resx$PageSizeUnit_Inch$Message
 msgid "in"
-msgstr "单位"
+msgstr "英寸"
 
 #: SettingsResources.resx$PageSizeUnit_Millimetre$Message
 msgid "mm"
 msgstr "毫米"
-
-#: MiscResources.resx$OfN$Message
-msgid "of {0}"
-msgstr "/ {0}"
 
 #: SettingsResources.resx$TwainImpl_X64$Message
 msgid "x64"

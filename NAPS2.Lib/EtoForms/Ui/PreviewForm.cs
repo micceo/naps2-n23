@@ -10,13 +10,15 @@ public class PreviewForm : EtoDialogBase
     private readonly DesktopCommands _desktopCommands;
     private readonly IIconProvider _iconProvider;
     private readonly KeyboardShortcutManager _previewKsm;
+    private readonly EditWithController _editWithController;
 
     private readonly ButtonToolItem _pageNumberButton = new();
     private readonly ButtonToolItem _zoomPercentButton = new();
+    private readonly ButtonToolItem _editWithAppButton = new();
     private UiImage? _currentImage;
 
     public PreviewForm(Naps2Config config, DesktopCommands desktopCommands, UiImageList imageList,
-        IIconProvider iconProvider, ColorScheme colorScheme) : base(config)
+        IIconProvider iconProvider, ColorScheme colorScheme, EditWithController editWithController) : base(config)
     {
         Title = UiStrings.PreviewFormTitle;
         Icon = EtoPlatform.Current.IsGtk ? new Icon(1f, Icons.scanner_128.ToEtoImage()) : Icons.favicon.ToEtoIcon();
@@ -25,46 +27,48 @@ public class PreviewForm : EtoDialogBase
         _desktopCommands = desktopCommands;
         ImageList = imageList;
         _iconProvider = iconProvider;
+        _editWithController = editWithController;
 
         ImageViewer.ColorScheme = colorScheme;
         ImageViewer.ZoomChanged += ImageViewerZoomChanged;
         ImageList.ImagesUpdated += ImageList_ImagesUpdated;
+        _editWithController.AppChanged += EditWithController_AppChanged;
 
         GoToPrevCommand = new ActionCommand(() => GoTo(ImageIndex - 1))
         {
             Text = UiStrings.Previous,
-            IconName = "arrow_left_small"
+            IconName = "arrow_left"
         };
         GoToNextCommand = new ActionCommand(() => GoTo(ImageIndex + 1))
         {
             Text = UiStrings.Next,
-            IconName = "arrow_right_small"
+            IconName = "arrow_right"
         };
         ZoomInCommand = new ActionCommand(() => ImageViewer.ChangeZoom(1))
         {
             Text = UiStrings.ZoomIn,
-            IconName = "zoom_in_small"
+            IconName = "zoom_in"
         };
         ZoomOutCommand = new ActionCommand(() => ImageViewer.ChangeZoom(-1))
         {
             Text = UiStrings.ZoomOut,
-            IconName = "zoom_out_small"
+            IconName = "zoom_out"
         };
         ZoomWindowCommand = new ActionCommand(ImageViewer.ZoomToContainer)
         {
             // TODO: Update this string as it's now a button and not a toggle
             Text = UiStrings.ScaleWithWindow,
-            IconName = "arrow_out_small"
+            IconName = "arrow_out"
         };
         ZoomActualCommand = new ActionCommand(ImageViewer.ZoomToActual)
         {
             Text = UiStrings.ZoomActual,
-            IconName = "zoom_actual_small"
+            IconName = "zoom_actual"
         };
         DeleteCurrentImageCommand = new ActionCommand(DeleteCurrentImage)
         {
             Text = UiStrings.Delete,
-            IconName = "cross_small"
+            IconName = "cross"
         };
 
         _previewKsm = new KeyboardShortcutManager();
@@ -181,6 +185,7 @@ public class PreviewForm : EtoDialogBase
         // dialog only show the editing controls. So it feels more like an image editor. Clicking e.g. "Crop" in the
         // desktop form should still open the full image editing form (for now at least).
         CreateToolbar();
+        EtoPlatform.Current.ConfigureSmallToolBar(ToolBar);
 
         await UpdateImage();
         UpdatePage();
@@ -194,6 +199,7 @@ public class PreviewForm : EtoDialogBase
 
     protected virtual void CreateToolbar()
     {
+        EtoPlatform.Current.AttachDpiDependency(this, UpdateEditWithAppButton);
         ToolBar = new ToolBar
         {
             Items =
@@ -220,20 +226,22 @@ public class PreviewForm : EtoDialogBase
                         Commands.Deskew,
                         Commands.CustomRotate
                     }
-                }, "arrow_rotate_anticlockwise_small"),
+                }, "arrow_rotate_anticlockwise"),
                 MakeToolButton(Commands.Crop),
                 MakeToolButton(Commands.BrightCont),
                 MakeToolButton(Commands.HueSat),
                 MakeToolButton(Commands.BlackWhite),
                 MakeToolButton(Commands.Sharpen),
                 MakeToolButton(Commands.DocumentCorrection),
+                MakeToolButton(Commands.Compress),
                 new SeparatorToolItem(),
                 MakeToolButton(Commands.Split),
                 MakeToolButton(Commands.Combine),
-                MakeToolButton(Commands.EditWithApp),
+                _editWithAppButton,
+                MakeToolButton(Commands.EditWithPick),
                 new SeparatorToolItem(),
                 MakeToolButton(Commands.SaveSelectedPdf, "file_extension_pdf"),
-                MakeToolButton(Commands.SaveSelectedImages, "picture_small"),
+                MakeToolButton(Commands.SaveSelectedImages, "picture"),
                 new SeparatorToolItem(),
                 MakeToolButton(DeleteCurrentImageCommand),
             }
@@ -247,6 +255,19 @@ public class PreviewForm : EtoDialogBase
             ToolBar.Items.Remove(ToolBar.Items.Single(x => x.Command == Commands.SaveSelectedImages));
         }
     }
+
+    private void UpdateEditWithAppButton(float scale)
+    {
+        var command = Commands.CreateEditWithApp();
+        _editWithAppButton.Command = command;
+        _editWithAppButton.ToolTip = command.Text;
+        _editWithAppButton.Visible = _editWithController.HasApp;
+        EtoPlatform.Current.SetImageSize(_editWithAppButton, (int) (16 * scale));
+        _editWithAppButton.Image = command.GetIconImage(IconScenario.SmallToolbar, scale);
+    }
+
+    private void EditWithController_AppChanged(object? sender, EventArgs e) =>
+        UpdateEditWithAppButton(EtoPlatform.Current.GetScaleFactor(this));
 
     private ToolItem MakeToolButton(ActionCommand command, string? iconName = null) =>
         WithToolItemIcon(new ButtonToolItem
@@ -262,7 +283,7 @@ public class PreviewForm : EtoDialogBase
             scale =>
             {
                 EtoPlatform.Current.SetImageSize(toolItem, (int) (16 * scale));
-                toolItem.Image = EtoPlatform.Current.IconProvider.GetIcon(iconName, scale);
+                toolItem.Image = EtoPlatform.Current.IconProvider.GetIcon(iconName, IconScenario.SmallToolbar, scale);
             });
         return toolItem;
     }
@@ -332,7 +353,7 @@ public class PreviewForm : EtoDialogBase
         _previewKsm.Assign("Del", DeleteCurrentImageCommand);
         _previewKsm.Assign("Mod+0", ZoomActualCommand);
         _previewKsm.Assign("Mod+Z", Commands.Undo);
-        _previewKsm.Assign(EtoPlatform.Current.IsWinForms ? "Mod+Y" : "Mod+Shift+Z", Commands.Redo);
+        _previewKsm.Assign(EtoPlatform.Current.IsWindows ? "Mod+Y" : "Mod+Shift+Z", Commands.Redo);
 
         _previewKsm.Assign("PageDown", () => _ = GoTo(ImageIndex + 1));
         _previewKsm.Assign("Right", () => _ = GoTo(ImageIndex + 1));
@@ -355,9 +376,10 @@ public class PreviewForm : EtoDialogBase
         _previewKsm.Assign(ks.ImageSaturation, Commands.HueSat);
         _previewKsm.Assign(ks.ImageSharpen, Commands.Sharpen);
         _previewKsm.Assign(ks.ImageDocumentCorrection, Commands.DocumentCorrection);
+        _previewKsm.Assign(ks.ImageCompress, Commands.Compress);
         _previewKsm.Assign(ks.ImageSplit, Commands.Split);
         _previewKsm.Assign(ks.ImageCombine, Commands.Combine);
-        _previewKsm.Assign(ks.ImageEditWith, Commands.EditWithApp);
+        _previewKsm.Assign(ks.ImageEditWith, Commands.CreateEditWithApp());
 
         _previewKsm.Assign(ks.RotateCustom, Commands.CustomRotate);
         _previewKsm.Assign(ks.RotateDeskew, Commands.Deskew);
@@ -388,6 +410,7 @@ public class PreviewForm : EtoDialogBase
             ImageViewer.Image?.Dispose();
             ImageViewer.Image = null;
             ImageList.ImagesUpdated -= ImageList_ImagesUpdated;
+            _editWithController.AppChanged -= EditWithController_AppChanged;
         }
         base.Dispose(disposing);
     }

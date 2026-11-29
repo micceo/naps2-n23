@@ -37,6 +37,7 @@ public class DesktopSubFormController : IDesktopSubFormController
     public void ShowHueSaturationForm() => ShowImageForm<HueSatForm>();
     public void ShowBlackWhiteForm() => ShowImageForm<BlackWhiteForm>();
     public void ShowSharpenForm() => ShowImageForm<SharpenForm>();
+    public void ShowCompressForm() => ShowImageForm<CompressForm>();
     public void ShowSplitForm() => ShowImageForm<SplitForm>();
     public void ShowRotateForm() => ShowImageForm<RotateForm>();
 
@@ -110,24 +111,21 @@ public class DesktopSubFormController : IDesktopSubFormController
         }
     }
 
-    public void ShowPdfSettingsForm()
-    {
-        _formFactory.Create<PdfSettingsForm>().ShowModal();
-    }
+    public void ShowPdfSettingsForm() => ShowSettingsForm<PdfSettingsPanel>();
 
-    public void ShowImageSettingsForm()
-    {
-        _formFactory.Create<ImageSettingsForm>().ShowModal();
-    }
+    public void ShowImageSettingsForm() => ShowSettingsForm<ImageSettingsPanel>();
 
-    public void ShowEmailSettingsForm()
-    {
-        _formFactory.Create<EmailSettingsForm>().ShowModal();
-    }
+    public void ShowEmailSettingsForm() => ShowSettingsForm<EmailSettingsPanel>();
 
-    public void ShowSettingsForm()
+    public void ShowSettingsForm() => ShowSettingsForm<GeneralSettingsPanel>();
+
+    public void ShowToolbarSettingsForm() => ShowSettingsForm<ToolbarSettingsPanel>();
+
+    private void ShowSettingsForm<T>() where T : SettingsPanel
     {
-        _formFactory.Create<SettingsForm>().ShowModal();
+        var form = _formFactory.Create<CombinedSettingsForm>();
+        form.SelectPanel<T>();
+        form.ShowModal();
     }
 
     public void ShowAboutForm()

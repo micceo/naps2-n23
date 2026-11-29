@@ -15,6 +15,8 @@ public class AdvancedProfileForm : EtoDialogBase
     private readonly SliderWithTextBox _whiteThreshold = new(new SliderWithTextBox.IntConstraints(0, 100, 10));
     private readonly SliderWithTextBox _coverageThreshold = new(new SliderWithTextBox.IntConstraints(0, 100, 10));
     private readonly CheckBox _deskew = new() { Text = UiStrings.DeskewScannedPages };
+    private readonly CheckBox _autoCrop = new() { Text = UiStrings.AutoCropScannedPages };
+    private readonly CheckBox _documentCorrection = new() { Text = UiStrings.FixWhiteBalanceAndRemoveNoise };
     private readonly CheckBox _brightContAfterScan = new() { Text = UiStrings.BrightnessContrastAfterScan };
     private readonly CheckBox _offsetWidth = new() { Text = UiStrings.OffsetWidth };
     private readonly CheckBox _stretchToPageSize = new() { Text = UiStrings.StretchToPageSize };
@@ -31,12 +33,13 @@ public class AdvancedProfileForm : EtoDialogBase
 
     private readonly EnumDropDownWidget<TwainImpl> _twainImpl = new();
     private readonly CheckBox _twainProgress = new() { Text = UiStrings.ShowNativeTwainProgress };
+    private readonly EnumDropDownWidget<AppleImpl> _appleImpl = new();
     private readonly Button _restoreDefaults = new() { Text = UiStrings.RestoreDefaults };
 
     public AdvancedProfileForm(Naps2Config config, IIconProvider iconProvider) : base(config)
     {
         Title = UiStrings.AdvancedProfileFormTitle;
-        IconName = "blueprints_small";
+        IconName = "blueprints";
 
         _restoreDefaults.Click += RestoreDefaults_Click;
         _maximumQuality.CheckedChanged += MaximumQuality_CheckedChanged;
@@ -84,7 +87,11 @@ public class AdvancedProfileForm : EtoDialogBase
             ),
             L.GroupBox(
                 UiStrings.PostProcessing,
-                _deskew
+                L.Column(
+                    _deskew,
+                    _autoCrop,
+                    _documentCorrection
+                )
             ),
             L.GroupBox(
                 UiStrings.Compatibility,
@@ -100,7 +107,9 @@ public class AdvancedProfileForm : EtoDialogBase
                     PlatformCompat.System.IsWiaDriverSupported ? _wiaVersion : C.None(),
                     PlatformCompat.System.IsTwainDriverSupported ? C.Label(UiStrings.TwainImplLabel) : C.None(),
                     PlatformCompat.System.IsTwainDriverSupported ? _twainImpl : C.None(),
-                    PlatformCompat.System.IsTwainDriverSupported ? _twainProgress : C.None()
+                    PlatformCompat.System.IsTwainDriverSupported ? _twainProgress : C.None(),
+                    PlatformCompat.System.IsAppleDriverSupported ? C.Label(UiStrings.AppleImplLabel) : C.None(),
+                    PlatformCompat.System.IsAppleDriverSupported ? _appleImpl : C.None()
                 )
             ),
             L.Row(
@@ -119,6 +128,8 @@ public class AdvancedProfileForm : EtoDialogBase
         _quality.IntValue = scanProfile.Quality;
         _brightContAfterScan.Checked = scanProfile.BrightnessContrastAfterScan;
         _deskew.Checked = scanProfile.AutoDeskew;
+        _autoCrop.Checked = scanProfile.AutoCrop;
+        _documentCorrection.Checked = scanProfile.DocumentCorrection;
         _offsetWidth.Checked = scanProfile.WiaOffsetWidth;
         _wiaVersion.SelectedItem = scanProfile.WiaVersion;
         _stretchToPageSize.Checked = scanProfile.ForcePageSize;
@@ -126,6 +137,7 @@ public class AdvancedProfileForm : EtoDialogBase
         _flipDuplexed.Checked = scanProfile.FlipDuplexedPages;
         _twainImpl.SelectedItem = scanProfile.TwainImpl == TwainImpl.Legacy ? TwainImpl.OldDsm : scanProfile.TwainImpl;
         _twainProgress.Checked = scanProfile.TwainProgress;
+        _appleImpl.SelectedItem = scanProfile.AppleImpl;
         _excludeBlank.Checked = scanProfile.ExcludeBlankPages;
         _whiteThreshold.IntValue = scanProfile.BlankPageWhiteThreshold;
         _coverageThreshold.IntValue = scanProfile.BlankPageCoverageThreshold;
@@ -146,6 +158,8 @@ public class AdvancedProfileForm : EtoDialogBase
         ScanProfile.MaxQuality = _maximumQuality.IsChecked();
         ScanProfile.BrightnessContrastAfterScan = _brightContAfterScan.IsChecked();
         ScanProfile.AutoDeskew = _deskew.IsChecked();
+        ScanProfile.AutoCrop = _autoCrop.IsChecked();
+        ScanProfile.DocumentCorrection = _documentCorrection.IsChecked();
         ScanProfile.WiaOffsetWidth = _offsetWidth.IsChecked();
         ScanProfile.WiaVersion = _wiaVersion.SelectedItem;
         ScanProfile.ForcePageSize = _stretchToPageSize.IsChecked();
@@ -153,6 +167,7 @@ public class AdvancedProfileForm : EtoDialogBase
         ScanProfile.FlipDuplexedPages = _flipDuplexed.IsChecked();
         ScanProfile.TwainImpl = _twainImpl.SelectedItem;
         ScanProfile.TwainProgress = _twainProgress.IsChecked();
+        ScanProfile.AppleImpl = _appleImpl.SelectedItem;
         ScanProfile.ExcludeBlankPages = _excludeBlank.IsChecked();
         ScanProfile.BlankPageWhiteThreshold = _whiteThreshold.IntValue;
         ScanProfile.BlankPageCoverageThreshold = _coverageThreshold.IntValue;

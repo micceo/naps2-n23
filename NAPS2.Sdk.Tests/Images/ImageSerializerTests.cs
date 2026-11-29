@@ -22,7 +22,7 @@ public class ImageSerializerTests : ContextualTests
         using var sourceImage = ScanningContext.CreateProcessedImage(
             LoadImage(ImageResources.dog), // TODO: Use an actual grayscale image
             true,
-            -1,
+            60,
             PageSize.A4,
             new[] { new BrightnessTransform(300) });
 
@@ -33,6 +33,7 @@ public class ImageSerializerTests : ContextualTests
         Assert.Equal(300, Assert.IsType<BrightnessTransform>(destImage.TransformState.Transforms[0]).Brightness);
         Assert.True(destImage.Metadata.Lossless);
         Assert.Equal(PageSize.A4, destImage.Metadata.PageSize);
+        Assert.Equal(60, destImage.Metadata.Quality);
         ImageAsserts.Similar(ImageResources.dog_b_p300, destImage);
     }
 
@@ -260,7 +261,7 @@ public class ImageSerializerTests : ContextualTests
         config.Apply(this);
         using var destContext = CreateDestContextWithFileStorage();
 
-        var importPath = Path.Combine(FolderPath, "import.pdf");
+        var importPath = P("import.pdf");
         File.WriteAllBytes(importPath, PdfResources.word_generated_pdf);
 
         using var sourceImage = await new PdfImporter(ScanningContext).Import(importPath).FirstAsync();
@@ -280,7 +281,7 @@ public class ImageSerializerTests : ContextualTests
         config.Apply(this);
         using var destContext = new ScanningContext(TestImageContextFactory.Get());
 
-        var importPath = Path.Combine(FolderPath, "import.pdf");
+        var importPath = P("import.pdf");
         File.WriteAllBytes(importPath, PdfResources.word_generated_pdf);
 
         using var sourceImage = await new PdfImporter(ScanningContext).Import(importPath).FirstAsync();
@@ -342,7 +343,7 @@ public class ImageSerializerTests : ContextualTests
     {
         return new ScanningContext(TestImageContextFactory.Get())
         {
-            FileStorageManager = FileStorageManager.CreateFolder(Path.Combine(FolderPath, "dest"))
+            FileStorageManager = FileStorageManager.CreateFolder(P("dest"))
         };
     }
 }

@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: naps2\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2016-04-19 21:51+0000\n"
-"PO-Revision-Date: 2026-07-18 19:02\n"
+"PO-Revision-Date: 2026-11-19 01:21\n"
 "Last-Translator: \n"
 "Language-Team: Japanese\n"
 "Language: ja\n"
@@ -70,7 +70,31 @@ msgstr "詳細設定"
 
 #: UiStrings.resx$AdvancedProfileFormTitle$Message
 msgid "Advanced Profile Settings"
-msgstr "プロファイル設定(詳細)"
+msgstr "詳細プロファイル設定"
+
+#: UiStrings.resx$AlignBottom$Message
+msgid "Align Bottom"
+msgstr ""
+
+#: UiStrings.resx$AlignCenter$Message
+msgid "Align Center"
+msgstr ""
+
+#: UiStrings.resx$AlignLeft$Message
+msgid "Align Left"
+msgstr ""
+
+#: UiStrings.resx$AlignMiddle$Message
+msgid "Align Middle"
+msgstr ""
+
+#: UiStrings.resx$AlignRight$Message
+msgid "Align Right"
+msgstr ""
+
+#: UiStrings.resx$AlignTop$Message
+msgid "Align Top"
+msgstr ""
 
 #: MiscResources.resx$AllCount$Message
 msgid "All ({0})"
@@ -108,9 +132,17 @@ msgstr "フォームへの書き込みを許可"
 msgid "Allow Full Quality Printing"
 msgstr "オリジナル画質の印刷を許可する"
 
+#: UiStrings.resx$AllowJbig2Compression$Message
+msgid "Allow JBIG2 compression"
+msgstr ""
+
 #: UiStrings.resx$AllowPrinting$Message
 msgid "Allow Printing"
 msgstr "印刷を許可する"
+
+#: UiStrings.resx$AltKey$Message
+msgid "Alt"
+msgstr ""
 
 #: UiStrings.resx$AltDeinterleave$Message
 msgid "Alternate Deinterleave"
@@ -129,9 +161,9 @@ msgstr "毎回確認する"
 msgid "Always Prompt"
 msgstr "常に確認する"
 
-#: MiscResources.resx$PdfImportComponentNeeded$Message
-msgid "An additional component is needed to import this PDF file. Would you like to download it now?"
-msgstr "PDFファイルをインポートするのに必要なファイルがあります。ダウンロードしますか?"
+#: UiStrings.resx$AlwaysShowPreview$Message
+msgid "Always show preview"
+msgstr "常にプレビューを表示"
 
 #: SdkResources.resx$OcrError$Message
 msgid "An error occurred running OCR."
@@ -139,7 +171,7 @@ msgstr "OCR 実行中にエラーが発生しました。"
 
 #: MiscResources.resx$AuthError$Message
 msgid "An error occurred when trying to authorize."
-msgstr "認証中にエラーが発生しました."
+msgstr "認証でエラーが発生しました。"
 
 #: MiscResources.resx$AutoSaveError$Message
 msgid "An error occurred when trying to auto save."
@@ -147,44 +179,44 @@ msgstr "自動保存中にエラーが発生しました."
 
 #: MiscResources.resx$UpdateError$Message
 msgid "An error occurred when trying to install the update."
-msgstr "アップデートをインストールする際にエラーが発生しました."
+msgstr "アップデートのインストールするでエラーが発生しました。"
 
 #: MiscResources.resx$ErrorSaving$Message
 msgid "An error occurred when trying to save the file."
-msgstr "保存中にエラーが発生しました."
+msgstr "ファイルの保存でエラーが発生しました。"
 
 #: MiscResources.resx$ErrorEmailing$Message
 msgid "An error occurred when trying to send the email."
-msgstr "メール送信時にエラーが発生しました."
+msgstr "メール送信でエラーが発生しました。"
 
 #: MiscResources.resx$EmailError$Message
 msgid "An error occurred while trying to send an email."
-msgstr "メール送信中にエラーが発生しました."
+msgstr "メール送信でエラーが発生しました。"
 
 #: MiscResources.resx$UnknownDriverError$Message
 #: SdkResources.resx$UnknownDriverError$Message
 msgid "An error occurred with the scanning driver."
-msgstr "スキャナドライバにエラーが発生しました."
+msgstr "スキャナドライバにエラーが発生しました。"
 
 #: MiscResources.resx$ExitWithActiveOperations$Message
 msgid "An operation is in progress. Are you sure you want to exit and cancel the operation?"
-msgstr "作業が進行中です。それでも終了しますか？"
+msgstr "作業が進行中です。操作を中止し、終了しますか？"
 
 #: MiscResources.resx$BatchError$Message
 msgid "An unknown error occurred during the batch scan."
-msgstr "バッチスキャン中に不明なエラーが発生しました。"
+msgstr "一括スキャン中に不明なエラーが発生しました。"
 
 #: MiscResources.resx$UpdateAvailable$Message
 msgid "An update is available."
-msgstr "利用可能なアップデートがあります."
-
-#: MiscResources.resx$OcrUpdateAvailable$Message
-msgid "An update to OCR is available."
-msgstr "新しいOCRのアップデートがあります."
+msgstr "アップデートがあります。"
 
 #: UiStrings.resx$AppleDriver$Message
 msgid "Apple Driver"
 msgstr "Appleドライバー"
+
+#: UiStrings.resx$AppleImplLabel$Message
+msgid "Apple Driver Implementation:"
+msgstr ""
 
 #: SettingsResources.resx$EmailProviderType_AppleMail$Message
 msgid "Apple Mail"
@@ -222,10 +254,6 @@ msgstr "プロフィール「{0}」を削除しますか?"
 msgid "Are you sure you want to delete {0} item(s)?"
 msgstr "{0}個のアイテムを削除しますか?"
 
-#: MiscResources.resx$ConfirmDeleteMultipleProfiles$Message
-msgid "Are you sure you want to delete {0} profiles?"
-msgstr "{0} 個のプロファイルを削除しますか？"
-
 #: UiStrings.resx$ConfirmDeleteSharedDevice$Message
 msgid "Are you sure you want to stop sharing {0}?"
 msgstr "{0} の共有を停止しますか？"
@@ -259,6 +287,14 @@ msgstr "自動"
 msgid "Auto Save Settings"
 msgstr "自動保存に関する設定"
 
+#: UiStrings.resx$AutoCrop$Message
+msgid "Auto-Crop"
+msgstr ""
+
+#: UiStrings.resx$AutoCropScannedPages$Message
+msgid "Auto-crop scanned pages"
+msgstr ""
+
 #: UiStrings.resx$AutoIncrementing1Digit$Message
 msgid "Auto-incrementing number (1 digits)"
 msgstr "連番の自動付与 (1 ケタ)"
@@ -277,7 +313,7 @@ msgstr "連番の自動付与 (4 ケタ)"
 
 #: UiStrings.resx$RunOcrAfterScanning$Message
 msgid "Automatically run OCR after scanning"
-msgstr "スキャン後にOCRを自動適用する"
+msgstr "スキャン後に OCR を自動実行する"
 
 #: SettingsResources.resx$PageSize_B4$Message
 msgid "B4 (250x353 mm)"
@@ -294,15 +330,15 @@ msgstr "一括スキャン"
 
 #: MiscResources.resx$BatchStatusCancelled$Message
 msgid "Batch cancelled."
-msgstr "一括スキャンはキャンセルされました."
+msgstr "一括スキャンをキャンセルしました。"
 
 #: MiscResources.resx$BatchStatusComplete$Message
 msgid "Batch completed successfully."
-msgstr "一括スキャンが正常に終了しました."
+msgstr "一括スキャンが終了しました。"
 
 #: MiscResources.resx$BatchStatusError$Message
 msgid "Batch scan stopped due to error."
-msgstr "エラーのために一括スキャンは異常終了しました."
+msgstr "一括スキャンはエラーのために停止しました。"
 
 #: SettingsResources.resx$OcrMode_Best$Message
 msgid "Best"
@@ -323,7 +359,11 @@ msgstr "白黒"
 
 #: UiStrings.resx$BlankPages$Message
 msgid "Blank Pages"
-msgstr "空白のページ"
+msgstr "空白ページ"
+
+#: SettingsResources.resx$DockStyle_Bottom$Message
+msgid "Bottom"
+msgstr ""
 
 #: UiStrings.resx$BrightnessContrast$Message
 msgid "Brightness / Contrast"
@@ -332,6 +372,10 @@ msgstr "明度/コントラスト"
 #: UiStrings.resx$BrightnessLabel$Message
 msgid "Brightness:"
 msgstr "明度:"
+
+#: UiStrings.resx$ButtonsLabel$Message
+msgid "Buttons:"
+msgstr ""
 
 #: SettingsResources.resx$TiffComp_Ccitt4$Message
 msgid "CCITT4"
@@ -395,6 +439,10 @@ msgstr "すべてクリア"
 msgid "Clear images after saving"
 msgstr "保存後にイメージをクリア"
 
+#: UiStrings.resx$SplitHelp$Message
+msgid "Click the buttons or use the arrow keys to change the split orientation."
+msgstr "ボタンクリックか、矢印キーで分割方向を変更します。"
+
 #: MiscResources.resx$Close$Message
 msgid "Close"
 msgstr "閉じる"
@@ -411,6 +459,10 @@ msgstr "スキャナーとの通信が中断されました。"
 msgid "Compatibility"
 msgstr "互換性"
 
+#: UiStrings.resx$Compress$Message
+msgid "Compress"
+msgstr ""
+
 #: UiStrings.resx$CompressionLabel$Message
 msgid "Compression:"
 msgstr "圧縮:"
@@ -419,9 +471,17 @@ msgstr "圧縮:"
 msgid "Connect"
 msgstr "接続"
 
+#: UiStrings.resx$Connecting$Message
+msgid "Connecting..."
+msgstr ""
+
 #: UiStrings.resx$ConnectionError$Message
 msgid "Connection error."
 msgstr "接続エラー。"
+
+#: UiStrings.resx$ConnectionTimedOut$Message
+msgid "Connection timed out."
+msgstr ""
 
 #: UiStrings.resx$ContrastLabel$Message
 msgid "Contrast:"
@@ -445,7 +505,7 @@ msgstr "Copyright {0} NAPS2 貢献者"
 
 #: UiStrings.resx$CoverageThreshold$Message
 msgid "Coverage Threshold"
-msgstr "閾値"
+msgstr "占有度のしきい値"
 
 #: UiStrings.resx$Crop$Message
 msgid "Crop"
@@ -454,6 +514,10 @@ msgstr "切り抜き"
 #: UiStrings.resx$CropToPageSize$Message
 msgid "Crop to page size"
 msgstr "ページサイズに切り抜く"
+
+#: UiStrings.resx$ControlKey$Message
+msgid "Ctrl"
+msgstr ""
 
 #: MiscResources.resx$CustomPageSizeFormat$Message
 msgid "Custom ({0}x{1} {2})"
@@ -480,6 +544,10 @@ msgstr "カスタムSMTP"
 msgid "Custom..."
 msgstr "カスタム..."
 
+#: UiStrings.resx$CustomizeToolbar$Message
+msgid "Customize Toolbar"
+msgstr ""
+
 #: SettingsResources.resx$Theme_Dark$Message
 msgid "Dark"
 msgstr "ダーク"
@@ -488,6 +556,7 @@ msgstr "ダーク"
 msgid "Day (01-31)"
 msgstr "日 (01-31)"
 
+#: SettingsResources.resx$AppleImpl_Default$Message
 #: SettingsResources.resx$PdfCompat_Default$Message
 #: SettingsResources.resx$Theme_Default$Message
 #: SettingsResources.resx$TwainImpl_Default$Message
@@ -533,6 +602,10 @@ msgstr "デバイス:"
 msgid "Dimensions"
 msgstr "大きさ"
 
+#: UiStrings.resx$DimensionsLabel$Message
+msgid "Dimensions:"
+msgstr ""
+
 #: UiStrings.resx$DisplayNameLabel$Message
 msgid "Display name:"
 msgstr "名前を表示する:"
@@ -558,10 +631,6 @@ msgstr "ダウンロード"
 msgid "Download Error"
 msgstr "ダウンロードエラー"
 
-#: MiscResources.resx$DownloadNeeded$Message
-msgid "Download Needed"
-msgstr "ダウンロードが必要です"
-
 #: UiStrings.resx$DownloadProgressFormTitle$Message
 msgid "Download Progress"
 msgstr "ダウンロードの進捗状況"
@@ -577,14 +646,6 @@ msgstr "両面"
 #: UiStrings.resx$EsclDriver$Message
 msgid "ESCL Driver"
 msgstr "ESCL ドライバー"
-
-#: UiStrings.resx$EsclNetworkDriver$Message
-msgid "ESCL Network Driver"
-msgstr "ESCL ネットワークドライバー"
-
-#: UiStrings.resx$EsclUsbDriver$Message
-msgid "ESCL USB Driver"
-msgstr "ESCL USBドライバー"
 
 #: UiStrings.resx$Edit$Message
 msgid "Edit"
@@ -625,7 +686,6 @@ msgid "Email Selected as PDF"
 msgstr "選択したものを PDF 形式で送信"
 
 #: UiStrings.resx$EmailSettings$Message
-#: UiStrings.resx$EmailSettingsFormTitle$Message
 msgid "Email Settings"
 msgstr "メールの設定"
 
@@ -645,10 +705,6 @@ msgstr "暗号化 PDF"
 msgid "Encryption"
 msgstr "暗号化"
 
-#: MiscResources.resx$FileTypeEmf$Message
-msgid "Enhanced Windows MetaFile (*.emf)"
-msgstr "拡張 Windows MetaFile (*.emf)"
-
 #: MiscResources.resx$Error$Message
 #: UiStrings.resx$ErrorFormTitle$Message
 msgid "Error"
@@ -663,13 +719,9 @@ msgstr "{0} アプリケーションの起動でエラー"
 msgid "Estimated download size: {0} MB"
 msgstr "推定ダウンロードサイズ: 約{0} MB"
 
-#: MiscResources.resx$FileTypeExif$Message
-msgid "Exchangeable Image File (*.exif)"
-msgstr "Exif ファイル (*.exif)"
-
 #: UiStrings.resx$ExcludeBlankPages$Message
 msgid "Exclude blank pages"
-msgstr "余白ページを除去"
+msgstr "空白ページを除外"
 
 #: SettingsResources.resx$OcrMode_Fast$Message
 msgid "Fast"
@@ -687,7 +739,11 @@ msgstr "ファイル名"
 msgid "File Path:"
 msgstr "ファイルのパス:"
 
-#: UiStrings.resx$OcrPreProcessing$Message
+#: SettingsResources.resx$AppleImpl_FileTransfer$Message
+msgid "File Transfer"
+msgstr ""
+
+#: UiStrings.resx$FixWhiteBalanceAndRemoveNoise$Message
 msgid "Fix white balance and remove noise"
 msgstr "ホワイトバランスの修正とノイズの除去"
 
@@ -707,9 +763,9 @@ msgstr "両面のページを反転"
 msgid "For high JPEG qualities (80+), also increase Image Quality in your profile for best results."
 msgstr "80 以上の高画質 JPEG 用、また最高の結果のためには、プロファイル内の画質設定もあげてください。"
 
-#: MiscResources.resx$FileTypeGif$Message
-msgid "GIF File (*.gif)"
-msgstr "GIF ファイル (*.gif)"
+#: UiStrings.resx$GeneralSettings$Message
+msgid "General Settings"
+msgstr ""
 
 #: UiStrings.resx$GetMoreLanguages$Message
 msgid "Get more languages"
@@ -717,7 +773,7 @@ msgstr "他の言語を追加"
 
 #: SettingsResources.resx$Source_Glass$Message
 msgid "Glass"
-msgstr "フラットヘッド"
+msgstr "フラットベッド"
 
 #: SettingsResources.resx$EmailProviderType_Gmail$Message
 msgid "Gmail"
@@ -726,6 +782,10 @@ msgstr "Gmail"
 #: SettingsResources.resx$BitDepth_8Grayscale$Message
 msgid "Grayscale"
 msgstr "グレースケール"
+
+#: UiStrings.resx$Help$Message
+msgid "Help"
+msgstr ""
 
 #: UiStrings.resx$HorizontalAlignLabel$Message
 msgid "Horizontal align:"
@@ -760,7 +820,6 @@ msgid "Image Quality"
 msgstr "画質"
 
 #: UiStrings.resx$ImageSettings$Message
-#: UiStrings.resx$ImageSettingsFormTitle$Message
 msgid "Image Settings"
 msgstr "画像設定"
 
@@ -788,22 +847,6 @@ msgstr "インポートしています…"
 msgid "Install {0}"
 msgstr "{0} をインストール"
 
-#: MiscResources.resx$InstallComplete$Message
-msgid "Installation Complete"
-msgstr "インストールが完了しました"
-
-#: MiscResources.resx$InstallFailedTitle$Message
-msgid "Installation Failed"
-msgstr "インストールに失敗しました"
-
-#: MiscResources.resx$InstallCompletePromptRestart$Message
-msgid "Installation complete. Do you want to restart NAPS2 now?"
-msgstr "インストールが完了しました。NAPS2を再起動しますか?"
-
-#: MiscResources.resx$InstallFailed$Message
-msgid "Installation failed."
-msgstr "インストールに失敗しました."
-
 #: UiStrings.resx$Interface$Message
 msgid "Interface"
 msgstr "インターフェース"
@@ -815,6 +858,10 @@ msgstr "インターリーブ"
 #: MiscResources.resx$FileTypeJpeg$Message
 msgid "JPEG File (*.jpg, *.jpeg)"
 msgstr "JPEG ファイル (*.jpg, *.jpeg)"
+
+#: UiStrings.resx$JpegQualityLabel$Message
+msgid "JPEG quality:"
+msgstr ""
 
 #: MiscResources.resx$FileTypeJp2$Message
 msgid "JPEG2000 File (*.jp2, *.jpx)"
@@ -829,7 +876,6 @@ msgid "Keep images across sessions"
 msgstr "セッション間で画像を保持する"
 
 #: UiStrings.resx$KeyboardShortcuts$Message
-#: UiStrings.resx$KeyboardShortcutsFormTitle$Message
 msgid "Keyboard Shortcuts"
 msgstr "キーボード ショートカット"
 
@@ -849,6 +895,7 @@ msgstr "言語"
 msgid "Leave a Review"
 msgstr "このアプリを評価する"
 
+#: SettingsResources.resx$DockStyle_Left$Message
 #: SettingsResources.resx$HorizontalAlign_Left$Message
 msgid "Left"
 msgstr "左寄せ"
@@ -873,6 +920,15 @@ msgstr "NAPS2にイメージを読み込む"
 msgid "Make PDFs searchable using OCR"
 msgstr "OCRを利用して検索可能なPDFを作成"
 
+#: UiStrings.resx$ManualDuplex$Message
+#: UiStrings.resx$ManualDuplexFormTitle$Message
+msgid "Manual Duplex"
+msgstr "手動両面スキャン"
+
+#: UiStrings.resx$ManualDuplexPreview$Message
+msgid "Manual Duplex (preview)"
+msgstr "手動両面スキャン（プレビュー）"
+
 #: UiStrings.resx$ManualIp$Message
 #: UiStrings.resx$ManualIpFormTitle$Message
 msgid "Manual IP"
@@ -880,8 +936,9 @@ msgstr "手動 IP"
 
 #: UiStrings.resx$MaximumQuality$Message
 msgid "Maximum quality (large files)"
-msgstr "最大画質(ファイルサイズ大)"
+msgstr "最高画質(ファイルサイズ大)"
 
+#: SettingsResources.resx$AppleImpl_MemoryTransfer$Message
 #: SettingsResources.resx$TwainImpl_MemXfer$Message
 msgid "Memory Transfer"
 msgstr "メモリー転送"
@@ -894,6 +951,10 @@ msgstr "メタデータ"
 msgid "Minute (00-59)"
 msgstr "分 (00-59)"
 
+#: UiStrings.resx$MissingFileExtension$Message
+msgid "Missing file extension (e.g. \".pdf\")"
+msgstr ""
+
 #: UiStrings.resx$Month2Digit$Message
 msgid "Month (01-12)"
 msgstr "月 (01-12)"
@@ -902,6 +963,36 @@ msgstr "月 (01-12)"
 msgid "More info"
 msgstr "詳細情報"
 
+#: UiStrings.resx$CropHelp$Message
+msgid "Mouse:\n"
+"Click and drag to move the crop handles.\n"
+"Or click and drag to draw the full area.\n\n"
+"Keyboard:\n"
+"Arrow keys move the bottom-right crop handle.\n"
+"Hold \"{0}\" to move the top-left handle instead.\n"
+"Hold \"{1}\" to move the whole selection at once.\n"
+"Hold \"{2}\" to move faster."
+msgstr "マウス:\n"
+"クリック & ドラッグで、切り抜きハンドルを動かします。\n"
+"または、全エリアをクリック & ドラッグで切り抜き範囲を指定します。\n\n"
+"キーボード:\n"
+"矢印キーで右下の切り抜きハンドルを動かします。\n"
+"「{0}」を押したままで、左上の切り抜きハンドルを動かします。\n"
+"「{1}」を押したままで、選択範囲全体を一度に動かします。\n"
+"「{2}」を押したままだと、速く移動します。"
+
+#: UiStrings.resx$CombineHelp$Message
+msgid "Mouse:\n"
+"Click the buttons to change the combine orientation and alignment.\n\n"
+"Keyboard:\n"
+"Arrow keys change the combine orientation.\n"
+"Hold \"Shift\" to change the alignment instead (if the images aren't the same size)."
+msgstr "マウス:\n"
+"ボタンクリックで結合の向き・そろえを変更します。\n\n"
+"キーボード:\n"
+"矢印キーで結合の向きを変更します。\n"
+"「シフト(Shift)」キーを押したままだと（両方の画像のサイズが異なる際の）そろえを変更します。"
+
 #: UiStrings.resx$MoveDown$Message
 msgid "Move Down"
 msgstr "下へ"
@@ -909,6 +1000,10 @@ msgstr "下へ"
 #: UiStrings.resx$MoveUp$Message
 msgid "Move Up"
 msgstr "上へ"
+
+#: UiStrings.resx$MoveUpDown$Message
+msgid "Move Up/Down"
+msgstr ""
 
 #: UiStrings.resx$OcrMultiLangFormTitle$Message
 msgid "Multiple Languages"
@@ -946,7 +1041,7 @@ msgstr "名前 (オプション)"
 
 #: MiscResources.resx$NameMissing$Message
 msgid "Name missing."
-msgstr "名前がありません."
+msgstr "名前がありません。"
 
 #: SettingsResources.resx$TwainImpl_NativeXfer$Message
 msgid "Native Transfer"
@@ -971,7 +1066,7 @@ msgstr "次のスキャン"
 #: MiscResources.resx$NoDeviceSelected$Message
 #: SdkResources.resx$NoDeviceSelected$Message
 msgid "No device selected."
-msgstr "デバイスが選択されていません."
+msgstr "デバイスが選択されていません。"
 
 #: UiStrings.resx$NoDevicesFound$Message
 msgid "No devices found."
@@ -980,20 +1075,20 @@ msgstr "デバイスは検出されませんでした。"
 #: MiscResources.resx$NoPagesInFeeder$Message
 #: SdkResources.resx$NoPagesInFeeder$Message
 msgid "No pages are in the feeder."
-msgstr "フィーダーが空です."
+msgstr "フィーダーが空です。"
 
 #: SettingsResources.resx$EmailProvider_NotSelected$Message
 msgid "No provider selected."
-msgstr "プロバイダが選択されていません。."
+msgstr "プロバイダが選択されていません。"
 
 #: MiscResources.resx$NoDevicesFound$Message
 #: SdkResources.resx$NoDevicesFound$Message
 msgid "No scanning device was found."
-msgstr "スキャンできるデバイスが検出されませんでした."
+msgstr "スキャンデバイスが検出されませんでした。"
 
 #: MiscResources.resx$NoUpdates$Message
 msgid "No updates available."
-msgstr "有効な更新はありません."
+msgstr "アップデートはありません。"
 
 #: SettingsResources.resx$TiffComp_None$Message
 msgid "None"
@@ -1021,11 +1116,11 @@ msgstr "OCRのダウンロード"
 
 #: MiscResources.resx$OcrProgress$Message
 msgid "OCR Progress"
-msgstr "OCR適用中"
+msgstr "OCR 進行状況"
 
 #: UiStrings.resx$OcrSetupFormTitle$Message
 msgid "OCR Setup"
-msgstr "OCRのセットアップ"
+msgstr "OCR 設定"
 
 #: UiStrings.resx$OcrLanguageLabel$Message
 msgid "OCR language:"
@@ -1057,7 +1152,7 @@ msgstr "スキャンごとに1つのファイルを作成"
 
 #: MiscResources.resx$FilesCouldNotBeDownloaded$Message
 msgid "One or more files could not be downloaded."
-msgstr "1つ以上のファイルをダウンロードできませんでした."
+msgstr "ファイルをダウンロードできませんでした。"
 
 #: UiStrings.resx$SingleInstanceDesc$Message
 msgid "Only allow a single NAPS2 instance"
@@ -1096,7 +1191,6 @@ msgid "PDF Document (*.pdf)"
 msgstr "PDF 文書 (*.pdf)"
 
 #: UiStrings.resx$PdfSettings$Message
-#: UiStrings.resx$PdfSettingsFormTitle$Message
 msgid "PDF Settings"
 msgstr "PDF 設定"
 
@@ -1128,6 +1222,10 @@ msgstr "PNG ファイル (*.png)"
 msgid "Page size:"
 msgstr "ページサイズ:"
 
+#: UiStrings.resx$PagesReordered$Message
+msgid "Pages reordered."
+msgstr "ページを並べ替えました。"
+
 #: UiStrings.resx$PaperSourceLabel$Message
 msgid "Paper source:"
 msgstr "給紙元:"
@@ -1140,6 +1238,10 @@ msgstr "パスワード"
 msgid "Paste"
 msgstr "貼り付け"
 
+#: UiStrings.resx$PixelDimensionsLabel$Message
+msgid "Pixel dimensions:"
+msgstr ""
+
 #: UiStrings.resx$Placeholders$Message
 #: UiStrings.resx$PlaceholdersFormTitle$Message
 msgid "Placeholders"
@@ -1149,18 +1251,23 @@ msgstr "プレースホルダー"
 msgid "Port"
 msgstr "ポート"
 
+#: UiStrings.resx$PositionLabel$Message
+msgid "Position:"
+msgstr ""
+
 #: UiStrings.resx$PostProcessing$Message
 msgid "Post-processing"
 msgstr "後処理"
 
 #: UiStrings.resx$PreemptivelyOcrAfterScanning$Message
 msgid "Pre-emptively run OCR after scanning"
-msgstr "スキャン後、事前実行的に OCR 処理をはじめる"
+msgstr "スキャンの後に OCR を実行する（チェックを外すと保存時）"
 
 #: UiStrings.resx$PressStartWhenReady$Message
 msgid "Press Start when ready."
 msgstr "準備ができたらスタートを押してください。"
 
+#: UiStrings.resx$Preview$Message
 #: UiStrings.resx$PreviewFormTitle$Message
 msgid "Preview"
 msgstr "プレビュー"
@@ -1190,6 +1297,10 @@ msgstr "プロファイル:"
 #: UiStrings.resx$ProfilesFormTitle$Message
 msgid "Profiles"
 msgstr "プロファイル"
+
+#: UiStrings.resx$ProfilesToolbar$Message
+msgid "Profiles toolbar"
+msgstr ""
 
 #: SettingsResources.resx$SaveButtonDefaultAction_PromptIfSelected$Message
 msgid "Prompt If Selected"
@@ -1247,6 +1358,10 @@ msgstr "リセット"
 msgid "Reset Image"
 msgstr "画像のリセット"
 
+#: UiStrings.resx$ResolutionDpiLabel$Message
+msgid "Resolution (dpi):"
+msgstr ""
+
 #: UiStrings.resx$ResolutionLabel$Message
 msgid "Resolution:"
 msgstr "解像度:"
@@ -1254,6 +1369,10 @@ msgstr "解像度:"
 #: UiStrings.resx$RestoreDefaults$Message
 msgid "Restore Defaults"
 msgstr "標準設定に戻す"
+
+#: UiStrings.resx$Retry$Message
+msgid "Retry"
+msgstr ""
 
 #: UiStrings.resx$Reverse$Message
 msgid "Reverse"
@@ -1267,13 +1386,18 @@ msgstr "すべて反転"
 msgid "Reverse Selected"
 msgstr "選択を反転"
 
+#: UiStrings.resx$ReverseBackSides$Message
+msgid "Reverse back sides"
+msgstr "逆順"
+
 #: UiStrings.resx$Revert$Message
 msgid "Revert"
 msgstr "元に戻す"
 
+#: SettingsResources.resx$DockStyle_Right$Message
 #: SettingsResources.resx$HorizontalAlign_Right$Message
 msgid "Right"
-msgstr "右ぞろえ"
+msgstr "右寄せ"
 
 #: UiStrings.resx$Rotate$Message
 msgid "Rotate"
@@ -1402,10 +1526,6 @@ msgstr "スキャンした画像"
 msgid "Scanner Sharing"
 msgstr "スキャナー共有"
 
-#: MiscResources.resx$ScanPageProgress$Message
-msgid "Scanning page {0}"
-msgstr "{0} ページをスキャンしています"
-
 #: MiscResources.resx$BatchStatusScanPage$Message
 msgid "Scanning page {0} (scan {1})..."
 msgstr "{0} ページをスキャンしています (スキャン {1})…"
@@ -1447,6 +1567,12 @@ msgstr "スキャンをクリックする前にプロファイルを選択して
 msgid "Select one or more languages:"
 msgstr "言語を選択してください:"
 
+#: UiStrings.resx$CustomRotationHelp$Message
+msgid "Select the angle to rotate.\n"
+"Or click and drag to draw a line aligned with the page (vertically or horizontally)."
+msgstr "回転角度を選びます。\n"
+"またはクリック & ドラッグしてページ合わせする線を描画します（垂直方向または水平方向）。"
+
 #: MiscResources.resx$SelectedCount$Message
 msgid "Selected ({0})"
 msgstr "選択している {0} 個"
@@ -1483,6 +1609,10 @@ msgstr "共有スキャナーは、ローカルネットワーク上の他のコ
 #: UiStrings.resx$Sharpen$Message
 msgid "Sharpen"
 msgstr "シャープにする"
+
+#: UiStrings.resx$ShiftKey$Message
+msgid "Shift"
+msgstr ""
 
 #: UiStrings.resx$Shortcut$Message
 msgid "Shortcut"
@@ -1524,6 +1654,14 @@ msgstr "保存の確認をしない"
 msgid "Split"
 msgstr "分割"
 
+#: UiStrings.resx$SplitHorizontally$Message
+msgid "Split Horizontally"
+msgstr ""
+
+#: UiStrings.resx$SplitVertically$Message
+msgid "Split Vertically"
+msgstr ""
+
 #: UiStrings.resx$Start$Message
 msgid "Start"
 msgstr "スタート"
@@ -1540,6 +1678,10 @@ msgstr "ページサイズに合わせる"
 msgid "Subject:"
 msgstr "件名："
 
+#: UiStrings.resx$Swap$Message
+msgid "Swap"
+msgstr ""
+
 #: MiscResources.resx$FileTypeTiff$Message
 msgid "TIFF File (*.tiff, *.tif)"
 msgstr "TIFF ファイル (*.tiff, *.tif)"
@@ -1552,28 +1694,14 @@ msgstr "TWAINドライバー"
 msgid "Technical Details"
 msgstr "技術的な詳細"
 
-#: MiscResources.resx$TesseractNotAvailable$Message
-#: SdkResources.resx$TesseractNotAvailable$Message
-msgid "The OCR engine is not available. Make sure to install the required package:"
-msgstr "OCRエンジンを利用できません。言語パッケージをインストールしてください："
-
 #: SdkResources.resx$OcrTimeout$Message
 msgid "The OCR operation timed out."
 msgstr "OCR 操作 がタイムアウトしました。"
-
-#: MiscResources.resx$SaneNotAvailable$Message
-#: SdkResources.resx$SaneNotAvailable$Message
-msgid "The SANE driver is not available. Make sure to install the required packages:"
-msgstr "SANEドライバは利用不可能です。必要なパッケージをインストールしてください："
 
 #: MiscResources.resx$ImportErrorCouldNot$Message
 #: SdkResources.resx$ImportErrorCouldNot$Message
 msgid "The file '{0}' could not be imported."
 msgstr "「{0}」ファイルをインポートできませんでした。"
-
-#: MiscResources.resx$ImportErrorNAPS2Pdf$Message
-msgid "The file '{0}' could not be imported. Only PDF files generated by NAPS2 can be imported."
-msgstr "'{0}'個のファイルは、NAPS2によって作成されたファイルではありませんので、読み込めませんでした。."
 
 #: MiscResources.resx$FileInUse$Message
 msgid "The file could not be overwritten because it is currently in use."
@@ -1660,9 +1788,47 @@ msgstr "スキャン間隔 (秒)："
 msgid "Title:"
 msgstr "タイトル:"
 
+#: UiStrings.resx$ManualDuplexHelp$Message
+msgid "To scan both sides of a multi-page document with your feeder scanner, you can select \"Duplex\" as your paper source if your scanner supports it.\n"
+"      \n"
+"If your scanner doesn't support \"Duplex\" scanning, follow these instructions:\n"
+"1. Scan the front sides of the document\n"
+"2. Flip the document over\n"
+"3. Scan the back sides of the document\n"
+"4. Click \"Manual Duplex\"\n"
+"5. Depending on the physical orientation of your scanner, you may need to check \"Reverse back sides\""
+msgstr "ペーパーフィーダー付スキャナーで複数ページの文書の両面をスキャンする場合、スキャナーが対応していれば「両面」を選択できます。\n"
+"      \n"
+"スキャナーが「両面」スキャンにに対応していない場合、以下の説明に従ってください:\n"
+"1. 文書の表面をスキャンします\n"
+"2. 文書を裏返します\n"
+"3. 文書の裏面をスキャンします\n"
+"4. 「手動両面スキャン」をクリック\n"
+"5. スキャナーにセットする文書の向き次第では、「逆順」にチェックを入れる必要があるかもしれません"
+
+#: UiStrings.resx$ToggleOrientation$Message
+msgid "Toggle Orientation"
+msgstr ""
+
+#: UiStrings.resx$ToggleView$Message
+msgid "Toggle View"
+msgstr ""
+
+#: UiStrings.resx$Toolbar$Message
+msgid "Toolbar"
+msgstr ""
+
+#: UiStrings.resx$ToolbarSettings$Message
+msgid "Toolbar Settings"
+msgstr ""
+
 #: UiStrings.resx$Tools$Message
 msgid "Tools"
 msgstr "ツール"
+
+#: SettingsResources.resx$DockStyle_Top$Message
+msgid "Top"
+msgstr ""
 
 #: UiStrings.resx$TwainImplLabel$Message
 msgid "Twain Implementation:"
@@ -1674,7 +1840,7 @@ msgstr "US リーガル (8.5x14 インチ)"
 
 #: SettingsResources.resx$PageSize_Letter$Message
 msgid "US Letter (8.5x11 in)"
-msgstr "US レター (8.5x14 インチ)"
+msgstr "US レター (8.5x11 インチ)"
 
 #: UiStrings.resx$Unassign$Message
 msgid "Unassign"
@@ -1712,6 +1878,10 @@ msgstr "更新しています…"
 msgid "Uploading email..."
 msgstr "メールをアップロードしています…"
 
+#: UiStrings.resx$UseJpegCompression$Message
+msgid "Use JPEG compression"
+msgstr ""
+
 #: UiStrings.resx$UseNativeUi$Message
 msgid "Use native UI"
 msgstr "ネイティブ UI を使用する"
@@ -1726,7 +1896,7 @@ msgstr "ユーザーのパスワード:"
 
 #: UiStrings.resx$OcrDownloadSummaryText$Message
 msgid "Using OCR requires you to download each language you want to scan."
-msgstr "OCR の使用には、スキャンしたい言語ごとにダウンロードが必要です。"
+msgstr "OCR の使用には、スキャンする言語ごとにダウンロードが必要です。"
 
 #: MiscResources.resx$Version$Message
 #: SdkResources.resx$Version$Message
@@ -1753,9 +1923,13 @@ msgstr "認証を待っています…"
 msgid "Waiting for scan {0}..."
 msgstr "{0} のスキャンを待っています…"
 
+#: UiStrings.resx$WaitingToConnect$Message
+msgid "Waiting to connect."
+msgstr ""
+
 #: UiStrings.resx$WhiteThreshold$Message
 msgid "White Threshold"
-msgstr "白のしきい値"
+msgstr "白さのしきい値"
 
 #: UiStrings.resx$WiaVersionLabel$Message
 msgid "Wia Version:"
@@ -1768,11 +1942,6 @@ msgstr "年"
 #: UiStrings.resx$Year2Digit$Message
 msgid "Year (00-99)"
 msgstr "年 (00-99)"
-
-#: MiscResources.resx$PdfNoPermissionToExtractContent$Message
-#: SdkResources.resx$PdfNoPermissionToExtractContent$Message
-msgid "You do not have permission to copy content from the file '{0}'."
-msgstr "'{0}'からのコピーは許可されていません."
 
 #: MiscResources.resx$DontHavePermission$Message
 msgid "You don't have permission to save files at this location."
@@ -1809,10 +1978,6 @@ msgstr "インチ"
 #: SettingsResources.resx$PageSizeUnit_Millimetre$Message
 msgid "mm"
 msgstr "ミリ"
-
-#: MiscResources.resx$OfN$Message
-msgid "of {0}"
-msgstr "{0} の"
 
 #: SettingsResources.resx$TwainImpl_X64$Message
 msgid "x64"

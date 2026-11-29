@@ -8,6 +8,7 @@ public interface IDesktopSubFormController
     void ShowHueSaturationForm();
     void ShowBlackWhiteForm();
     void ShowSharpenForm();
+    void ShowCompressForm();
     void ShowSplitForm();
     void ShowCombineForm();
     void ShowRotateForm();
@@ -21,5 +22,6 @@ public interface IDesktopSubFormController
     void ShowEmailSettingsForm();
     void ShowAboutForm();
     void ShowSettingsForm();
+    void ShowToolbarSettingsForm();
     void ShowManualDuplexForm();
 }

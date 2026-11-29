@@ -34,8 +34,8 @@ public class BatchScanForm : EtoDialogBase
     private readonly RadioButton _multipleScansPrompt;
     private readonly RadioButton _multipleScansDelay;
     private readonly LayoutVisibility _delayVis = new(false);
-    private readonly NumericMaskedTextBox<int> _numberOfScans = new();
-    private readonly NumericMaskedTextBox<decimal> _timeBetweenScans = new();
+    private readonly UndoableNumericMaskedTextBox<int> _numberOfScans = new();
+    private readonly UndoableNumericMaskedTextBox<decimal> _timeBetweenScans = new();
     private readonly RadioButton _load;
     private readonly RadioButton _saveToSingleFile;
     private readonly RadioButton _saveToMultipleFiles;
@@ -57,7 +57,7 @@ public class BatchScanForm : EtoDialogBase
         : base(config)
     {
         Title = UiStrings.BatchScanFormTitle;
-        IconName = "application_cascade_small";
+        IconName = "application_cascade";
 
         _profileManager = profileManager;
         _batchScanPerformer = batchScanPerformer;
@@ -71,7 +71,7 @@ public class BatchScanForm : EtoDialogBase
         _filePerScan = new RadioButton { Text = UiStrings.OneFilePerScan };
         _filePerPage = new RadioButton(_filePerScan) { Text = UiStrings.OneFilePerPage };
         _separateByPatchT = new RadioButton(_filePerScan) { Text = UiStrings.SeparateByPatchT };
-        _filePath = new(this, dialogHelper);
+        _filePath = new(this, dialogHelper) { RequireExtension = true };
         _profile.Format = x => x.DisplayName;
 
         _start.Click += Start;
@@ -85,13 +85,13 @@ public class BatchScanForm : EtoDialogBase
 
         EditProfileCommand = new ActionCommand(EditProfile)
         {
-            ToolTip = UiStrings.Edit,
-            IconName = "pencil_small"
+            Text = UiStrings.Edit,
+            IconName = "pencil"
         };
         NewProfileCommand = new ActionCommand(NewProfile)
         {
-            ToolTip = UiStrings.New,
-            IconName = "add_small"
+            Text = UiStrings.NewProfile,
+            IconName = "add"
         };
     }
 
@@ -118,6 +118,7 @@ public class BatchScanForm : EtoDialogBase
         FormStateController.FixedHeightLayout = true;
         AbortButton = _cancel;
 
+        int profileButtonWidth = EtoPlatform.Current.IsWpf ? 32 : 30;
         LayoutController.Content = L.Column(
             L.Row(
                 _status.Scale().AlignCenter().NaturalWidth(200),
@@ -132,8 +133,8 @@ public class BatchScanForm : EtoDialogBase
                     C.Label(UiStrings.ProfileLabel),
                     L.Row(
                         _profile.AsControl().Scale().NaturalWidth(100),
-                        C.Button(EditProfileCommand, ButtonImagePosition.Overlay).Width(30),
-                        C.Button(NewProfileCommand, ButtonImagePosition.Overlay).Width(30)
+                        C.Button(EditProfileCommand, ButtonImagePosition.Overlay).Width(profileButtonWidth),
+                        C.Button(NewProfileCommand, ButtonImagePosition.Overlay).Width(profileButtonWidth)
                     ),
                     _singleScan,
                     _multipleScansPrompt,
@@ -243,7 +244,8 @@ public class BatchScanForm : EtoDialogBase
 
         _userTransact.Set(c => c.BatchSettings.SavePath, _filePath.Text);
         if (_transactionConfig.Get(c => c.BatchSettings.OutputType) != BatchOutputType.Load &&
-            string.IsNullOrWhiteSpace(_transactionConfig.Get(c => c.BatchSettings.SavePath)))
+            (string.IsNullOrWhiteSpace(_transactionConfig.Get(c => c.BatchSettings.SavePath)) ||
+             _filePath.IsMissingExtension))
         {
             ok = false;
             _filePath.Focus();

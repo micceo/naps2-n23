@@ -90,6 +90,13 @@ internal class PdfiumNativeLibrary : Unmanaged.NativeLibrary
 
     public delegate float FPDF_GetPageHeightF_delegate(IntPtr page);
 
+    public delegate bool FPDF_GetPageBoundingBox_delegate(IntPtr page, out PdfRect rect);
+
+    public delegate int FPDFPage_GetRotation_delegate(IntPtr page);
+
+    public delegate bool FPDF_PageToDevice_delegate(IntPtr page, int startX, int startY, int sizeX, int sizeY,
+        int rotate, double pageX, double pageY, out int deviceX, out int deviceY);
+
     public delegate void FPDF_RenderPageBitmap_delegate(IntPtr bitmap, IntPtr page, int startX, int startY, int sizeX,
         int sizeY, int rotate, int flags);
 
@@ -118,11 +125,17 @@ internal class PdfiumNativeLibrary : Unmanaged.NativeLibrary
 
     public delegate IntPtr FPDFText_LoadFont_delegate(IntPtr document, byte[] data, int size, int font_type, bool cid);
 
+    public delegate IntPtr FPDFText_LoadCidType2Font_delegate(IntPtr document, byte[] font_data, uint font_data_size,
+        [MarshalAs(UnmanagedType.LPStr)]
+        string to_unicode_cmap, byte[] cid_to_gid_map_data, uint cid_to_gid_map_data_size);
+
     public delegate void FPDFFont_Close_delegate(IntPtr font);
 
     public delegate bool FPDFText_SetText_delegate(IntPtr text_object,
         [MarshalAs(UnmanagedType.LPWStr)]
         string text);
+
+    public delegate bool FPDFText_SetCharcodes_delegate(IntPtr text_object, uint[] charcodes, UIntPtr count);
 
     public delegate void FPDFPageObj_Destroy_delegate(IntPtr page_obj);
 
@@ -224,6 +237,9 @@ internal class PdfiumNativeLibrary : Unmanaged.NativeLibrary
     public FPDFPage_Delete_delegate FPDFPage_Delete => Load<FPDFPage_Delete_delegate>();
     public FPDF_GetPageWidthF_delegate FPDF_GetPageWidthF => Load<FPDF_GetPageWidthF_delegate>();
     public FPDF_GetPageHeightF_delegate FPDF_GetPageHeightF => Load<FPDF_GetPageHeightF_delegate>();
+    public FPDF_GetPageBoundingBox_delegate FPDF_GetPageBoundingBox => Load<FPDF_GetPageBoundingBox_delegate>();
+    public FPDFPage_GetRotation_delegate FPDFPage_GetRotation => Load<FPDFPage_GetRotation_delegate>();
+    public FPDF_PageToDevice_delegate FPDF_PageToDevice => Load<FPDF_PageToDevice_delegate>();
     public FPDF_RenderPageBitmap_delegate FPDF_RenderPageBitmap => Load<FPDF_RenderPageBitmap_delegate>();
     public FPDFText_LoadPage_delegate FPDFText_LoadPage => Load<FPDFText_LoadPage_delegate>();
     public FPDFText_ClosePage_delegate FPDFText_ClosePage => Load<FPDFText_ClosePage_delegate>();
@@ -235,8 +251,11 @@ internal class PdfiumNativeLibrary : Unmanaged.NativeLibrary
     public FPDFPageObj_NewTextObj_delegate FPDFPageObj_NewTextObj => Load<FPDFPageObj_NewTextObj_delegate>();
     public FPDFPageObj_CreateTextObj_delegate FPDFPageObj_CreateTextObj => Load<FPDFPageObj_CreateTextObj_delegate>();
     public FPDFText_LoadFont_delegate FPDFText_LoadFont => Load<FPDFText_LoadFont_delegate>();
+    public FPDFText_LoadCidType2Font_delegate FPDFText_LoadCidType2Font =>
+        Load<FPDFText_LoadCidType2Font_delegate>();
     public FPDFFont_Close_delegate FPDFFont_Close => Load<FPDFFont_Close_delegate>();
     public FPDFText_SetText_delegate FPDFText_SetText => Load<FPDFText_SetText_delegate>();
+    public FPDFText_SetCharcodes_delegate FPDFText_SetCharcodes => Load<FPDFText_SetCharcodes_delegate>();
     public FPDFPageObj_Destroy_delegate FPDFPageObj_Destroy => Load<FPDFPageObj_Destroy_delegate>();
     public FPDFPage_InsertObject_delegate FPDFPage_InsertObject => Load<FPDFPage_InsertObject_delegate>();
     public FPDFImageObj_SetBitmap_delegate FPDFImageObj_SetBitmap => Load<FPDFImageObj_SetBitmap_delegate>();

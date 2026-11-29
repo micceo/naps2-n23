@@ -90,7 +90,15 @@ public class ScanProfile
 
     public ScanHorizontalAlign PageAlign { get; set; }
 
-    public ScanPageSize PageSize { get; set; }
+    public ScanPageSize PageSize
+    {
+        get;
+        // SystemDefault is only a placeholder, so store the actual page size. We only use Letter/A4 as other sizes
+        // (e.g. A3) may not be supported by the scanner.
+        set => field = value != ScanPageSize.SystemDefault ? value
+            : Images.PageSize.SystemDefault == Images.PageSize.A4 ? ScanPageSize.A4
+            : ScanPageSize.Letter;
+    }
 
     public string? CustomPageSizeName { get; set; }
 
@@ -108,6 +116,10 @@ public class ScanProfile
 
     public bool AutoDeskew { get; set; }
 
+    public bool AutoCrop { get; set; }
+
+    public bool DocumentCorrection { get; set; }
+
     public double RotateDegrees { get; set; }
 
     public bool BrightnessContrastAfterScan { get; set; }
@@ -119,6 +131,8 @@ public class ScanProfile
     public TwainImpl TwainImpl { get; set; }
 
     public bool TwainProgress { get; set; }
+
+    public AppleImpl AppleImpl { get; set; }
 
     public bool ExcludeBlankPages { get; set; }
 
@@ -170,6 +184,19 @@ public enum TwainImpl
     Legacy,
     [LocalizedDescription(typeof(SettingsResources), "TwainImpl_X64")]
     X64
+}
+
+/// <summary>
+/// The type of Apple driver implementation (this option is provided for compatibility).
+/// </summary>
+public enum AppleImpl
+{
+    [LocalizedDescription(typeof(SettingsResources), "AppleImpl_Default")]
+    Default,
+    [LocalizedDescription(typeof(SettingsResources), "AppleImpl_FileTransfer")]
+    FileTransfer,
+    [LocalizedDescription(typeof(SettingsResources), "AppleImpl_MemoryTransfer")]
+    MemoryTransfer
 }
 
 /// <summary>
@@ -270,7 +297,12 @@ public enum ScanPageSize
     [PageDimensions("250", "353", LocalizedPageSizeUnit.Millimetre)]
     B4,
     [LocalizedDescription(typeof(SettingsResources), "PageSize_Custom")]
-    Custom
+    Custom,
+    /// <summary>
+    /// A placeholder for config files (e.g. appsettings.xml) that is replaced with the system's default page size
+    /// (Letter or A4) when set on a ScanProfile. It isn't a selectable page size.
+    /// </summary>
+    SystemDefault
 }
 
 /// <summary>

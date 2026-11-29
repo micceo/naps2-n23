@@ -13,7 +13,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="AboutFormTitle" xml:space="preserve">
-    <value>Info sul programma</value>
+    <value>Info programma</value>
   </data>
   <data name="CopyrightFormat" xml:space="preserve">
     <value>Copyright {0} contributori NAPS2</value>
@@ -22,10 +22,13 @@
     <value>Libreria icone:</value>
   </data>
   <data name="CheckForUpdates" xml:space="preserve">
-    <value>Cerca aggiornamenti</value>
+    <value>Controllo aggiornamenti</value>
   </data>
   <data name="OK" xml:space="preserve">
     <value>OK</value>
+  </data>
+  <data name="Retry" xml:space="preserve">
+    <value>Riprova</value>
   </data>
   <data name="Donate" xml:space="preserve">
     <value>Dona</value>
@@ -61,13 +64,13 @@
     <value>Ripeti operazione</value>
   </data>
   <data name="UndoFormat" xml:space="preserve">
-    <value>Annulla operazione {0}</value>
+    <value>Annulla operazione '{0}'</value>
   </data>
   <data name="RedoFormat" xml:space="preserve">
     <value>Ripeti operazione {0}</value>
   </data>
   <data name="Done" xml:space="preserve">
-    <value>Fatto</value>
+    <value>OK</value>
   </data>
   <data name="Default" xml:space="preserve">
     <value>Predefinito</value>
@@ -76,7 +79,7 @@
     <value>Nuovo profilo</value>
   </data>
   <data name="BatchScan" xml:space="preserve">
-    <value>Scansione in serie</value>
+    <value>Scansione batch</value>
   </data>
   <data name="Ocr" xml:space="preserve">
     <value>OCR</value>
@@ -159,6 +162,9 @@
   <data name="MoveDown" xml:space="preserve">
     <value>Sposta giù</value>
   </data>
+  <data name="MoveUpDown" xml:space="preserve">
+    <value>Sposta su/giù</value>
+  </data>
   <data name="Reorder" xml:space="preserve">
     <value>Riordina</value>
   </data>
@@ -195,23 +201,26 @@
   <data name="Settings" xml:space="preserve">
     <value>Impostazioni</value>
   </data>
+  <data name="GeneralSettings" xml:space="preserve">
+    <value>Impostazioni generali</value>
+  </data>
   <data name="Interface" xml:space="preserve">
     <value>Interfaccia</value>
   </data>
   <data name="ScanChangesDefaultProfile" xml:space="preserve">
-    <value>Menu "Scansiona" modifica il profilo predefinito</value>
+    <value>Menu 'Scansiona' modifica il profilo predefinito</value>
   </data>
   <data name="ShowProfilesToolbar" xml:space="preserve">
-    <value>Visualizza barra "Profili"</value>
+    <value>Visualizza barra 'Profili'</value>
   </data>
   <data name="ShowPageNumbers" xml:space="preserve">
     <value>Visualizza numeri di pagina</value>
   </data>
   <data name="ScanButtonDefaultAction" xml:space="preserve">
-    <value>Azione predefinita del tasto "Scansiona":</value>
+    <value>Azione predefinita tasto 'Scansiona':</value>
   </data>
   <data name="SaveButtonDefaultAction" xml:space="preserve">
-    <value>Azione predefinita del tasto "Salva":</value>
+    <value>Azione predefinita tasto 'Salva':</value>
   </data>
   <data name="Application" xml:space="preserve">
     <value>Applicazione</value>
@@ -220,7 +229,7 @@
     <value>Consenti una sola istanza di NAPS2</value>
   </data>
   <data name="About" xml:space="preserve">
-    <value>Info sul programma</value>
+    <value>Info programma</value>
   </data>
   <data name="Zoom" xml:space="preserve">
     <value>Zoom</value>
@@ -274,7 +283,7 @@
     <value>Impostazioni profilo</value>
   </data>
   <data name="DisplayNameLabel" xml:space="preserve">
-    <value>Nome visualizzato:</value>
+    <value>Nome profilo:</value>
   </data>
   <data name="WiaDriver" xml:space="preserve">
     <value>Driver WIA</value>
@@ -284,12 +293,6 @@
   </data>
   <data name="EsclDriver" xml:space="preserve">
     <value>Driver ESCL</value>
-  </data>
-  <data name="EsclNetworkDriver" xml:space="preserve">
-    <value>Driver di rete ESCL</value>
-  </data>
-  <data name="EsclUsbDriver" xml:space="preserve">
-    <value>Driver USB ESCL</value>
   </data>
   <data name="AppleDriver" xml:space="preserve">
     <value>Driver Apple</value>
@@ -310,7 +313,7 @@
     <value>Usa UI nativa</value>
   </data>
   <data name="PaperSourceLabel" xml:space="preserve">
-    <value>Alimentazione carta:</value>
+    <value>Sorgente scansione:</value>
   </data>
   <data name="PageSizeLabel" xml:space="preserve">
     <value>Dimensione pagina:</value>
@@ -322,7 +325,7 @@
     <value>Luminosità:</value>
   </data>
   <data name="BitDepthLabel" xml:space="preserve">
-    <value>Profondità di bit:</value>
+    <value>Bit profondità:</value>
   </data>
   <data name="HorizontalAlignLabel" xml:space="preserve">
     <value>Allineamento orizzontale:</value>
@@ -381,14 +384,14 @@
   <data name="OcrModeLabel" xml:space="preserve">
     <value>Modalità OCR:</value>
   </data>
-  <data name="OcrPreProcessing" xml:space="preserve">
+  <data name="FixWhiteBalanceAndRemoveNoise" xml:space="preserve">
     <value>Correggi bilanciamento del bianco e rimuovi il rumore</value>
   </data>
   <data name="RunOcrAfterScanning" xml:space="preserve">
-    <value>Dopo la scansione avvia automaticamente l'OCR</value>
+    <value>Dopo la scansione avvia automaticamente OCR</value>
   </data>
   <data name="PreemptivelyOcrAfterScanning" xml:space="preserve">
-    <value>Esegui preventivamente OCR dopo la scansione</value>
+    <value>Dopo la scansione esegui preventivamente OCR</value>
   </data>
   <data name="GetMoreLanguages" xml:space="preserve">
     <value>Installa altre lingue</value>
@@ -406,7 +409,7 @@
     <value>Dimensione stimata download: {0} MB</value>
   </data>
   <data name="Download" xml:space="preserve">
-    <value>Scarica</value>
+    <value>Download</value>
   </data>
   <data name="DownloadProgressFormTitle" xml:space="preserve">
     <value>Progresso download</value>
@@ -426,8 +429,11 @@
   <data name="Revert" xml:space="preserve">
     <value>Inverti</value>
   </data>
+  <data name="AutoCrop" xml:space="preserve">
+    <value>Ritaglio automatico</value>
+  </data>
   <data name="ApplyToSelected" xml:space="preserve">
-    <value>Applica a tutte le {0} immagini selezionate</value>
+    <value>Applica a tutte le '{0}' immagini selezionate</value>
   </data>
   <data name="SelectAll" xml:space="preserve">
     <value>Seleziona tutto</value>
@@ -442,7 +448,7 @@
     <value>Ripristino immagini digitalizzate</value>
   </data>
   <data name="RecoverPrompt" xml:space="preserve">
-    <value>{0} immagine/i digitalizzata/e il {1} alle ore {2} potrebbero non essere state salvate e sono recuperabili. Vuoi recuperarle?</value>
+    <value>'{0}' immagini digitalizzate il '{1}' alle ore '{2}' potrebbero non essere state salvate e sono recuperabili.\nVuoi recuperarle?</value>
   </data>
   <data name="Placeholders" xml:space="preserve">
     <value>Segnaposti</value>
@@ -453,17 +459,17 @@
   <data name="SinglePageFiles" xml:space="preserve">
     <value>File a pagina singola</value>
   </data>
+  <data name="AllowJbig2Compression" xml:space="preserve">
+    <value>Allow JBIG2 compression</value>
+  </data>
   <data name="EncryptPdf" xml:space="preserve">
-    <value>Cifra il PDF</value>
+    <value>Cifra PDF</value>
   </data>
   <data name="Show" xml:space="preserve">
     <value>Visualizza</value>
   </data>
   <data name="RestoreDefaults" xml:space="preserve">
     <value>Ripristina predefiniti</value>
-  </data>
-  <data name="PdfSettingsFormTitle" xml:space="preserve">
-    <value>Impostazioni PDF</value>
   </data>
   <data name="AllowPrinting" xml:space="preserve">
     <value>Consenti stampa</value>
@@ -520,7 +526,7 @@
     <value>Metadati</value>
   </data>
   <data name="Encryption" xml:space="preserve">
-    <value>Crifratura</value>
+    <value>Cifratura</value>
   </data>
   <data name="Compatibility" xml:space="preserve">
     <value>Compatibilità</value>
@@ -579,12 +585,6 @@
   <data name="CompressionLabel" xml:space="preserve">
     <value>Compressione:</value>
   </data>
-  <data name="ImageSettingsFormTitle" xml:space="preserve">
-    <value>Impostazioni immagine</value>
-  </data>
-  <data name="EmailSettingsFormTitle" xml:space="preserve">
-    <value>Impostazioni email</value>
-  </data>
   <data name="SettingsFormTitle" xml:space="preserve">
     <value>Impostazioni</value>
   </data>
@@ -631,10 +631,10 @@
     <value>Separa file tramite Patch-T</value>
   </data>
   <data name="MoreInfo" xml:space="preserve">
-    <value>Maggiori informazioni</value>
+    <value>Maggiori info</value>
   </data>
   <data name="ClearAfterSaving" xml:space="preserve">
-    <value>Cancella immagini dopo il salvataggio</value>
+    <value>Dopo il salvataggio cancella immagini</value>
   </data>
   <data name="KeepSession" xml:space="preserve">
     <value>Mantieni le immagini tra una sezione e l'altra</value>
@@ -658,7 +658,7 @@
     <value>In attesa di TWAIN per completare...</value>
   </data>
   <data name="AdvancedProfileFormTitle" xml:space="preserve">
-    <value>Impostazioni profilo avanzate</value>
+    <value>Impostazioni avanzate profilo</value>
   </data>
   <data name="ImageQuality" xml:space="preserve">
     <value>Qualità immagine</value>
@@ -682,10 +682,13 @@
     <value>Post-processo</value>
   </data>
   <data name="DeskewScannedPages" xml:space="preserve">
-    <value>Pagine allineate scansionate</value>
+    <value>Allinea pagine scansionate</value>
+  </data>
+  <data name="AutoCropScannedPages" xml:space="preserve">
+    <value>Ritaglio automatico pagine scansionate</value>
   </data>
   <data name="BrightnessContrastAfterScan" xml:space="preserve">
-    <value>Applica luminosità/contrasto dopo la scansione</value>
+    <value>Dopo la scansione applica luminosità/contrasto</value>
   </data>
   <data name="OffsetWidth" xml:space="preserve">
     <value>Offset larghezza in base ad allineamento (WIA)</value>
@@ -708,11 +711,14 @@
   <data name="TwainImplLabel" xml:space="preserve">
     <value>Implementazione Twain:</value>
   </data>
+  <data name="AppleImplLabel" xml:space="preserve">
+    <value>Implementazione driver Apple:</value>
+  </data>
   <data name="BatchScanFormTitle" xml:space="preserve">
-    <value>Scansione in serie</value>
+    <value>Scansione batch</value>
   </data>
   <data name="PressStartWhenReady" xml:space="preserve">
-    <value>Seleziona 'Avvia' quando sei pronto.</value>
+    <value>Quando sei pronto seleziona 'Avvia'.</value>
   </data>
   <data name="ScanConfig" xml:space="preserve">
     <value>Configurazione scansione</value>
@@ -775,13 +781,13 @@
     <value>Condivisione scanner</value>
   </data>
   <data name="ScannerSharingIntro" xml:space="preserve">
-    <value>Gli scanner condivisi possono essere usati da altri computer nella rete locale selezionando "Driver ESCL" nelle impostazioni del profilo NAPS2 dell'altro computer.</value>
+    <value>Gli scanner condivisi possono essere usati da altri computer nella rete locale selezionando 'Driver ESCL' nelle impostazioni del profilo NAPS2 dell'altro computer.</value>
   </data>
   <data name="SharedDeviceFormTitle" xml:space="preserve">
     <value>Impostazioni scanner condiviso</value>
   </data>
   <data name="ConfirmDeleteSharedDevice" xml:space="preserve">
-    <value>Sei sicuro di voler interrompere la condivisione di {0}?</value>
+    <value>Vuoi interrompere la condivisione di '{0}'?</value>
   </data>
   <data name="ShareAsService" xml:space="preserve">
     <value>Condividi anche quando NAPS2 è chiuso</value>
@@ -816,8 +822,17 @@
   <data name="Connect" xml:space="preserve">
     <value>Connetti</value>
   </data>
+  <data name="WaitingToConnect" xml:space="preserve">
+    <value>In attesa di connessione.</value>
+  </data>
+  <data name="Connecting" xml:space="preserve">
+    <value>Connessione...</value>
+  </data>
   <data name="ConnectionError" xml:space="preserve">
     <value>Errore connessione.</value>
+  </data>
+  <data name="ConnectionTimedOut" xml:space="preserve">
+    <value>Timoeut connessione.</value>
   </data>
   <data name="AlwaysAsk" xml:space="preserve">
     <value>Chiedi sempre</value>
@@ -838,19 +853,16 @@
     <value>Barra laterale</value>
   </data>
   <data name="CantFindScannerFlatpak" xml:space="preserve">
-    <value>Non riesci a trovare lo scanner? Leggi le limitazioni del Flatpak NAPS2.</value>
+    <value>Non riesci a trovare lo scanner? \nLeggi le limitazioni del Flatpak NAPS2.</value>
   </data>
   <data name="KeyboardShortcuts" xml:space="preserve">
     <value>Scorciatoie tastiera</value>
   </data>
-  <data name="KeyboardShortcutsFormTitle" xml:space="preserve">
-    <value>Scorciatoie tastiera</value>
-  </data>
   <data name="ScanWithProfile" xml:space="preserve">
-    <value>Scansiona con il profilo {0}</value>
+    <value>Scansiona con il profilo '{0}'</value>
   </data>
   <data name="ScanWithDefaultProfile" xml:space="preserve">
-    <value>Scansiona con Profilo Predefinito</value>
+    <value>Scansiona con profilo predefinito</value>
   </data>
   <data name="ScanWithNewProfile" xml:space="preserve">
     <value>Scansiona con nuovo profilo</value>
@@ -880,9 +892,150 @@
     <value>Modifica con...</value>
   </data>
   <data name="ErrorStartingApplication" xml:space="preserve">
-    <value>Errore avvio applicazione {0}</value>
+    <value>Errore avvio applicazione '{0}'</value>
   </data>
   <data name="StopScannerSharing" xml:space="preserve">
     <value>Stop condivisione scanner</value>
+  </data>
+  <data name="CropHelp" xml:space="preserve">
+    <value>Mouse:
+Click and drag to move the crop handles.
+Or click and drag to draw the full area.
+
+Keyboard:
+Arrow keys move the bottom-right crop handle.
+Hold "{0}" to move the top-left handle instead.
+Hold "{1}" to move the whole selection at once.
+Hold "{2}" to move faster.</value>
+  </data>
+  <data name="SplitHelp" xml:space="preserve">
+    <value>Per modificare l'orientamento della divisione fai clic sui pulsanti o usa i tasti freccia.</value>
+  </data>
+  <data name="CombineHelp" xml:space="preserve">
+    <value>Mouse:
+Click the buttons to change the combine orientation and alignment.
+
+Keyboard:
+Arrow keys change the combine orientation.
+Hold "Shift" to change the alignment instead (if the images aren't the same size).</value>
+  </data>
+  <data name="CustomRotationHelp" xml:space="preserve">
+    <value>Select the angle to rotate.
+Or click and drag to draw a line aligned with the page (vertically or horizontally).</value>
+  </data>
+  <data name="ManualDuplex" xml:space="preserve">
+    <value>Fronte/retro manuale</value>
+  </data>
+  <data name="ManualDuplexPreview" xml:space="preserve">
+    <value>Fronte/retro manuale (anteprima)</value>
+  </data>
+  <data name="ManualDuplexFormTitle" xml:space="preserve">
+    <value>Fronte/retro manuale</value>
+  </data>
+  <data name="AlwaysShowPreview" xml:space="preserve">
+    <value>Visualizza sempre anteprima</value>
+  </data>
+  <data name="ReverseBackSides" xml:space="preserve">
+    <value>Ribaltamento lati posteriori</value>
+  </data>
+  <data name="ManualDuplexHelp" xml:space="preserve">
+    <value>To scan both sides of a multi-page document with your feeder scanner, you can select "Duplex" as your paper source if your scanner supports it.
+      
+If your scanner doesn't support "Duplex" scanning, follow these instructions:
+1. Scan the front sides of the document
+2. Flip the document over
+3. Scan the back sides of the document
+4. Click "Manual Duplex"
+5. Depending on the physical orientation of your scanner, you may need to check "Reverse back sides"</value>
+  </data>
+  <data name="Preview" xml:space="preserve">
+    <value>Anteprima</value>
+  </data>
+  <data name="PagesReordered" xml:space="preserve">
+    <value>Pagine riordinate.</value>
+  </data>
+  <data name="ControlKey" xml:space="preserve">
+    <value>Ctrl</value>
+  </data>
+  <data name="AltKey" xml:space="preserve">
+    <value>Alt</value>
+  </data>
+  <data name="ShiftKey" xml:space="preserve">
+    <value>Maiusc</value>
+  </data>
+  <data name="Compress" xml:space="preserve">
+    <value>Compressione</value>
+  </data>
+  <data name="ResolutionDpiLabel" xml:space="preserve">
+    <value>Risoluzione (dpi):</value>
+  </data>
+  <data name="DimensionsLabel" xml:space="preserve">
+    <value>Dimensioni:</value>
+  </data>
+  <data name="PixelDimensionsLabel" xml:space="preserve">
+    <value>Dimensioni in pixel:</value>
+  </data>
+  <data name="UseJpegCompression" xml:space="preserve">
+    <value>Usa compressione JPEG</value>
+  </data>
+  <data name="JpegQualityLabel" xml:space="preserve">
+    <value>Qualità JPEG:</value>
+  </data>
+  <data name="MissingFileExtension" xml:space="preserve">
+    <value>Estensione file mancante (ad es. '.PDF')</value>
+  </data>
+  <data name="AlignLeft" xml:space="preserve">
+    <value>Allinea a sinistra</value>
+  </data>
+  <data name="AlignCenter" xml:space="preserve">
+    <value>Allinea al centro</value>
+  </data>
+  <data name="AlignRight" xml:space="preserve">
+    <value>Allinea a destra</value>
+  </data>
+  <data name="AlignTop" xml:space="preserve">
+    <value>Allinea in alto</value>
+  </data>
+  <data name="AlignMiddle" xml:space="preserve">
+    <value>Allinea in mezzo</value>
+  </data>
+  <data name="AlignBottom" xml:space="preserve">
+    <value>Allinea in basso</value>
+  </data>
+  <data name="Swap" xml:space="preserve">
+    <value>Scambia</value>
+  </data>
+  <data name="SplitVertically" xml:space="preserve">
+    <value>Dividi verticalmente</value>
+  </data>
+  <data name="SplitHorizontally" xml:space="preserve">
+    <value>Dividi orizzontalmente</value>
+  </data>
+  <data name="Help" xml:space="preserve">
+    <value>Aiuto</value>
+  </data>
+  <data name="ToggleOrientation" xml:space="preserve">
+    <value>Abilita/disabilita orientamento</value>
+  </data>
+  <data name="ToggleView" xml:space="preserve">
+    <value>Abilita/disabilita vista</value>
+  </data>
+  <data name="ToolbarSettings" xml:space="preserve">
+    <value>Impostazioni barra strumenti</value>
+  </data>
+  <data name="CustomizeToolbar" xml:space="preserve">
+    <value>Personalizza barra strumenti</value>
+  </data>
+  <data name="Toolbar" xml:space="preserve">
+    <value>Barra strumenti</value>
+  </data>
+  <data name="ProfilesToolbar" xml:space="preserve">
+    <value>Barra strumenti profili</value>
+  </data>
+  <data name="PositionLabel" xml:space="preserve">
+    <value>Posizione:</value>
+  </data>
+  <data name="ButtonsLabel" xml:space="preserve">
+    <value>Pulsanti:</value>
   </data>
 </root>

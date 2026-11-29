@@ -27,6 +27,9 @@
   <data name="OK" xml:space="preserve">
     <value>OK</value>
   </data>
+  <data name="Retry" xml:space="preserve">
+    <value>Retry</value>
+  </data>
   <data name="Donate" xml:space="preserve">
     <value>支援</value>
   </data>
@@ -159,6 +162,9 @@
   <data name="MoveDown" xml:space="preserve">
     <value>下へ</value>
   </data>
+  <data name="MoveUpDown" xml:space="preserve">
+    <value>Move Up/Down</value>
+  </data>
   <data name="Reorder" xml:space="preserve">
     <value>並べ替え</value>
   </data>
@@ -194,6 +200,9 @@
   </data>
   <data name="Settings" xml:space="preserve">
     <value>設定</value>
+  </data>
+  <data name="GeneralSettings" xml:space="preserve">
+    <value>General Settings</value>
   </data>
   <data name="Interface" xml:space="preserve">
     <value>インターフェース</value>
@@ -285,12 +294,6 @@
   <data name="EsclDriver" xml:space="preserve">
     <value>ESCL ドライバー</value>
   </data>
-  <data name="EsclNetworkDriver" xml:space="preserve">
-    <value>ESCL ネットワークドライバー</value>
-  </data>
-  <data name="EsclUsbDriver" xml:space="preserve">
-    <value>ESCL USBドライバー</value>
-  </data>
   <data name="AppleDriver" xml:space="preserve">
     <value>Appleドライバー</value>
   </data>
@@ -370,7 +373,7 @@
     <value>他の PDF スキャナーではなく</value>
   </data>
   <data name="OcrSetupFormTitle" xml:space="preserve">
-    <value>OCRのセットアップ</value>
+    <value>OCR 設定</value>
   </data>
   <data name="MakePdfsSearchable" xml:space="preserve">
     <value>OCRを利用して検索可能なPDFを作成</value>
@@ -381,14 +384,14 @@
   <data name="OcrModeLabel" xml:space="preserve">
     <value>OCRモード:</value>
   </data>
-  <data name="OcrPreProcessing" xml:space="preserve">
+  <data name="FixWhiteBalanceAndRemoveNoise" xml:space="preserve">
     <value>ホワイトバランスの修正とノイズの除去</value>
   </data>
   <data name="RunOcrAfterScanning" xml:space="preserve">
-    <value>スキャン後にOCRを自動適用する</value>
+    <value>スキャン後に OCR を自動実行する</value>
   </data>
   <data name="PreemptivelyOcrAfterScanning" xml:space="preserve">
-    <value>スキャン後、事前実行的に OCR 処理をはじめる</value>
+    <value>スキャンの後に OCR を実行する（チェックを外すと保存時）</value>
   </data>
   <data name="GetMoreLanguages" xml:space="preserve">
     <value>他の言語を追加</value>
@@ -397,7 +400,7 @@
     <value>OCRのダウンロード</value>
   </data>
   <data name="OcrDownloadSummaryText" xml:space="preserve">
-    <value>OCR の使用には、スキャンしたい言語ごとにダウンロードが必要です。</value>
+    <value>OCR の使用には、スキャンする言語ごとにダウンロードが必要です。</value>
   </data>
   <data name="OcrSelectLanguageLabel" xml:space="preserve">
     <value>言語を選択してください:</value>
@@ -426,6 +429,9 @@
   <data name="Revert" xml:space="preserve">
     <value>元に戻す</value>
   </data>
+  <data name="AutoCrop" xml:space="preserve">
+    <value>Auto-Crop</value>
+  </data>
   <data name="ApplyToSelected" xml:space="preserve">
     <value>選択した {0} 個の画像、すべてに適用</value>
   </data>
@@ -453,6 +459,9 @@
   <data name="SinglePageFiles" xml:space="preserve">
     <value>単一ページのファイル</value>
   </data>
+  <data name="AllowJbig2Compression" xml:space="preserve">
+    <value>Allow JBIG2 compression</value>
+  </data>
   <data name="EncryptPdf" xml:space="preserve">
     <value>暗号化 PDF</value>
   </data>
@@ -461,9 +470,6 @@
   </data>
   <data name="RestoreDefaults" xml:space="preserve">
     <value>標準設定に戻す</value>
-  </data>
-  <data name="PdfSettingsFormTitle" xml:space="preserve">
-    <value>PDF 設定</value>
   </data>
   <data name="AllowPrinting" xml:space="preserve">
     <value>印刷を許可する</value>
@@ -579,12 +585,6 @@
   <data name="CompressionLabel" xml:space="preserve">
     <value>圧縮:</value>
   </data>
-  <data name="ImageSettingsFormTitle" xml:space="preserve">
-    <value>画像設定</value>
-  </data>
-  <data name="EmailSettingsFormTitle" xml:space="preserve">
-    <value>メールの設定</value>
-  </data>
   <data name="SettingsFormTitle" xml:space="preserve">
     <value>設定</value>
   </data>
@@ -658,31 +658,34 @@
     <value>TWAIN の完了を待っています...</value>
   </data>
   <data name="AdvancedProfileFormTitle" xml:space="preserve">
-    <value>プロファイル設定(詳細)</value>
+    <value>詳細プロファイル設定</value>
   </data>
   <data name="ImageQuality" xml:space="preserve">
     <value>画質</value>
   </data>
   <data name="MaximumQuality" xml:space="preserve">
-    <value>最大画質(ファイルサイズ大)</value>
+    <value>最高画質(ファイルサイズ大)</value>
   </data>
   <data name="BlankPages" xml:space="preserve">
-    <value>空白のページ</value>
+    <value>空白ページ</value>
   </data>
   <data name="ExcludeBlankPages" xml:space="preserve">
-    <value>余白ページを除去</value>
+    <value>空白ページを除外</value>
   </data>
   <data name="WhiteThreshold" xml:space="preserve">
-    <value>白のしきい値</value>
+    <value>白さのしきい値</value>
   </data>
   <data name="CoverageThreshold" xml:space="preserve">
-    <value>閾値</value>
+    <value>占有度のしきい値</value>
   </data>
   <data name="PostProcessing" xml:space="preserve">
     <value>後処理</value>
   </data>
   <data name="DeskewScannedPages" xml:space="preserve">
     <value>スキャンしたページを歪み補正する</value>
+  </data>
+  <data name="AutoCropScannedPages" xml:space="preserve">
+    <value>Auto-crop scanned pages</value>
   </data>
   <data name="BrightnessContrastAfterScan" xml:space="preserve">
     <value>スキャン後に明るさ・コントラストを適用する</value>
@@ -707,6 +710,9 @@
   </data>
   <data name="TwainImplLabel" xml:space="preserve">
     <value>Twain 実装：</value>
+  </data>
+  <data name="AppleImplLabel" xml:space="preserve">
+    <value>Apple Driver Implementation:</value>
   </data>
   <data name="BatchScanFormTitle" xml:space="preserve">
     <value>一括スキャン</value>
@@ -816,8 +822,17 @@
   <data name="Connect" xml:space="preserve">
     <value>接続</value>
   </data>
+  <data name="WaitingToConnect" xml:space="preserve">
+    <value>Waiting to connect.</value>
+  </data>
+  <data name="Connecting" xml:space="preserve">
+    <value>Connecting...</value>
+  </data>
   <data name="ConnectionError" xml:space="preserve">
     <value>接続エラー。</value>
+  </data>
+  <data name="ConnectionTimedOut" xml:space="preserve">
+    <value>Connection timed out.</value>
   </data>
   <data name="AlwaysAsk" xml:space="preserve">
     <value>毎回確認する</value>
@@ -841,9 +856,6 @@
     <value>スキャナーが見つからない場合は、NAPS2 Flatpak の制限事項をお読みください。</value>
   </data>
   <data name="KeyboardShortcuts" xml:space="preserve">
-    <value>キーボード ショートカット</value>
-  </data>
-  <data name="KeyboardShortcutsFormTitle" xml:space="preserve">
     <value>キーボード ショートカット</value>
   </data>
   <data name="ScanWithProfile" xml:space="preserve">
@@ -884,5 +896,146 @@
   </data>
   <data name="StopScannerSharing" xml:space="preserve">
     <value>スキャナー共有を停止</value>
+  </data>
+  <data name="CropHelp" xml:space="preserve">
+    <value>Mouse:
+Click and drag to move the crop handles.
+Or click and drag to draw the full area.
+
+Keyboard:
+Arrow keys move the bottom-right crop handle.
+Hold "{0}" to move the top-left handle instead.
+Hold "{1}" to move the whole selection at once.
+Hold "{2}" to move faster.</value>
+  </data>
+  <data name="SplitHelp" xml:space="preserve">
+    <value>ボタンクリックか、矢印キーで分割方向を変更します。</value>
+  </data>
+  <data name="CombineHelp" xml:space="preserve">
+    <value>Mouse:
+Click the buttons to change the combine orientation and alignment.
+
+Keyboard:
+Arrow keys change the combine orientation.
+Hold "Shift" to change the alignment instead (if the images aren't the same size).</value>
+  </data>
+  <data name="CustomRotationHelp" xml:space="preserve">
+    <value>Select the angle to rotate.
+Or click and drag to draw a line aligned with the page (vertically or horizontally).</value>
+  </data>
+  <data name="ManualDuplex" xml:space="preserve">
+    <value>手動両面スキャン</value>
+  </data>
+  <data name="ManualDuplexPreview" xml:space="preserve">
+    <value>手動両面スキャン（プレビュー）</value>
+  </data>
+  <data name="ManualDuplexFormTitle" xml:space="preserve">
+    <value>手動両面スキャン</value>
+  </data>
+  <data name="AlwaysShowPreview" xml:space="preserve">
+    <value>常にプレビューを表示</value>
+  </data>
+  <data name="ReverseBackSides" xml:space="preserve">
+    <value>逆順</value>
+  </data>
+  <data name="ManualDuplexHelp" xml:space="preserve">
+    <value>To scan both sides of a multi-page document with your feeder scanner, you can select "Duplex" as your paper source if your scanner supports it.
+      
+If your scanner doesn't support "Duplex" scanning, follow these instructions:
+1. Scan the front sides of the document
+2. Flip the document over
+3. Scan the back sides of the document
+4. Click "Manual Duplex"
+5. Depending on the physical orientation of your scanner, you may need to check "Reverse back sides"</value>
+  </data>
+  <data name="Preview" xml:space="preserve">
+    <value>プレビュー</value>
+  </data>
+  <data name="PagesReordered" xml:space="preserve">
+    <value>ページを並べ替えました。</value>
+  </data>
+  <data name="ControlKey" xml:space="preserve">
+    <value>Ctrl</value>
+  </data>
+  <data name="AltKey" xml:space="preserve">
+    <value>Alt</value>
+  </data>
+  <data name="ShiftKey" xml:space="preserve">
+    <value>Shift</value>
+  </data>
+  <data name="Compress" xml:space="preserve">
+    <value>Compress</value>
+  </data>
+  <data name="ResolutionDpiLabel" xml:space="preserve">
+    <value>Resolution (dpi):</value>
+  </data>
+  <data name="DimensionsLabel" xml:space="preserve">
+    <value>Dimensions:</value>
+  </data>
+  <data name="PixelDimensionsLabel" xml:space="preserve">
+    <value>Pixel dimensions:</value>
+  </data>
+  <data name="UseJpegCompression" xml:space="preserve">
+    <value>Use JPEG compression</value>
+  </data>
+  <data name="JpegQualityLabel" xml:space="preserve">
+    <value>JPEG quality:</value>
+  </data>
+  <data name="MissingFileExtension" xml:space="preserve">
+    <value>Missing file extension (e.g. ".pdf")</value>
+  </data>
+  <data name="AlignLeft" xml:space="preserve">
+    <value>Align Left</value>
+  </data>
+  <data name="AlignCenter" xml:space="preserve">
+    <value>Align Center</value>
+  </data>
+  <data name="AlignRight" xml:space="preserve">
+    <value>Align Right</value>
+  </data>
+  <data name="AlignTop" xml:space="preserve">
+    <value>Align Top</value>
+  </data>
+  <data name="AlignMiddle" xml:space="preserve">
+    <value>Align Middle</value>
+  </data>
+  <data name="AlignBottom" xml:space="preserve">
+    <value>Align Bottom</value>
+  </data>
+  <data name="Swap" xml:space="preserve">
+    <value>Swap</value>
+  </data>
+  <data name="SplitVertically" xml:space="preserve">
+    <value>Split Vertically</value>
+  </data>
+  <data name="SplitHorizontally" xml:space="preserve">
+    <value>Split Horizontally</value>
+  </data>
+  <data name="Help" xml:space="preserve">
+    <value>Help</value>
+  </data>
+  <data name="ToggleOrientation" xml:space="preserve">
+    <value>Toggle Orientation</value>
+  </data>
+  <data name="ToggleView" xml:space="preserve">
+    <value>Toggle View</value>
+  </data>
+  <data name="ToolbarSettings" xml:space="preserve">
+    <value>Toolbar Settings</value>
+  </data>
+  <data name="CustomizeToolbar" xml:space="preserve">
+    <value>Customize Toolbar</value>
+  </data>
+  <data name="Toolbar" xml:space="preserve">
+    <value>Toolbar</value>
+  </data>
+  <data name="ProfilesToolbar" xml:space="preserve">
+    <value>Profiles toolbar</value>
+  </data>
+  <data name="PositionLabel" xml:space="preserve">
+    <value>Position:</value>
+  </data>
+  <data name="ButtonsLabel" xml:space="preserve">
+    <value>Buttons:</value>
   </data>
 </root>

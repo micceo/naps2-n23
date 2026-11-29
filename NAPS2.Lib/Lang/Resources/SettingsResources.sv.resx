@@ -82,10 +82,10 @@
     <value>Anpassad...</value>
   </data>
   <data name="PageSize_Legal" xml:space="preserve">
-    <value>US Legal (8.5x14 in)</value>
+    <value>US Legal (8,5x14 tum)</value>
   </data>
   <data name="PageSize_Letter" xml:space="preserve">
-    <value>US Letter (8.5x11 in)</value>
+    <value>US Letter (8,5x11 tum)</value>
   </data>
   <data name="Resolution_Custom" xml:space="preserve">
     <value>Anpassad...</value>
@@ -144,6 +144,15 @@
   <data name="TwainImpl_X64" xml:space="preserve">
     <value>x64</value>
   </data>
+  <data name="AppleImpl_Default" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="AppleImpl_FileTransfer" xml:space="preserve">
+    <value>Filöverföring</value>
+  </data>
+  <data name="AppleImpl_MemoryTransfer" xml:space="preserve">
+    <value>Minnesöverföring</value>
+  </data>
   <data name="WiaVersion_Default" xml:space="preserve">
     <value>Standard</value>
   </data>
@@ -179,5 +188,17 @@
   </data>
   <data name="Theme_Dark" xml:space="preserve">
     <value>Mörkt</value>
+  </data>
+  <data name="DockStyle_Top" xml:space="preserve">
+    <value>Uppe</value>
+  </data>
+  <data name="DockStyle_Left" xml:space="preserve">
+    <value>Vänster</value>
+  </data>
+  <data name="DockStyle_Bottom" xml:space="preserve">
+    <value>Nere</value>
+  </data>
+  <data name="DockStyle_Right" xml:space="preserve">
+    <value>Höger</value>
   </data>
 </root>

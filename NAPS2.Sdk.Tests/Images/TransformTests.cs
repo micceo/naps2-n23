@@ -327,6 +327,34 @@ public class TransformTests : ContextualTests
     }
 
     [Fact]
+    public void FileFormat()
+    {
+        var original = LoadImage(ImageResources.dog_png);
+        var expected = LoadImage(ImageResources.dog_png);
+        Assert.Equal(ImageFileFormat.Png, original.OriginalFileFormat);
+
+        var transformed = original.PerformTransform(new FileFormatTransform(ImageFileFormat.Jpeg));
+
+        Assert.Equal(ImageFileFormat.Jpeg, transformed.OriginalFileFormat);
+        ImageAsserts.Similar(expected, transformed, ImageAsserts.NULL_RMSE_THRESHOLD);
+        AssertOwnership(original, transformed);
+    }
+
+    [Fact]
+    public void Resolution()
+    {
+        var original = LoadImage(ImageResources.dog);
+        var expected = LoadImage(ImageResources.dog);
+
+        var transformed = original.PerformTransform(new ResolutionTransform(150));
+
+        Assert.Equal(150, transformed.HorizontalResolution, 2);
+        Assert.Equal(150, transformed.VerticalResolution, 2);
+        ImageAsserts.Similar(expected, transformed, ImageAsserts.NULL_RMSE_THRESHOLD, ignoreResolution: true);
+        AssertOwnership(original, transformed);
+    }
+
+    [Fact]
     public void Scale50PercentWithAlpha()
     {
         var original = LoadImage(ImageResources.dog_alpha);
@@ -359,6 +387,23 @@ public class TransformTests : ContextualTests
         var transformed = original.PerformTransform(new CropTransform(10, 20, 15, 5));
 
         ImageAsserts.Similar(expected, transformed, ImageAsserts.GENERAL_RMSE_THRESHOLD);
+        AssertOwnership(original, transformed);
+    }
+
+    [Fact]
+    public void CropWithAlpha()
+    {
+        var original = LoadImage(ImageResources.dog_alpha);
+
+        var transformed = original.PerformTransform(new CropTransform(10, 20, 15, 5));
+
+        Assert.Equal(ImagePixelFormat.ARGB32, transformed.PixelFormat);
+        // Round-trip through PNG to check that the platform treats the result as having alpha (not just that the alpha
+        // bytes are present in memory)
+        using var stream = transformed.SaveToMemoryStream(ImageFileFormat.Png);
+        using var reloaded = ImageContext.Load(stream);
+        Assert.Equal(ImagePixelFormat.ARGB32, reloaded.PixelFormat);
+        ImageAsserts.Similar(transformed, reloaded, ImageAsserts.NULL_RMSE_THRESHOLD);
         AssertOwnership(original, transformed);
     }
 
@@ -437,7 +482,7 @@ public class TransformTests : ContextualTests
         var transformed = original.PerformTransform(new BlackWhiteTransform(300));
         Assert.Equal(ImagePixelFormat.BW1, transformed.UpdateLogicalPixelFormat());
 
-        ImageAsserts.Similar(expected, transformed, ImageAsserts.XPLAT_RMSE_THRESHOLD);
+        ImageAsserts.Similar(expected, transformed, ImageAsserts.XL_RMSE_THRESHOLD);
         AssertOwnership(original, transformed);
     }
 

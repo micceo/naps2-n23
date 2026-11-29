@@ -83,6 +83,7 @@ public abstract class UnaryImageFormBase(
         WorkingImage = imageToRender.Render();
         RealImageWidth = WorkingImage.Width;
         RealImageHeight = WorkingImage.Height;
+        OnFullSizeImageRendered(WorkingImage);
 
         if (CanScaleWorkingImage)
         {
@@ -99,7 +100,22 @@ public abstract class UnaryImageFormBase(
         DisplayImage = WorkingImage.Clone();
     }
 
+    /// <summary>
+    /// Called with the full-size rendered image, before it may be scaled down for display.
+    /// </summary>
+    protected virtual void OnFullSizeImageRendered(IMemoryImage realImage)
+    {
+    }
+
     protected override void Apply()
+    {
+        ImageList.Mutate(CreateMutation(), ListSelection.From(ImagesToTransform));
+    }
+
+    /// <summary>
+    /// Creates the mutation to apply to the images being transformed. By default this adds the transforms.
+    /// </summary>
+    protected virtual ListMutation<UiImage> CreateMutation()
     {
         IMemoryImage? firstImageThumb = null;
         if (WorkingImage != null)
@@ -109,10 +125,9 @@ public abstract class UnaryImageFormBase(
             firstImageThumb =
                 transformed.PerformTransform(new ThumbnailTransform(ThumbnailController.RenderSize));
         }
-        var mutation = new ImageListMutation.AddTransforms(
+        return new ImageListMutation.AddTransforms(
             Transforms.ToList(),
             new Dictionary<UiImage, IMemoryImage?> { [Image] = firstImageThumb });
-        ImageList.Mutate(mutation, ListSelection.From(ImagesToTransform));
     }
 
     protected virtual void Revert()

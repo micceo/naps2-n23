@@ -1,4 +1,5 @@
 ﻿using System.Globalization;
+using System.Text;
 using System.Threading;
 using Microsoft.Extensions.Logging;
 using NAPS2.Images.Bitwise;
@@ -8,11 +9,11 @@ using NAPS2.Pdf.Pdfium;
 using NAPS2.Scan;
 using PdfSharpCore.Drawing;
 using PdfSharpCore.Pdf;
+using PdfSharpCore.Pdf.Advanced;
 using PdfSharpCore.Pdf.IO;
 using PdfSharpCore.Pdf.Security;
 using PdfDocument = PdfSharpCore.Pdf.PdfDocument;
 using PdfPage = PdfSharpCore.Pdf.PdfPage;
-using Alphabet = NAPS2.Pdf.PdfFontPicker.Alphabet;
 
 namespace NAPS2.Pdf;
 
@@ -64,6 +65,8 @@ public class PdfExporter
 
             exportParams ??= new PdfExportParams();
             var document = InitializeDocument(exportParams);
+            // The OCR text font is only added to the document if it's used
+            var glyphlessFont = new Lazy<PdfReference>(() => GlyphlessFont.AddToDocument(document));
 
             // TODO: Consider storing text from imported image-based pages in PostProcessingData so it can be saved even
             // when not exporting with OCR (assuming no transforms).
@@ -88,8 +91,8 @@ public class PdfExporter
                 foreach (var image in images)
                 {
                     var pageState = new PageExportState(
-                        image, pageIndex++, document, document.AddPage(), ocrEngine, ocrParams, IncrementProgress,
-                        progress.CancelToken, exportParams.Compat);
+                        image, pageIndex++, document, document.AddPage(), glyphlessFont, ocrEngine, ocrParams,
+                        IncrementProgress, progress.CancelToken, exportParams.Compat);
                     // TODO: To improve our ability to passthrough, we could consider using Pdfium to apply the transform to
                     // the underlying PDF file. For example, doing color shifting on individual text + image objects, or
                     // applying matrix changes.
@@ -165,31 +168,46 @@ public class PdfExporter
         lock (PdfiumNativeLibrary.Instance)
         {
             var password = exportParams.Encryption.EncryptPdf ? exportParams.Encryption.OwnerPassword : null;
-            using var destDoc = Pdfium.PdfDocument.Load(stream, password);
-            using var fontSubsets =
-                new PdfiumFontSubsets(destDoc, passthroughPages.Select(state => state.OcrTask?.Result));
-            foreach (var state in passthroughPages)
+            // Retain source doc references until we save
+            var sourceDocs = new List<Pdfium.PdfDocument>();
+            try
             {
-                destDoc.DeletePage(state.PageIndex);
-                if (state.Image.Storage is ImageFileStorage fileStorage)
+                using var destDoc = Pdfium.PdfDocument.Load(stream, password);
+                using var glyphlessFont = passthroughPages.Any(state => state.OcrTask?.Result != null)
+                    ? GlyphlessFont.AddToPdfiumDocument(destDoc)
+                    : null;
+                foreach (var state in passthroughPages)
                 {
-                    using var sourceDoc = Pdfium.PdfDocument.Load(fileStorage.FullPath);
-                    CopyPage(destDoc, sourceDoc, state);
+                    destDoc.DeletePage(state.PageIndex);
+                    if (state.Image.Storage is ImageFileStorage fileStorage)
+                    {
+                        var sourceDoc = Pdfium.PdfDocument.Load(fileStorage.FullPath);
+                        sourceDocs.Add(sourceDoc);
+                        CopyPage(destDoc, sourceDoc, state);
+                    }
+                    else if (state.Image.Storage is ImageMemoryStorage memoryStorage)
+                    {
+                        var sourceDoc = Pdfium.PdfDocument.Load(memoryStorage.Stream);
+                        sourceDocs.Add(sourceDoc);
+                        CopyPage(destDoc, sourceDoc, state);
+                    }
+                    if (state.OcrTask?.Result != null)
+                    {
+                        using var page = destDoc.GetPage(state.PageIndex);
+                        DrawOcrTextOnPdfiumPage(state.Page, destDoc, page, glyphlessFont!, state.OcrTask.Result);
+                    }
+                    if (progress.IsCancellationRequested) return false;
                 }
-                else if (state.Image.Storage is ImageMemoryStorage memoryStorage)
-                {
-                    using var sourceDoc = Pdfium.PdfDocument.Load(memoryStorage.Stream);
-                    CopyPage(destDoc, sourceDoc, state);
-                }
-                if (state.OcrTask?.Result != null)
-                {
-                    using var page = destDoc.GetPage(state.PageIndex);
-                    DrawOcrTextOnPdfiumPage(state.Page, destDoc, page, fontSubsets, state.OcrTask.Result);
-                }
-                if (progress.IsCancellationRequested) return false;
+                output.SavePdfDoc(destDoc);
+                return true;
             }
-            output.SavePdfDoc(destDoc);
-            return true;
+            finally
+            {
+                foreach (var sourceDoc in sourceDocs)
+                {
+                    sourceDoc.Dispose();
+                }
+            }
         }
     }
 
@@ -201,6 +219,7 @@ public class PdfExporter
     private static PdfDocument InitializeDocument(PdfExportParams exportParams)
     {
         var document = new PdfDocument();
+        document.Options.EnableJbig2CompressionForBilevelImages = exportParams.Compression.AllowJbig2;
         var creator = exportParams.Metadata.Creator;
         document.Info.Creator = string.IsNullOrEmpty(creator) ? "NAPS2" : creator;
         document.Info.Author = exportParams.Metadata.Author;
@@ -259,7 +278,7 @@ public class PdfExporter
                 return new DirectJpegEmbedder(jpegHeader, jpegPath);
             }
         }
-        return new RenderedImageEmbedder(state.Image.Render());
+        return new RenderedImageEmbedder(state.Image.Render(), state.Image.Metadata);
     }
 
     private PageExportState WriteToPdfSharpStep(PageExportState state)
@@ -271,7 +290,7 @@ public class PdfExporter
             DrawImageOnPage(state.Page, state.Embedder, state.Image.Metadata.PageSize, exportFormat, state.Compat);
             if (state.OcrTask?.Result != null)
             {
-                DrawOcrTextOnPage(state.Page, state.OcrTask.Result);
+                DrawOcrTextOnPage(state.Page, state.OcrTask.Result, state.GlyphlessFont.Value);
             }
         }
         state.IncrementProgress();
@@ -287,14 +306,12 @@ public class PdfExporter
         document.Info.ModificationDate = now;
         if (compat == PdfCompat.PdfA1B)
         {
-            PdfAHelper.SetCidStream(document);
             PdfAHelper.DisableTransparency(document);
         }
 
         if (compat != PdfCompat.Default)
         {
             PdfAHelper.SetColorProfile(document);
-            PdfAHelper.SetCidMap(document);
             PdfAHelper.CreateXmpMetadata(document, compat, producer);
         }
 
@@ -380,118 +397,130 @@ public class PdfExporter
         return state;
     }
 
-    private static void DrawOcrTextOnPage(PdfPage page, OcrResult ocrResult)
+    private static void DrawOcrTextOnPage(PdfPage page, OcrResult ocrResult, PdfReference glyphlessFont)
     {
-#if DEBUG && DEBUGOCR
-        using XGraphics gfx = XGraphics.FromPdfPage(page, XGraphicsPdfPageOptions.Append);
-#else
-        using XGraphics gfx = XGraphics.FromPdfPage(page, XGraphicsPdfPageOptions.Prepend);
-#endif
-        foreach (var info in GetOcrTextToDraw(page, ocrResult, gfx))
+        var fonts = (PdfDictionary) page.Resources.Elements.GetValue("/Font", VCF.Create);
+        fonts.Elements[GlyphlessFont.ResourceName] = glyphlessFont;
+
+        var pageHeight = page.Height.Point;
+        var content = new StringBuilder();
+        // Render mode 3 = invisible
+        content.Append("q BT 3 Tr\n");
+        // To keep the content stream small, we only set the font size when it changes, and position each word relative
+        // to the previous one (Td moves relative to the start of the previous Td, starting from the origin)
+        double? lastFontSize = null;
+        double lastX = 0, lastY = 0;
+        foreach (var info in GetGlyphlessOcrTextToDraw(page, ocrResult))
         {
-            var font = new XFont(info.FontFamily, info.FontSize, XFontStyle.Regular,
-                new XPdfFontOptions(PdfFontEncoding.Unicode));
-#if DEBUG && DEBUGOCR
-            gfx.DrawRectangle(new XPen(XColor.FromArgb(255, 0, 0)), info.Bounds);
-            gfx.DrawString(info.Text, font, XBrushes.Blue, info.X, info.Y, XStringFormats.BaseLineLeft);
-#else
-            gfx.DrawString(info.Text, font, XBrushes.Transparent, info.X, info.Y, XStringFormats.BaseLineLeft);
-#endif
+            var fontSize = RoundPdfNumber(info.FontSize);
+            if (fontSize != lastFontSize)
+            {
+                content.Append($"{GlyphlessFont.ResourceName} {FormatPdfNumber(fontSize)} Tf ");
+                lastFontSize = fontSize;
+            }
+            // Use rounded positions so the rounding error doesn't accumulate across relative moves
+            var x = RoundPdfNumber(info.X);
+            var y = RoundPdfNumber(pageHeight - info.Y);
+            content.Append(
+                $"{FormatPdfNumber(100 * info.HorizontalScale)} Tz " +
+                $"{FormatPdfNumber(x - lastX)} {FormatPdfNumber(y - lastY)} Td " +
+                $"{GlyphlessFont.EncodeText(info.Text)} Tj\n");
+            lastX = x;
+            lastY = y;
+        }
+        content.Append("ET Q\n");
+        page.Contents.PrependContent().CreateStream(Encoding.ASCII.GetBytes(content.ToString()));
+    }
+
+    // 2 decimal places (1/100 pt) is far more precise than OCR bounds
+    private static double RoundPdfNumber(double value) => Math.Round(value, 2);
+
+    private static string FormatPdfNumber(double value) =>
+        value.ToString("0.##", CultureInfo.InvariantCulture);
+
+    private static IEnumerable<GlyphlessTextDrawInfo> GetGlyphlessOcrTextToDraw(PdfPage page, OcrResult ocrResult)
+    {
+        double hAdjust = page.Width.Point / ocrResult.PageBounds.w;
+        double vAdjust = page.Height.Point / ocrResult.PageBounds.h;
+        foreach (var line in ocrResult.Lines)
+        {
+            // The glyphless font's glyph goes from the baseline up to 1 em, so sizing the font to the distance from the
+            // baseline to the top of the line makes text selection cover the line above the baseline
+            var fontSize = (line.Baseline - line.Bounds.y) * vAdjust;
+            if (fontSize <= 0)
+            {
+                fontSize = line.Bounds.h * vAdjust;
+            }
+            if (fontSize <= 0) continue;
+            // Chinese/Japanese/Korean languages don't use spaces between words
+            var useSpaces = !IsCjk(line.LanguageCode);
+            foreach (var word in line.Children)
+            {
+                if (string.IsNullOrEmpty(word.Text)) continue;
+                // Special case to avoid accidentally recognizing big lines as dashes/underscores
+                if (line.FontSize > 100 && word.Text is "-" or "_") continue;
+
+                var text = word.RightToLeft ? ReverseText(word.Text) : word.Text;
+                var x = word.Bounds.x * hAdjust;
+                var width = word.Bounds.w * hAdjust;
+                // Add a trailing space so that when you Ctrl+A and Ctrl+C in a PDF file, the words (and lines) don't
+                // blend together
+                var rightWordX = line.Children
+                    .Where(other => other.Bounds.x > word.Bounds.x)
+                    .Select(other => (int?) other.Bounds.x)
+                    .Min();
+                if (rightWordX != null)
+                {
+                    // Extend the text (including the space) up to the next word
+                    width = rightWordX.Value * hAdjust - x;
+                    if (useSpaces)
+                    {
+                        text += " ";
+                    }
+                }
+                else if (useSpaces)
+                {
+                    // At the end of the line, the space extends past the word at the same horizontal scale
+                    width *= (text.Length + 1) / (double) text.Length;
+                    text += " ";
+                }
+                if (width <= 0) continue;
+
+                yield return new GlyphlessTextDrawInfo(text, fontSize, x, word.Baseline * vAdjust, width);
+            }
         }
     }
 
     private static void DrawOcrTextOnPdfiumPage(PdfPage page, Pdfium.PdfDocument pdfiumDocument,
-        Pdfium.PdfPage pdfiumPage, PdfiumFontSubsets fontSubsets, OcrResult ocrResult)
+        Pdfium.PdfPage pdfiumPage, Pdfium.PdfFont glyphlessFont, OcrResult ocrResult)
     {
-        // Set the page measurements so the coordinates are scaled correctly in GetOcrTextToDraw
+        // Set the page measurements so the coordinates are scaled correctly in GetGlyphlessOcrTextToDraw
         page.Width = pdfiumPage.Width;
         page.Height = pdfiumPage.Height;
-        using XGraphics gfx = XGraphics.FromPdfPage(page, XGraphicsPdfPageOptions.Prepend);
-        foreach (var info in GetOcrTextToDraw(page, ocrResult, gfx))
+        // The OCR result is relative to the page as displayed, which may be rotated or offset from user space
+        var displayToUserSpace = pdfiumPage.DisplayToUserSpaceMatrix;
+        foreach (var info in GetGlyphlessOcrTextToDraw(page, ocrResult))
         {
-            var textObj = pdfiumDocument.NewText(fontSubsets[info.FontFamily], info.FontSize);
-#if DEBUG && DEBUGOCR
-            textObj.FillColor = (0, 0, 255, 255);
-#else
+            var textObj = pdfiumDocument.NewText(glyphlessFont, (float) info.FontSize);
             textObj.TextRenderMode = TextRenderMode.Invisible;
-#endif
-            textObj.SetText(info.Text);
-            // The matrix alignment here is equivalent to the PDFSharp BaseLineLeft alignment
-            textObj.Matrix = new PdfMatrix(1, 0, 0, 1, info.X, (float) page.Height - info.Y);
+            // Each UTF-16 code unit is one character code
+            textObj.SetCharcodes(info.Text.Select(c => (uint) c).ToArray());
+            // Pdfium doesn't support setting the horizontal scaling (Tz), but scaling the text matrix is equivalent
+            textObj.Matrix = new PdfMatrix((float) info.HorizontalScale, 0, 0, 1, (float) info.X,
+                (float) (page.Height.Point - info.Y)).Then(displayToUserSpace);
             pdfiumPage.InsertObject(textObj);
         }
         pdfiumPage.GenerateContent();
     }
 
-    private static IEnumerable<TextDrawInfo> GetOcrTextToDraw(PdfPage page, OcrResult ocrResult, XGraphics gfx)
-    {
-        double hAdjust = page.Width / ocrResult.PageBounds.w;
-        double vAdjust = page.Height / ocrResult.PageBounds.h;
-        foreach (var line in ocrResult.Lines)
-        {
-            var lineFontFamily = PdfFontPicker.GetBestFont(line.LanguageCode);
-            var lineFontSize = line.FontSize;
-            // Chinese/Japanese/Korean languages don't need font size alignment as words are generally just 1 char
-            if (!IsCjk(line.LanguageCode))
-            {
-                // Only measure words with at least 3 characters to avoid noise
-                var eligibleWords = line.Children.Where(word => word.Text.Length >= 3).ToList();
-                if (eligibleWords.Count > 1)
-                {
-                    // In case Tesseract underestimated the font size, keep increasing it as long as all words are still
-                    // within their bounds.
-                    while (true)
-                    {
-                        var font = new XFont(lineFontFamily, lineFontSize + 1, XFontStyle.Regular);
-                        if (eligibleWords.All(
-                                word => gfx.MeasureString(word.Text, font).Width < word.Bounds.w * hAdjust))
-                        {
-                            lineFontSize++;
-                        }
-                        else
-                        {
-                            break;
-                        }
-                    }
-                }
-            }
-            for (int i = 0; i < line.Children.Count; i++)
-            {
-                var word = line.Children[i];
-                if (string.IsNullOrEmpty(word.Text)) continue;
-
-                bool hasNextWord = i + 1 < line.Children.Count;
-                var rightBound = hasNextWord ? line.Children[i + 1].Bounds.x : ocrResult.PageBounds.w;
-                var adjustedRightBound = rightBound * hAdjust;
-                var adjustedX = word.Bounds.x * hAdjust;
-                var adjustedY = word.Baseline * vAdjust;
-
-                // We make sure there's enough distance between this word and the next to fit a space (" "), so that
-                // when you Ctrl+A and Ctrl+C in a PDF file, the words don't blend together
-                var wordFontSize = ClampFontSizeByRightBound(word, lineFontSize, adjustedX, adjustedRightBound,
-                    hasNextWord, gfx);
-
-                // Special case to avoid accidentally recognizing big lines as dashes/underscores
-                if (wordFontSize > 100 && (word.Text == "-" || word.Text == "_")) continue;
-
-                yield return new TextDrawInfo(
-                    word.RightToLeft ? ReverseText(word.Text) : word.Text,
-                    lineFontFamily,
-                    wordFontSize,
-                    (int) Math.Round(adjustedX),
-                    (int) Math.Round(adjustedY));
-            }
-        }
-    }
-
     private static bool IsCjk(string langCode)
     {
-        var alphabet = PdfFontPicker.MapLanguageCodeToAlphabet(langCode);
+        var alphabet = OcrAlphabet.FromLanguageCode(langCode);
         return alphabet is
-            Alphabet.ChineseSimplified or
-            Alphabet.ChineseTraditional or
-            Alphabet.Japanese or
-            Alphabet.Korean;
+            OcrAlphabet.ChineseSimplified or
+            OcrAlphabet.ChineseTraditional or
+            OcrAlphabet.Japanese or
+            OcrAlphabet.Korean;
     }
 
     private static string ReverseText(string text)
@@ -556,38 +585,6 @@ public class PdfExporter
         return (realWidth, realHeight);
     }
 
-    private static int ClampFontSizeByRightBound(OcrResultElement element, int initialFontSize, double x,
-        double rightBound, bool includeSpace,
-        XGraphics gfx)
-    {
-        var fontSize = initialFontSize;
-        if (IsCjk(element.LanguageCode))
-        {
-            // No word separators so no need to ensure space between words
-            return fontSize;
-        }
-        if (rightBound < 0)
-        {
-            // No word to the right
-            return fontSize;
-        }
-        var fontFamily = PdfFontPicker.GetBestFont(element.LanguageCode);
-        while (fontSize > 2)
-        {
-            var spaceWidth = includeSpace
-                ? gfx.MeasureString(" ", new XFont(fontFamily, fontSize, XFontStyle.Regular)).Width
-                : 0;
-            var measuredBounds =
-                gfx.MeasureString(element.Text, new XFont(fontFamily, fontSize, XFontStyle.Regular));
-            if (measuredBounds.Width + x <= rightBound - spaceWidth)
-            {
-                break;
-            }
-            fontSize--;
-        }
-        return fontSize;
-    }
-
     private static bool IsPdfStorage(IImageStorage storage) => storage switch
     {
         ImageFileStorage fileStorage => Path.GetExtension(fileStorage.FullPath).ToLowerInvariant() == ".pdf",
@@ -595,18 +592,26 @@ public class PdfExporter
         _ => false
     };
 
-    private record TextDrawInfo(string Text, string FontFamily, int FontSize, int X, int Y);
+    private record GlyphlessTextDrawInfo(string Text, double FontSize, double X, double Y, double Width)
+    {
+        /// <summary>
+        /// The horizontal scale factor (1 = unscaled) that makes the text exactly fit the target width. This works as
+        /// every glyph has the same width.
+        /// </summary>
+        public double HorizontalScale => Width / (Text.Length * FontSize * GlyphlessFont.GlyphWidth / 1000.0);
+    }
 
     private class PageExportState
     {
         public PageExportState(ProcessedImage image, int pageIndex, PdfDocument document, PdfPage page,
-            IOcrEngine? ocrEngine, OcrParams? ocrParams, Action incrementProgress, CancellationToken cancelToken,
+            Lazy<PdfReference> glyphlessFont, IOcrEngine? ocrEngine, OcrParams? ocrParams, Action incrementProgress, CancellationToken cancelToken,
             PdfCompat compat)
         {
             Image = image;
             PageIndex = pageIndex;
             Document = document;
             Page = page;
+            GlyphlessFont = glyphlessFont;
             OcrEngine = ocrEngine;
             OcrParams = ocrParams;
             IncrementProgress = incrementProgress;
@@ -619,6 +624,7 @@ public class PdfExporter
 
         public PdfDocument Document { get; }
         public PdfPage Page { get; set; }
+        public Lazy<PdfReference> GlyphlessFont { get; }
         public IOcrEngine? OcrEngine { get; }
         public OcrParams? OcrParams { get; }
         public Action IncrementProgress { get; }
@@ -717,9 +723,12 @@ public class PdfExporter
 
     private class RenderedImageEmbedder : IEmbedder
     {
-        public RenderedImageEmbedder(IMemoryImage image)
+        private readonly ImageMetadata _metadata;
+
+        public RenderedImageEmbedder(IMemoryImage image, ImageMetadata metadata)
         {
             Image = image;
+            _metadata = metadata;
         }
 
         public IMemoryImage Image { get; private set; }
@@ -732,7 +741,8 @@ public class PdfExporter
         public void CopyToStream(Stream stream)
         {
             // PDFs require RGB channels so we need to make sure we're exporting that.
-            Image.Save(stream, ImageFileFormat.Jpeg, new ImageSaveOptions { PixelFormatHint = ImagePixelFormat.RGB24 });
+            Image.Save(stream, ImageFileFormat.Jpeg,
+                new ImageSaveOptions { PixelFormatHint = ImagePixelFormat.RGB24, Quality = _metadata.Quality });
         }
 
         public ImageExportFormat PrepareForExport(ImageMetadata metadata)

@@ -28,6 +28,7 @@ public static class InternalDefaults
             ScanButtonDefaultAction = ScanButtonDefaultAction.ScanWithDefaultProfile,
             SaveButtonDefaultAction = SaveButtonDefaultAction.SaveAll,
             HiddenButtons = ToolbarButtons.None,
+            ExtraButtons = ToolbarButtons.None,
             DisableAutoSave = false,
             LockSystemProfiles = false,
             LockUnspecifiedDevices = false,
@@ -59,6 +60,7 @@ public static class InternalDefaults
             LastPdfOrImageExt = "",
             ThumbnailSize = ThumbnailSizes.DEFAULT_SIZE,
             DesktopToolStripDock = DockStyle.Top,
+            ProfilesToolStripDock = DockStyle.Top,
             EventLogging = EventType.None,
             ShowPageNumbers = false,
             SidebarVisible = true,
@@ -184,6 +186,7 @@ public static class InternalDefaults
                 ImageSaturation = "",
                 ImageSharpen = "",
                 ImageDocumentCorrection = "",
+                ImageCompress = "",
                 ImageSplit = "",
                 ImageCombine = "",
                 ImageEditWith = "",
@@ -194,6 +197,8 @@ public static class InternalDefaults
                 RotateDeskew = "",
                 MoveUp = "Mod+Up",
                 MoveDown = "Mod+Down",
+                ReorderManualDuplex = "",
+                ReorderManualDuplexPreview = "",
                 ReorderInterleave = "",
                 ReorderDeinterleave = "",
                 ReorderAltInterleave = "",
@@ -207,6 +212,7 @@ public static class InternalDefaults
                 ZoomIn = "Mod+Oemplus",
                 ZoomOut = "Mod+OemMinus"
             },
-            DefaultProfileSettings = new ScanProfile { Version = ScanProfile.CURRENT_VERSION }
+            DefaultProfileSettings = new ScanProfile
+                { Version = ScanProfile.CURRENT_VERSION, PageSize = ScanPageSize.SystemDefault }
         };
 }

@@ -85,6 +85,11 @@ public class ScanOptions
     public EsclOptions EsclOptions { get; set; } = new();
 
     /// <summary>
+    /// Options specific to the Apple driver.
+    /// </summary>
+    public AppleOptions AppleOptions { get; set; } = new();
+
+    /// <summary>
     /// When querying devices, ignore networked devices that are at the same IP as the current computer (so that devices
     /// shared with ScanServer aren't given duplicate entries).
     /// </summary>
@@ -142,6 +147,18 @@ public class ScanOptions
     /// Whether scanned images should go through automatic deskewing to straighten pages that are at a slight angle.
     /// </summary>
     public bool AutoDeskew { get; set; }
+
+    /// <summary>
+    /// Whether scanned images should be automatically cropped to the page, if the scan area is larger than the page.
+    /// If AutoDeskew is true, deskewing happens first.
+    /// </summary>
+    public bool AutoCrop { get; set; }
+
+    /// <summary>
+    /// The type of automatic correction (e.g. fixing white balance and removing noise) that scanned images should go
+    /// through, or CorrectionMode.None for no correction. If AutoDeskew or AutoCrop are true, those happen first.
+    /// </summary>
+    public CorrectionMode CorrectionMode { get; set; }
 
     /// <summary>
     /// A fixed number of degrees to rotate each scanned page clockwise. If AutoDeskew is true, the fixed rotation

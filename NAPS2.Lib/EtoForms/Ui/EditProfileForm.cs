@@ -43,7 +43,7 @@ public class EditProfileForm : EtoDialogBase
         IIconProvider iconProvider) : base(config)
     {
         Title = UiStrings.EditProfileFormTitle;
-        IconName = "blueprints_small";
+        IconName = "blueprints";
 
         _errorOutput = errorOutput;
         _profileNameTracker = profileNameTracker;
@@ -181,7 +181,8 @@ public class EditProfileForm : EtoDialogBase
         var scanArea = perSource?.ScanArea;
         var sizeCaps = new PageSizeCaps { ScanArea = scanArea };
 
-        var allPresets = EnumDropDownWidget<ScanPageSize>.DefaultItems.SkipLast(2).ToList();
+        // Exclude non-preset values (Custom, SystemDefault)
+        var allPresets = EnumDropDownWidget<ScanPageSize>.DefaultItems.Where(x => x.PageDimensions() != null).ToList();
         var conditionalPresets = new[] { ScanPageSize.A3, ScanPageSize.B4 };
         _pageSize.VisiblePresets = allPresets.Where(preset =>
             !conditionalPresets.Contains(preset) || sizeCaps.Fits(preset.PageDimensions()!.ToPageSize()));
@@ -345,6 +346,7 @@ public class EditProfileForm : EtoDialogBase
             if (!ScanProfile.IsDeviceLocked)
             {
                 ScanProfile.Device = ScanProfileDevice.FromScanDevice(_deviceSelectorWidget.Choice.Device);
+                ScanProfile.DriverName = DeviceDriver.ToString().ToLowerInvariant();
             }
             return true;
         }
@@ -388,6 +390,8 @@ public class EditProfileForm : EtoDialogBase
             Quality = ScanProfile.Quality,
             BrightnessContrastAfterScan = ScanProfile.BrightnessContrastAfterScan,
             AutoDeskew = ScanProfile.AutoDeskew,
+            AutoCrop = ScanProfile.AutoCrop,
+            DocumentCorrection = ScanProfile.DocumentCorrection,
             WiaOffsetWidth = ScanProfile.WiaOffsetWidth,
             WiaRetryOnFailure = ScanProfile.WiaRetryOnFailure,
             WiaDelayBetweenScans = ScanProfile.WiaDelayBetweenScans,
@@ -398,6 +402,7 @@ public class EditProfileForm : EtoDialogBase
             FlipDuplexedPages = ScanProfile.FlipDuplexedPages,
             TwainImpl = ScanProfile.TwainImpl,
             TwainProgress = ScanProfile.TwainProgress,
+            AppleImpl = ScanProfile.AppleImpl,
 
             ExcludeBlankPages = ScanProfile.ExcludeBlankPages,
             BlankPageWhiteThreshold = ScanProfile.BlankPageWhiteThreshold,

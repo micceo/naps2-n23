@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: naps2\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2016-04-19 21:51+0000\n"
-"PO-Revision-Date: 2026-07-18 19:02\n"
+"PO-Revision-Date: 2026-11-19 01:21\n"
 "Last-Translator: \n"
 "Language-Team: Dutch\n"
 "Language: nl\n"
@@ -72,6 +72,30 @@ msgstr "Geavanceerd"
 msgid "Advanced Profile Settings"
 msgstr "Geavanceerde profielinstellingen"
 
+#: UiStrings.resx$AlignBottom$Message
+msgid "Align Bottom"
+msgstr "Onderkant uitlijnen"
+
+#: UiStrings.resx$AlignCenter$Message
+msgid "Align Center"
+msgstr "Centreren"
+
+#: UiStrings.resx$AlignLeft$Message
+msgid "Align Left"
+msgstr "Links uitlijnen"
+
+#: UiStrings.resx$AlignMiddle$Message
+msgid "Align Middle"
+msgstr "Midden uitlijnen"
+
+#: UiStrings.resx$AlignRight$Message
+msgid "Align Right"
+msgstr "Rechts uitlijnen"
+
+#: UiStrings.resx$AlignTop$Message
+msgid "Align Top"
+msgstr "Boven uitlijnen"
+
 #: MiscResources.resx$AllCount$Message
 msgid "All ({0})"
 msgstr "Alle ({0})"
@@ -108,9 +132,17 @@ msgstr "Formulier invullen toestaan"
 msgid "Allow Full Quality Printing"
 msgstr "Afdrukken met volledige kwaliteit toestaan"
 
+#: UiStrings.resx$AllowJbig2Compression$Message
+msgid "Allow JBIG2 compression"
+msgstr ""
+
 #: UiStrings.resx$AllowPrinting$Message
 msgid "Allow Printing"
 msgstr "Afdrukken toestaan"
+
+#: UiStrings.resx$AltKey$Message
+msgid "Alt"
+msgstr "Alt"
 
 #: UiStrings.resx$AltDeinterleave$Message
 msgid "Alternate Deinterleave"
@@ -129,9 +161,9 @@ msgstr "Altijd vragen"
 msgid "Always Prompt"
 msgstr "Altijd vragen"
 
-#: MiscResources.resx$PdfImportComponentNeeded$Message
-msgid "An additional component is needed to import this PDF file. Would you like to download it now?"
-msgstr "Er is een extra onderdeel nodig om dit PDF-bestand te importeren. Wilt u het nu downloaden?"
+#: UiStrings.resx$AlwaysShowPreview$Message
+msgid "Always show preview"
+msgstr "Altijd voorbeeld weergeven"
 
 #: SdkResources.resx$OcrError$Message
 msgid "An error occurred running OCR."
@@ -178,13 +210,13 @@ msgstr "Er is een onbekende fout opgetreden tijdens de batchscan."
 msgid "An update is available."
 msgstr "Er is een nieuwe update beschikbaar."
 
-#: MiscResources.resx$OcrUpdateAvailable$Message
-msgid "An update to OCR is available."
-msgstr "Er is een update voor OCR beschikbaar."
-
 #: UiStrings.resx$AppleDriver$Message
 msgid "Apple Driver"
 msgstr "Apple-driver"
+
+#: UiStrings.resx$AppleImplLabel$Message
+msgid "Apple Driver Implementation:"
+msgstr "Apple Driver-implementatie:"
 
 #: SettingsResources.resx$EmailProviderType_AppleMail$Message
 msgid "Apple Mail"
@@ -222,10 +254,6 @@ msgstr "Weet u zeker dat u profiel {0} wilt verwijderen?"
 msgid "Are you sure you want to delete {0} item(s)?"
 msgstr "Weet u zeker dat u {0} item(s) wilt verwijderen?"
 
-#: MiscResources.resx$ConfirmDeleteMultipleProfiles$Message
-msgid "Are you sure you want to delete {0} profiles?"
-msgstr "Weet u zeker dat u {0} profielen wilt verwijderen?"
-
 #: UiStrings.resx$ConfirmDeleteSharedDevice$Message
 msgid "Are you sure you want to stop sharing {0}?"
 msgstr "Weet u zeker dat u wilt stoppen met het delen van {0}?"
@@ -258,6 +286,14 @@ msgstr "Automatisch"
 #: UiStrings.resx$AutoSaveSettingsFormTitle$Message
 msgid "Auto Save Settings"
 msgstr "Instellingen voor automatisch opslaan"
+
+#: UiStrings.resx$AutoCrop$Message
+msgid "Auto-Crop"
+msgstr "Autom. bijsnijden"
+
+#: UiStrings.resx$AutoCropScannedPages$Message
+msgid "Auto-crop scanned pages"
+msgstr "Gescande pagina's autom. bijsnijden"
 
 #: UiStrings.resx$AutoIncrementing1Digit$Message
 msgid "Auto-incrementing number (1 digits)"
@@ -325,6 +361,10 @@ msgstr "Zwart-wit"
 msgid "Blank Pages"
 msgstr "Lege pagina's"
 
+#: SettingsResources.resx$DockStyle_Bottom$Message
+msgid "Bottom"
+msgstr "Onderaan"
+
 #: UiStrings.resx$BrightnessContrast$Message
 msgid "Brightness / Contrast"
 msgstr "Helderheid / contrast"
@@ -332,6 +372,10 @@ msgstr "Helderheid / contrast"
 #: UiStrings.resx$BrightnessLabel$Message
 msgid "Brightness:"
 msgstr "Helderheid:"
+
+#: UiStrings.resx$ButtonsLabel$Message
+msgid "Buttons:"
+msgstr "Knoppen:"
 
 #: SettingsResources.resx$TiffComp_Ccitt4$Message
 msgid "CCITT4"
@@ -395,6 +439,10 @@ msgstr "Alles wissen"
 msgid "Clear images after saving"
 msgstr "Afbeeldingen verwijderen na opslaan"
 
+#: UiStrings.resx$SplitHelp$Message
+msgid "Click the buttons or use the arrow keys to change the split orientation."
+msgstr "Klik op de knoppen of gebruik de pijltoetsen om de gesplitste oriëntatie te wijzigen."
+
 #: MiscResources.resx$Close$Message
 msgid "Close"
 msgstr "Sluiten"
@@ -411,6 +459,10 @@ msgstr "Communicatie met het scanapparaat is onderbroken."
 msgid "Compatibility"
 msgstr "Compatibiliteit"
 
+#: UiStrings.resx$Compress$Message
+msgid "Compress"
+msgstr "Comprimeren"
+
 #: UiStrings.resx$CompressionLabel$Message
 msgid "Compression:"
 msgstr "Compressie:"
@@ -419,9 +471,17 @@ msgstr "Compressie:"
 msgid "Connect"
 msgstr "Verbinden"
 
+#: UiStrings.resx$Connecting$Message
+msgid "Connecting..."
+msgstr "Verbinding maken..."
+
 #: UiStrings.resx$ConnectionError$Message
 msgid "Connection error."
 msgstr "Verbindingsfout."
+
+#: UiStrings.resx$ConnectionTimedOut$Message
+msgid "Connection timed out."
+msgstr "Verbinding time-out."
 
 #: UiStrings.resx$ContrastLabel$Message
 msgid "Contrast:"
@@ -455,6 +515,10 @@ msgstr "Bijsnijden"
 msgid "Crop to page size"
 msgstr "Bijsnijden naar paginagrootte"
 
+#: UiStrings.resx$ControlKey$Message
+msgid "Ctrl"
+msgstr "Ctrl"
+
 #: MiscResources.resx$CustomPageSizeFormat$Message
 msgid "Custom ({0}x{1} {2})"
 msgstr "Aangepast ({0}x{1}{2})"
@@ -480,6 +544,10 @@ msgstr "Aangepaste SMTP"
 msgid "Custom..."
 msgstr "Aangepast..."
 
+#: UiStrings.resx$CustomizeToolbar$Message
+msgid "Customize Toolbar"
+msgstr "Werkbalk aanpassen"
+
 #: SettingsResources.resx$Theme_Dark$Message
 msgid "Dark"
 msgstr "Donker"
@@ -488,6 +556,7 @@ msgstr "Donker"
 msgid "Day (01-31)"
 msgstr "Dag (01-31)"
 
+#: SettingsResources.resx$AppleImpl_Default$Message
 #: SettingsResources.resx$PdfCompat_Default$Message
 #: SettingsResources.resx$Theme_Default$Message
 #: SettingsResources.resx$TwainImpl_Default$Message
@@ -533,6 +602,10 @@ msgstr "Apparaat:"
 msgid "Dimensions"
 msgstr "Afmetingen"
 
+#: UiStrings.resx$DimensionsLabel$Message
+msgid "Dimensions:"
+msgstr "Afmetingen:"
+
 #: UiStrings.resx$DisplayNameLabel$Message
 msgid "Display name:"
 msgstr "Weergavenaam:"
@@ -558,10 +631,6 @@ msgstr "Downloaden"
 msgid "Download Error"
 msgstr "Fout bij downloaden"
 
-#: MiscResources.resx$DownloadNeeded$Message
-msgid "Download Needed"
-msgstr "Download vereist"
-
 #: UiStrings.resx$DownloadProgressFormTitle$Message
 msgid "Download Progress"
 msgstr "Voortgang van downloaden"
@@ -577,14 +646,6 @@ msgstr "Dubbelzijdig"
 #: UiStrings.resx$EsclDriver$Message
 msgid "ESCL Driver"
 msgstr "ESCL Driver"
-
-#: UiStrings.resx$EsclNetworkDriver$Message
-msgid "ESCL Network Driver"
-msgstr "ESCL Netwerk Driver"
-
-#: UiStrings.resx$EsclUsbDriver$Message
-msgid "ESCL USB Driver"
-msgstr "ESCL USB Driver"
 
 #: UiStrings.resx$Edit$Message
 msgid "Edit"
@@ -625,7 +686,6 @@ msgid "Email Selected as PDF"
 msgstr "Selectie als PDF e-mailen"
 
 #: UiStrings.resx$EmailSettings$Message
-#: UiStrings.resx$EmailSettingsFormTitle$Message
 msgid "Email Settings"
 msgstr "E-mailinstellingen"
 
@@ -645,10 +705,6 @@ msgstr "PDF versleutelen"
 msgid "Encryption"
 msgstr "Versleuteling"
 
-#: MiscResources.resx$FileTypeEmf$Message
-msgid "Enhanced Windows MetaFile (*.emf)"
-msgstr "Enhanced Windows Metafile (*.emf)"
-
 #: MiscResources.resx$Error$Message
 #: UiStrings.resx$ErrorFormTitle$Message
 msgid "Error"
@@ -662,10 +718,6 @@ msgstr "Fout bij starten van NAPS2 {0}"
 #: UiStrings.resx$EstimatedDownloadSize$Message
 msgid "Estimated download size: {0} MB"
 msgstr "Geschatte grootte: {0} MB"
-
-#: MiscResources.resx$FileTypeExif$Message
-msgid "Exchangeable Image File (*.exif)"
-msgstr "Exchangeable Image File (*.exif)"
 
 #: UiStrings.resx$ExcludeBlankPages$Message
 msgid "Exclude blank pages"
@@ -687,7 +739,11 @@ msgstr "Bestandsnaam:"
 msgid "File Path:"
 msgstr "Bestandspad:"
 
-#: UiStrings.resx$OcrPreProcessing$Message
+#: SettingsResources.resx$AppleImpl_FileTransfer$Message
+msgid "File Transfer"
+msgstr "Bestandsoverdracht"
+
+#: UiStrings.resx$FixWhiteBalanceAndRemoveNoise$Message
 msgid "Fix white balance and remove noise"
 msgstr "Witbalans verbeteren en ruis verminderen"
 
@@ -707,9 +763,9 @@ msgstr "Dubbelzijdige pagina's omdraaien"
 msgid "For high JPEG qualities (80+), also increase Image Quality in your profile for best results."
 msgstr "Voor hoge JPEG-kwaliteit (80+) kunt u voor het beste resultaat ook de beeldkwaliteit in uw profiel verhogen."
 
-#: MiscResources.resx$FileTypeGif$Message
-msgid "GIF File (*.gif)"
-msgstr "GIF-bestand (*.gif)"
+#: UiStrings.resx$GeneralSettings$Message
+msgid "General Settings"
+msgstr "Algemene instellingen"
 
 #: UiStrings.resx$GetMoreLanguages$Message
 msgid "Get more languages"
@@ -726,6 +782,10 @@ msgstr "Gmail"
 #: SettingsResources.resx$BitDepth_8Grayscale$Message
 msgid "Grayscale"
 msgstr "Grijswaarden"
+
+#: UiStrings.resx$Help$Message
+msgid "Help"
+msgstr "Hulp"
 
 #: UiStrings.resx$HorizontalAlignLabel$Message
 msgid "Horizontal align:"
@@ -760,7 +820,6 @@ msgid "Image Quality"
 msgstr "Kwaliteit afbeelding"
 
 #: UiStrings.resx$ImageSettings$Message
-#: UiStrings.resx$ImageSettingsFormTitle$Message
 msgid "Image Settings"
 msgstr "Afbeeldingsinstellingen"
 
@@ -788,22 +847,6 @@ msgstr "Importeren..."
 msgid "Install {0}"
 msgstr "Installeer {0}"
 
-#: MiscResources.resx$InstallComplete$Message
-msgid "Installation Complete"
-msgstr "Installatie voltooid"
-
-#: MiscResources.resx$InstallFailedTitle$Message
-msgid "Installation Failed"
-msgstr "Installatie mislukt"
-
-#: MiscResources.resx$InstallCompletePromptRestart$Message
-msgid "Installation complete. Do you want to restart NAPS2 now?"
-msgstr "Installatie voltooid. Wilt u NAPS2 nu herstarten?"
-
-#: MiscResources.resx$InstallFailed$Message
-msgid "Installation failed."
-msgstr "Installatie mislukt."
-
 #: UiStrings.resx$Interface$Message
 msgid "Interface"
 msgstr "Uiterlijk"
@@ -815,6 +858,10 @@ msgstr "Afwisselend tussenvoegen"
 #: MiscResources.resx$FileTypeJpeg$Message
 msgid "JPEG File (*.jpg, *.jpeg)"
 msgstr "JPEG-bestand (*.jpg, *.jpeg)"
+
+#: UiStrings.resx$JpegQualityLabel$Message
+msgid "JPEG quality:"
+msgstr "JPEG-kwaliteit:"
 
 #: MiscResources.resx$FileTypeJp2$Message
 msgid "JPEG2000 File (*.jp2, *.jpx)"
@@ -829,7 +876,6 @@ msgid "Keep images across sessions"
 msgstr "Afbeeldingen behouden tussen sessies"
 
 #: UiStrings.resx$KeyboardShortcuts$Message
-#: UiStrings.resx$KeyboardShortcutsFormTitle$Message
 msgid "Keyboard Shortcuts"
 msgstr "Sneltoetsen"
 
@@ -847,8 +893,9 @@ msgstr "Taal"
 
 #: MiscResources.resx$LeaveAReview$Message
 msgid "Leave a Review"
-msgstr "Schrijf een recensie"
+msgstr "Recensie Achterlaten"
 
+#: SettingsResources.resx$DockStyle_Left$Message
 #: SettingsResources.resx$HorizontalAlign_Left$Message
 msgid "Left"
 msgstr "Links"
@@ -873,6 +920,15 @@ msgstr "Afbeeldingen laden in NAPS2"
 msgid "Make PDFs searchable using OCR"
 msgstr "Maak PDF's doorzoekbaar met OCR"
 
+#: UiStrings.resx$ManualDuplex$Message
+#: UiStrings.resx$ManualDuplexFormTitle$Message
+msgid "Manual Duplex"
+msgstr "Handmatige Duplex"
+
+#: UiStrings.resx$ManualDuplexPreview$Message
+msgid "Manual Duplex (preview)"
+msgstr "Handmatige Duplex (voorbeeld)"
+
 #: UiStrings.resx$ManualIp$Message
 #: UiStrings.resx$ManualIpFormTitle$Message
 msgid "Manual IP"
@@ -882,6 +938,7 @@ msgstr "Handmatig IP-adres"
 msgid "Maximum quality (large files)"
 msgstr "Maximale kwaliteit (grote bestanden)"
 
+#: SettingsResources.resx$AppleImpl_MemoryTransfer$Message
 #: SettingsResources.resx$TwainImpl_MemXfer$Message
 msgid "Memory Transfer"
 msgstr "Memory Transfer"
@@ -894,6 +951,10 @@ msgstr "Metadata"
 msgid "Minute (00-59)"
 msgstr "Minuut (00-59)"
 
+#: UiStrings.resx$MissingFileExtension$Message
+msgid "Missing file extension (e.g. \".pdf\")"
+msgstr "Bestandsextensie ontbreekt (bijv. \".pdf\")"
+
 #: UiStrings.resx$Month2Digit$Message
 msgid "Month (01-12)"
 msgstr "Maand (01-12)"
@@ -902,6 +963,36 @@ msgstr "Maand (01-12)"
 msgid "More info"
 msgstr "Meer informatie"
 
+#: UiStrings.resx$CropHelp$Message
+msgid "Mouse:\n"
+"Click and drag to move the crop handles.\n"
+"Or click and drag to draw the full area.\n\n"
+"Keyboard:\n"
+"Arrow keys move the bottom-right crop handle.\n"
+"Hold \"{0}\" to move the top-left handle instead.\n"
+"Hold \"{1}\" to move the whole selection at once.\n"
+"Hold \"{2}\" to move faster."
+msgstr "Muis:\n"
+"Klik en sleep om de bijsnijdingen te verplaatsen.\n"
+"of klik en sleep om het volledige gebied te tekenen.\n\n"
+"Toetsenbord:\n"
+"Gebruik de pijltoetsen om de bijsnijding rechtsonder te verplaatsen.\n"
+"Houd \"{0}\" ingedrukt om in plaats daarvan de linker bovenhoek te verplaatsen.\n"
+"Houd \"{1}\" ingedrukt om de hele selectie tegelijk te verplaatsen.\n"
+"Houd \"{2}\" ingedrukt om sneller te bewegen."
+
+#: UiStrings.resx$CombineHelp$Message
+msgid "Mouse:\n"
+"Click the buttons to change the combine orientation and alignment.\n\n"
+"Keyboard:\n"
+"Arrow keys change the combine orientation.\n"
+"Hold \"Shift\" to change the alignment instead (if the images aren't the same size)."
+msgstr "Muis:\n"
+"Klik op de knoppen om de gecombineerde oriëntatie en uitlijning te wijzigen.\n\n"
+"Toetsenbord:\n"
+"Gebruik de pijltoetsen om de gecombineerde oriëntatie te wijzigen.\n"
+"Houd \"Shift\" ingedrukt om de uitlijning te wijzigen (als de afbeeldingen niet dezelfde grootte hebben)."
+
 #: UiStrings.resx$MoveDown$Message
 msgid "Move Down"
 msgstr "Omlaag"
@@ -909,6 +1000,10 @@ msgstr "Omlaag"
 #: UiStrings.resx$MoveUp$Message
 msgid "Move Up"
 msgstr "Omhoog"
+
+#: UiStrings.resx$MoveUpDown$Message
+msgid "Move Up/Down"
+msgstr "Omhoog/omlaag verplaatsen"
 
 #: UiStrings.resx$OcrMultiLangFormTitle$Message
 msgid "Multiple Languages"
@@ -1096,7 +1191,6 @@ msgid "PDF Document (*.pdf)"
 msgstr "PDF-document (*.pdf)"
 
 #: UiStrings.resx$PdfSettings$Message
-#: UiStrings.resx$PdfSettingsFormTitle$Message
 msgid "PDF Settings"
 msgstr "PDF-instellingen"
 
@@ -1128,6 +1222,10 @@ msgstr "PNG-bestand (*.png)"
 msgid "Page size:"
 msgstr "Paginaformaat:"
 
+#: UiStrings.resx$PagesReordered$Message
+msgid "Pages reordered."
+msgstr "Pagina's opnieuw geordend."
+
 #: UiStrings.resx$PaperSourceLabel$Message
 msgid "Paper source:"
 msgstr "Papierbron:"
@@ -1140,6 +1238,10 @@ msgstr "Wachtwoord"
 msgid "Paste"
 msgstr "Plakken"
 
+#: UiStrings.resx$PixelDimensionsLabel$Message
+msgid "Pixel dimensions:"
+msgstr "Pixel-afmetingen:"
+
 #: UiStrings.resx$Placeholders$Message
 #: UiStrings.resx$PlaceholdersFormTitle$Message
 msgid "Placeholders"
@@ -1148,6 +1250,10 @@ msgstr "Plaatshouders"
 #: UiStrings.resx$Port$Message
 msgid "Port"
 msgstr "Poort"
+
+#: UiStrings.resx$PositionLabel$Message
+msgid "Position:"
+msgstr "Positie:"
 
 #: UiStrings.resx$PostProcessing$Message
 msgid "Post-processing"
@@ -1161,6 +1267,7 @@ msgstr "Start OCR automatisch na het scannen"
 msgid "Press Start when ready."
 msgstr "Klik 'Beginnen' om te starten."
 
+#: UiStrings.resx$Preview$Message
 #: UiStrings.resx$PreviewFormTitle$Message
 msgid "Preview"
 msgstr "Voorbeeld"
@@ -1190,6 +1297,10 @@ msgstr "Profiel:"
 #: UiStrings.resx$ProfilesFormTitle$Message
 msgid "Profiles"
 msgstr "Profielen"
+
+#: UiStrings.resx$ProfilesToolbar$Message
+msgid "Profiles toolbar"
+msgstr "Profielen werkbalk"
 
 #: SettingsResources.resx$SaveButtonDefaultAction_PromptIfSelected$Message
 msgid "Prompt If Selected"
@@ -1247,6 +1358,10 @@ msgstr "Reset"
 msgid "Reset Image"
 msgstr "Afbeelding herstellen"
 
+#: UiStrings.resx$ResolutionDpiLabel$Message
+msgid "Resolution (dpi):"
+msgstr "Resolutie (dpi):"
+
 #: UiStrings.resx$ResolutionLabel$Message
 msgid "Resolution:"
 msgstr "Resolutie:"
@@ -1254,6 +1369,10 @@ msgstr "Resolutie:"
 #: UiStrings.resx$RestoreDefaults$Message
 msgid "Restore Defaults"
 msgstr "Standaardinstellingen herstellen"
+
+#: UiStrings.resx$Retry$Message
+msgid "Retry"
+msgstr "Opnieuw"
 
 #: UiStrings.resx$Reverse$Message
 msgid "Reverse"
@@ -1267,10 +1386,15 @@ msgstr "Alles omkeren"
 msgid "Reverse Selected"
 msgstr "Selectie omkeren"
 
+#: UiStrings.resx$ReverseBackSides$Message
+msgid "Reverse back sides"
+msgstr "Achterkanten omkeren"
+
 #: UiStrings.resx$Revert$Message
 msgid "Revert"
 msgstr "Herstellen"
 
+#: SettingsResources.resx$DockStyle_Right$Message
 #: SettingsResources.resx$HorizontalAlign_Right$Message
 msgid "Right"
 msgstr "Rechts"
@@ -1402,10 +1526,6 @@ msgstr "Gescande afbeelding"
 msgid "Scanner Sharing"
 msgstr "Gedeelde scanner"
 
-#: MiscResources.resx$ScanPageProgress$Message
-msgid "Scanning page {0}"
-msgstr "Pagina {0} aan het scannen"
-
 #: MiscResources.resx$BatchStatusScanPage$Message
 msgid "Scanning page {0} (scan {1})..."
 msgstr "Pagina {0} (scan {1}) aan het scannen..."
@@ -1447,6 +1567,12 @@ msgstr "Kies een profiel voor het scannen."
 msgid "Select one or more languages:"
 msgstr "Kies één of meer talen:"
 
+#: UiStrings.resx$CustomRotationHelp$Message
+msgid "Select the angle to rotate.\n"
+"Or click and drag to draw a line aligned with the page (vertically or horizontally)."
+msgstr "Selecteer de hoek om te draaien.\n"
+"Of klik en sleep om een lijn te tekenen die uitgelijnd is met de pagina (verticaal of horizontaal)."
+
 #: MiscResources.resx$SelectedCount$Message
 msgid "Selected ({0})"
 msgstr "Geselecteerd ({0})"
@@ -1483,6 +1609,10 @@ msgstr "Gedeelde scanners kunnen worden gebruikt vanaf andere computers op het l
 #: UiStrings.resx$Sharpen$Message
 msgid "Sharpen"
 msgstr "Verscherpen"
+
+#: UiStrings.resx$ShiftKey$Message
+msgid "Shift"
+msgstr "Shift"
 
 #: UiStrings.resx$Shortcut$Message
 msgid "Shortcut"
@@ -1524,6 +1654,14 @@ msgstr "Opslaanvenster overslaan"
 msgid "Split"
 msgstr "Splitsen"
 
+#: UiStrings.resx$SplitHorizontally$Message
+msgid "Split Horizontally"
+msgstr "Horizontaal splitsen"
+
+#: UiStrings.resx$SplitVertically$Message
+msgid "Split Vertically"
+msgstr "Verticaal splitsen"
+
 #: UiStrings.resx$Start$Message
 msgid "Start"
 msgstr "Beginnen"
@@ -1540,6 +1678,10 @@ msgstr "Uitrekken naar paginagrootte"
 msgid "Subject:"
 msgstr "Onderwerp:"
 
+#: UiStrings.resx$Swap$Message
+msgid "Swap"
+msgstr "Wisselen"
+
 #: MiscResources.resx$FileTypeTiff$Message
 msgid "TIFF File (*.tiff, *.tif)"
 msgstr "TIFF-bestand (*.tiff, *.tif)"
@@ -1552,28 +1694,14 @@ msgstr "TWAIN driver"
 msgid "Technical Details"
 msgstr "Technische details"
 
-#: MiscResources.resx$TesseractNotAvailable$Message
-#: SdkResources.resx$TesseractNotAvailable$Message
-msgid "The OCR engine is not available. Make sure to install the required package:"
-msgstr "Het OCR-programma is niet beschikbaar. Installeer het vereiste pakket:"
-
 #: SdkResources.resx$OcrTimeout$Message
 msgid "The OCR operation timed out."
 msgstr "De OCR-bewerking is verlopen."
-
-#: MiscResources.resx$SaneNotAvailable$Message
-#: SdkResources.resx$SaneNotAvailable$Message
-msgid "The SANE driver is not available. Make sure to install the required packages:"
-msgstr "De SANE-driver is niet beschikbaar. Installeer de vereiste pakketten:"
 
 #: MiscResources.resx$ImportErrorCouldNot$Message
 #: SdkResources.resx$ImportErrorCouldNot$Message
 msgid "The file '{0}' could not be imported."
 msgstr "Bestand '{0}' kon niet worden geïmporteerd."
-
-#: MiscResources.resx$ImportErrorNAPS2Pdf$Message
-msgid "The file '{0}' could not be imported. Only PDF files generated by NAPS2 can be imported."
-msgstr "Import mislukt voor bestand '{0}'. Alleen PDFs gemaakt met NAPS2 kunnen worden geïmporteerd."
 
 #: MiscResources.resx$FileInUse$Message
 msgid "The file could not be overwritten because it is currently in use."
@@ -1660,9 +1788,47 @@ msgstr "Tijd tussen scans (seconden):"
 msgid "Title:"
 msgstr "Titel:"
 
+#: UiStrings.resx$ManualDuplexHelp$Message
+msgid "To scan both sides of a multi-page document with your feeder scanner, you can select \"Duplex\" as your paper source if your scanner supports it.\n"
+"      \n"
+"If your scanner doesn't support \"Duplex\" scanning, follow these instructions:\n"
+"1. Scan the front sides of the document\n"
+"2. Flip the document over\n"
+"3. Scan the back sides of the document\n"
+"4. Click \"Manual Duplex\"\n"
+"5. Depending on the physical orientation of your scanner, you may need to check \"Reverse back sides\""
+msgstr "Om beide kanten van een multi-pagina document te scannen met uw feeder scanner, kunt u \"Duplex\" als papieren bron kiezen als uw scanner dit ondersteunt.\n"
+"      \n"
+"Als de scanner geen \"Duplex\" ondersteunt, volg dan deze instructies:\n"
+"1. Scan de voorzijden van het document\n"
+"2. Draai het document om\n"
+"3. Scan de achterzijden van het document\n"
+"4. Klik op \"Handmatige Duplex\"\n"
+"5. Afhankelijk van de fysieke oriëntatie van de scanner moet u de \"Achterkanten omkeren\" selecteren"
+
+#: UiStrings.resx$ToggleOrientation$Message
+msgid "Toggle Orientation"
+msgstr "Oriëntatie wisselen"
+
+#: UiStrings.resx$ToggleView$Message
+msgid "Toggle View"
+msgstr "Weergave Wisselen"
+
+#: UiStrings.resx$Toolbar$Message
+msgid "Toolbar"
+msgstr "Werkbalk"
+
+#: UiStrings.resx$ToolbarSettings$Message
+msgid "Toolbar Settings"
+msgstr "Werkbalkinstellingen"
+
 #: UiStrings.resx$Tools$Message
 msgid "Tools"
 msgstr "Hulpmiddelen"
+
+#: SettingsResources.resx$DockStyle_Top$Message
+msgid "Top"
+msgstr "Bovenaan"
 
 #: UiStrings.resx$TwainImplLabel$Message
 msgid "Twain Implementation:"
@@ -1712,6 +1878,10 @@ msgstr "Bijwerken..."
 msgid "Uploading email..."
 msgstr "E-mail uploaden..."
 
+#: UiStrings.resx$UseJpegCompression$Message
+msgid "Use JPEG compression"
+msgstr "JPEG-compressie gebruiken"
+
 #: UiStrings.resx$UseNativeUi$Message
 msgid "Use native UI"
 msgstr "Systeeminterface gebruiken"
@@ -1753,6 +1923,10 @@ msgstr "Wachten op autorisatie..."
 msgid "Waiting for scan {0}..."
 msgstr "Wachten op scan {0}..."
 
+#: UiStrings.resx$WaitingToConnect$Message
+msgid "Waiting to connect."
+msgstr "Wachten om verbinding te maken."
+
 #: UiStrings.resx$WhiteThreshold$Message
 msgid "White Threshold"
 msgstr "Witheidsdrempel"
@@ -1768,11 +1942,6 @@ msgstr "Jaar"
 #: UiStrings.resx$Year2Digit$Message
 msgid "Year (00-99)"
 msgstr "Jaar (00-99)"
-
-#: MiscResources.resx$PdfNoPermissionToExtractContent$Message
-#: SdkResources.resx$PdfNoPermissionToExtractContent$Message
-msgid "You do not have permission to copy content from the file '{0}'."
-msgstr "U hebt geen toestemming om inhoud van het bestand '{0}' te kopiëren."
 
 #: MiscResources.resx$DontHavePermission$Message
 msgid "You don't have permission to save files at this location."
@@ -1809,10 +1978,6 @@ msgstr "in"
 #: SettingsResources.resx$PageSizeUnit_Millimetre$Message
 msgid "mm"
 msgstr "mm"
-
-#: MiscResources.resx$OfN$Message
-msgid "of {0}"
-msgstr "van {0}"
 
 #: SettingsResources.resx$TwainImpl_X64$Message
 msgid "x64"

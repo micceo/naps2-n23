@@ -205,11 +205,16 @@ internal class EsclScanDriver : IScanDriver
                     }
                     var doc = await GetNextDocumentWithRetries(client, job, progressCallback, hasShortTimeoutExtension);
                     if (doc == null) break;
-                    foreach (var image in GetImagesFromRawDocument(options, doc))
+                    foreach (var image in GetImagesFromRawDocument(options, scanSettings, doc))
                     {
                         callback(image);
                     }
                 }
+                // Some devices (e.g. Kyocera) stay busy until the completed job is deleted
+                // (https://github.com/cyanfish/naps2/issues/906), so we always send DELETE for
+                // the job. This should be safe to do in general as despite not being the spec,
+                // other implementations like sane-airscan do the same.
+                cancelOnce.Run();
             }
             catch (Exception ex)
             {
@@ -429,7 +434,8 @@ internal class EsclScanDriver : IScanDriver
         return await foundTcs.Task;
     }
 
-    private IEnumerable<IMemoryImage> GetImagesFromRawDocument(ScanOptions options, RawDocument doc)
+    private IEnumerable<IMemoryImage> GetImagesFromRawDocument(ScanOptions options, EsclScanSettings scanSettings,
+        RawDocument doc)
     {
         if (doc.ContentType == ContentTypes.PDF)
         {
@@ -441,9 +447,37 @@ internal class EsclScanDriver : IScanDriver
                 yield return image;
             }
         }
+        else if (doc.ContentType == ContentTypes.JPEG)
+        {
+            var image = _scanningContext.ImageContext.Load(doc.Data);
+            // Manually read the DPI from the headers, if it's not available, fall back to the scanned DPI. 
+            var header = ReadJpegHeader(doc.Data);
+            if (header is { HorizontalDpi: > 0, VerticalDpi: > 0 })
+            {
+                image.SetResolution((float) header.HorizontalDpi, (float) header.VerticalDpi);
+            }
+            else
+            {
+                image.SetResolution(scanSettings.XResolution, scanSettings.YResolution);
+            }
+            yield return image;
+        }
         else
         {
             yield return _scanningContext.ImageContext.Load(doc.Data);
+        }
+    }
+
+    private JpegFormatHelper.JpegHeader? ReadJpegHeader(byte[] data)
+    {
+        try
+        {
+            return JpegFormatHelper.ReadHeader(new MemoryStream(data));
+        }
+        catch (Exception ex)
+        {
+            _logger.LogDebug(ex, "Could not read ESCL JPEG header");
+            return null;
         }
     }
 
@@ -509,8 +543,8 @@ internal class EsclScanDriver : IScanDriver
                 string.Join(",", settingProfile.DocumentFormats.Concat(settingProfile.DocumentFormatsExt).Distinct()));
         }
 
-        var width = (int)Math.Round(options.PageSize!.WidthInInches * 300);
-        var height = (int)Math.Round(options.PageSize!.HeightInInches * 300);
+        var width = (int) Math.Round(options.PageSize!.WidthInInches * 300);
+        var height = (int) Math.Round(options.PageSize!.HeightInInches * 300);
         if (inputCaps.MaxWidth is > 0)
         {
             width = Math.Min(width, inputCaps.MaxWidth.Value);

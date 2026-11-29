@@ -75,6 +75,12 @@ namespace NAPS2.Lang.Resources {
             }
         }
         
+        internal static string Retry {
+            get {
+                return ResourceManager.GetString("Retry", resourceCulture);
+            }
+        }
+        
         internal static string Donate {
             get {
                 return ResourceManager.GetString("Donate", resourceCulture);
@@ -339,6 +345,12 @@ namespace NAPS2.Lang.Resources {
             }
         }
         
+        internal static string MoveUpDown {
+            get {
+                return ResourceManager.GetString("MoveUpDown", resourceCulture);
+            }
+        }
+        
         internal static string Reorder {
             get {
                 return ResourceManager.GetString("Reorder", resourceCulture);
@@ -408,6 +420,12 @@ namespace NAPS2.Lang.Resources {
         internal static string Settings {
             get {
                 return ResourceManager.GetString("Settings", resourceCulture);
+            }
+        }
+        
+        internal static string GeneralSettings {
+            get {
+                return ResourceManager.GetString("GeneralSettings", resourceCulture);
             }
         }
         
@@ -591,18 +609,6 @@ namespace NAPS2.Lang.Resources {
             }
         }
         
-        internal static string EsclNetworkDriver {
-            get {
-                return ResourceManager.GetString("EsclNetworkDriver", resourceCulture);
-            }
-        }
-        
-        internal static string EsclUsbDriver {
-            get {
-                return ResourceManager.GetString("EsclUsbDriver", resourceCulture);
-            }
-        }
-        
         internal static string AppleDriver {
             get {
                 return ResourceManager.GetString("AppleDriver", resourceCulture);
@@ -783,9 +789,9 @@ namespace NAPS2.Lang.Resources {
             }
         }
         
-        internal static string OcrPreProcessing {
+        internal static string FixWhiteBalanceAndRemoveNoise {
             get {
-                return ResourceManager.GetString("OcrPreProcessing", resourceCulture);
+                return ResourceManager.GetString("FixWhiteBalanceAndRemoveNoise", resourceCulture);
             }
         }
         
@@ -873,6 +879,12 @@ namespace NAPS2.Lang.Resources {
             }
         }
         
+        internal static string AutoCrop {
+            get {
+                return ResourceManager.GetString("AutoCrop", resourceCulture);
+            }
+        }
+        
         internal static string ApplyToSelected {
             get {
                 return ResourceManager.GetString("ApplyToSelected", resourceCulture);
@@ -932,6 +944,12 @@ namespace NAPS2.Lang.Resources {
                 return ResourceManager.GetString("SinglePageFiles", resourceCulture);
             }
         }
+
+        internal static string AllowJbig2Compression {
+            get {
+                return ResourceManager.GetString("AllowJbig2Compression", resourceCulture);
+            }
+        }
         
         internal static string EncryptPdf {
             get {
@@ -948,12 +966,6 @@ namespace NAPS2.Lang.Resources {
         internal static string RestoreDefaults {
             get {
                 return ResourceManager.GetString("RestoreDefaults", resourceCulture);
-            }
-        }
-        
-        internal static string PdfSettingsFormTitle {
-            get {
-                return ResourceManager.GetString("PdfSettingsFormTitle", resourceCulture);
             }
         }
         
@@ -1185,18 +1197,6 @@ namespace NAPS2.Lang.Resources {
             }
         }
         
-        internal static string ImageSettingsFormTitle {
-            get {
-                return ResourceManager.GetString("ImageSettingsFormTitle", resourceCulture);
-            }
-        }
-        
-        internal static string EmailSettingsFormTitle {
-            get {
-                return ResourceManager.GetString("EmailSettingsFormTitle", resourceCulture);
-            }
-        }
-        
         internal static string SettingsFormTitle {
             get {
                 return ResourceManager.GetString("SettingsFormTitle", resourceCulture);
@@ -1395,6 +1395,12 @@ namespace NAPS2.Lang.Resources {
             }
         }
         
+        internal static string AutoCropScannedPages {
+            get {
+                return ResourceManager.GetString("AutoCropScannedPages", resourceCulture);
+            }
+        }
+        
         internal static string BrightnessContrastAfterScan {
             get {
                 return ResourceManager.GetString("BrightnessContrastAfterScan", resourceCulture);
@@ -1440,6 +1446,12 @@ namespace NAPS2.Lang.Resources {
         internal static string TwainImplLabel {
             get {
                 return ResourceManager.GetString("TwainImplLabel", resourceCulture);
+            }
+        }
+
+        internal static string AppleImplLabel {
+            get {
+                return ResourceManager.GetString("AppleImplLabel", resourceCulture);
             }
         }
         
@@ -1658,13 +1670,31 @@ namespace NAPS2.Lang.Resources {
                 return ResourceManager.GetString("Connect", resourceCulture);
             }
         }
-        
+
+        internal static string WaitingToConnect {
+            get {
+                return ResourceManager.GetString("WaitingToConnect", resourceCulture);
+            }
+        }
+
+        internal static string Connecting {
+            get {
+                return ResourceManager.GetString("Connecting", resourceCulture);
+            }
+        }
+
         internal static string ConnectionError {
             get {
                 return ResourceManager.GetString("ConnectionError", resourceCulture);
             }
         }
-        
+
+        internal static string ConnectionTimedOut {
+            get {
+                return ResourceManager.GetString("ConnectionTimedOut", resourceCulture);
+            }
+        }
+
         internal static string AlwaysAsk {
             get {
                 return ResourceManager.GetString("AlwaysAsk", resourceCulture);
@@ -1710,12 +1740,6 @@ namespace NAPS2.Lang.Resources {
         internal static string KeyboardShortcuts {
             get {
                 return ResourceManager.GetString("KeyboardShortcuts", resourceCulture);
-            }
-        }
-        
-        internal static string KeyboardShortcutsFormTitle {
-            get {
-                return ResourceManager.GetString("KeyboardShortcutsFormTitle", resourceCulture);
             }
         }
         
@@ -1896,6 +1920,156 @@ namespace NAPS2.Lang.Resources {
         internal static string OptionKey {
             get {
                 return ResourceManager.GetString("OptionKey", resourceCulture);
+            }
+        }
+
+        internal static string Compress {
+            get {
+                return ResourceManager.GetString("Compress", resourceCulture);
+            }
+        }
+
+        internal static string ResolutionDpiLabel {
+            get {
+                return ResourceManager.GetString("ResolutionDpiLabel", resourceCulture);
+            }
+        }
+
+        internal static string DimensionsLabel {
+            get {
+                return ResourceManager.GetString("DimensionsLabel", resourceCulture);
+            }
+        }
+
+        internal static string PixelDimensionsLabel {
+            get {
+                return ResourceManager.GetString("PixelDimensionsLabel", resourceCulture);
+            }
+        }
+        
+        internal static string UseJpegCompression {
+            get {
+                return ResourceManager.GetString("UseJpegCompression", resourceCulture);
+            }
+        }
+
+        internal static string JpegQualityLabel {
+            get {
+                return ResourceManager.GetString("JpegQualityLabel", resourceCulture);
+            }
+        }
+        
+        internal static string MissingFileExtension {
+            get {
+                return ResourceManager.GetString("MissingFileExtension", resourceCulture);
+            }
+        }
+        
+        internal static string AlignLeft {
+            get {
+                return ResourceManager.GetString("AlignLeft", resourceCulture);
+            }
+        }
+        
+        internal static string AlignCenter {
+            get {
+                return ResourceManager.GetString("AlignCenter", resourceCulture);
+            }
+        }
+        
+        internal static string AlignRight {
+            get {
+                return ResourceManager.GetString("AlignRight", resourceCulture);
+            }
+        }
+        
+        internal static string AlignTop {
+            get {
+                return ResourceManager.GetString("AlignTop", resourceCulture);
+            }
+        }
+        
+        internal static string AlignMiddle {
+            get {
+                return ResourceManager.GetString("AlignMiddle", resourceCulture);
+            }
+        }
+        
+        internal static string AlignBottom {
+            get {
+                return ResourceManager.GetString("AlignBottom", resourceCulture);
+            }
+        }
+        
+        internal static string Swap {
+            get {
+                return ResourceManager.GetString("Swap", resourceCulture);
+            }
+        }
+        
+        internal static string SplitVertically {
+            get {
+                return ResourceManager.GetString("SplitVertically", resourceCulture);
+            }
+        }
+        
+        internal static string SplitHorizontally {
+            get {
+                return ResourceManager.GetString("SplitHorizontally", resourceCulture);
+            }
+        }
+        
+        internal static string Help {
+            get {
+                return ResourceManager.GetString("Help", resourceCulture);
+            }
+        }
+        
+        internal static string ToggleOrientation {
+            get {
+                return ResourceManager.GetString("ToggleOrientation", resourceCulture);
+            }
+        }
+        
+        internal static string ToggleView {
+            get {
+                return ResourceManager.GetString("ToggleView", resourceCulture);
+            }
+        }
+        
+        internal static string ToolbarSettings {
+            get {
+                return ResourceManager.GetString("ToolbarSettings", resourceCulture);
+            }
+        }
+        
+        internal static string CustomizeToolbar {
+            get {
+                return ResourceManager.GetString("CustomizeToolbar", resourceCulture);
+            }
+        }
+        
+        internal static string Toolbar {
+            get {
+                return ResourceManager.GetString("Toolbar", resourceCulture);
+            }
+        }
+        
+        internal static string ProfilesToolbar {
+            get {
+                return ResourceManager.GetString("ProfilesToolbar", resourceCulture);
+            }
+        }
+        
+        internal static string PositionLabel {
+            get {
+                return ResourceManager.GetString("PositionLabel", resourceCulture);
+            }
+        }
+        
+        internal static string ButtonsLabel {
+            get {
+                return ResourceManager.GetString("ButtonsLabel", resourceCulture);
             }
         }
     }

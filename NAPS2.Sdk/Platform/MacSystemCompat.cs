@@ -1,4 +1,5 @@
 ﻿using System.Runtime.InteropServices;
+using System.Globalization;
 using NAPS2.Platform.Mac;
 
 namespace NAPS2.Platform;
@@ -23,6 +24,8 @@ internal class MacSystemCompat : ISystemCompat
     public bool SupportsShowPageNumbers => false;
 
     public bool SupportsProfilesToolbar => false;
+
+    public bool SupportsToolbarCustomization => false;
 
     public bool SupportsButtonActions => false;
 
@@ -73,11 +76,34 @@ internal class MacSystemCompat : ISystemCompat
 
     public string PdfiumLibraryName => "libpdfium.dylib";
 
+    public string JpegLibraryName => "libnaps2_jpeg.dylib";
+
     public string[] SaneLibraryDeps => new[] { "libusb-1.0.0.dylib", "libjpeg.62.dylib" };
 
     public string SaneLibraryName => "libsane.1.dylib";
 
     public bool IsLibUsbReliable => false;
+
+    public PageSize? SystemDefaultPageSize => GetPaperSize(CultureInfo.InstalledUICulture.Name);
+
+    internal static PageSize? GetPaperSize(string localeId)
+    {
+        try
+        {
+            int error = 0;
+            MacInterop.ulocdata_getPaperSize(localeId, out int height, out int width, ref error);
+            // Positive error codes are failures (negative are warnings)
+            if (error <= 0 && width is > 0 and < 10000 && height is > 0 and < 10000)
+            {
+                return PageSize.FindWellKnownSize(width, height, PageSizeUnit.Millimetre);
+            }
+        }
+        catch (Exception)
+        {
+            // Ignore
+        }
+        return null;
+    }
 
     public IntPtr LoadLibrary(string path) => MacInterop.dlopen(path, RTLD_LAZY | RTLD_GLOBAL);
 

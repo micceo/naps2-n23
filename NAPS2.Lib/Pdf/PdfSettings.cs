@@ -2,15 +2,17 @@ using NAPS2.Config.Model;
 
 namespace NAPS2.Pdf;
 
-public class PdfSettings
+public record PdfSettings
 {
     private PdfMetadata _metadata;
     private PdfEncryption _encryption;
+    private PdfCompression _compression;
 
     public PdfSettings()
     {
         _metadata = new PdfMetadata();
         _encryption = new PdfEncryption();
+        _compression = new PdfCompression();
     }
 
     public string? DefaultFileName { get; set; }
@@ -31,6 +33,13 @@ public class PdfSettings
     {
         get => _encryption;
         set => _encryption = value ?? throw new ArgumentNullException(nameof(value));
+    }
+
+    [Config]
+    public PdfCompression Compression
+    {
+        get => _compression;
+        set => _compression = value ?? throw new ArgumentNullException(nameof(value));
     }
 
     public PdfCompat Compat { get; set; }

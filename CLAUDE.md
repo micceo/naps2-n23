@@ -135,3 +135,30 @@ publishes it's found next to the main exe or under `lib\`.
    already copied to `ScanOptions` there, add it. Most settings already are.
 4. Add/extend a case in `NAPS2.Lib.Tests/Automation/CommandLineIntegrationTests.cs` (`ScanWithProfileOverrides`
    is the catch-all test that exercises most flags at once against a mocked driver).
+
+## On-demand changes (planned, not implemented)
+
+Changes worked out in advance but deliberately left unbuilt until needed. Trigger phrase in quotes - when the
+user says it, implement the change as described, then rebuild/republish per the steps above.
+
+### `--nojbig2` - "Ja, lägg till --nojbig2"
+
+**Why it might be needed:** since upstream v8.5, black-and-white pages in PDFs are compressed with JBIG2
+(lossless, ~30% smaller than before). Some PDF viewers don't render JBIG2. If a downstream consumer can't
+display them, this flag restores the pre-8.5 format: CCITT G4 (`CCITTFaxDecode`), with PDFsharp falling back to
+`FlateDecode` where CCITT would be larger.
+
+**Why a flag is needed:** `PdfCompression.AllowJbig2` (`NAPS2.Sdk/Pdf/PdfCompression.cs`, default `true`) is
+only settable from the GUI's PDF settings (saved in the per-user `config.xml`). The console never sets it, and
+`appsettings.xml` (old `AppConfig` format) can't express it.
+
+**Implementation (PDF export setting, so it's *not* the `ScanProfile` recipe above):**
+1. `AutomatedScanningOptions`: `[Option("nojbig2", HelpText = "Don't use JBIG2 compression for black-and-white
+   images in PDFs (use CCITT G4 instead, as before NAPS2 8.5).")] public bool NoJbig2 { get; set; }` next to
+   the other PDF options.
+2. `AutomatedScanning.DoExportToPdf`: `if (_options.NoJbig2) _config.Run.Set(c => c.PdfSettings.Compression.AllowJbig2, false);`
+   next to the Metadata/Encryption overrides.
+3. Test in `CommandLineIntegrationTests`: scan B/W to PDF with and without `--nojbig2`, assert the filter with
+   `PdfAsserts.AssertImageFilter(path, 0, "CCITTFaxDecode")` / `"JBIG2Decode"` (helper lives in
+   `NAPS2.Sdk.Tests/Asserts/PdfAsserts.cs`; `SavePdfOperationTests.SingleFileWithoutJbig2` is a model).
+4. Add the flag to `arguments.md` and `README.md`'s list of fork changes.

@@ -174,6 +174,11 @@ public class DesktopCommands
             Text = UiStrings.DocumentCorrection,
             IconName = "document"
         };
+        OptimizeForText = new ActionCommand(imageListActions.OptimizeForText)
+        {
+            Text = UiStrings.OptimizeForText,
+            IconName = "text"
+        };
         Compress = new ActionCommand(desktopSubFormController.ShowCompressForm)
         {
             Text = UiStrings.Compress,
@@ -416,6 +421,7 @@ public class DesktopCommands
     public ActionCommand BlackWhite { get; set; }
     public ActionCommand Sharpen { get; set; }
     public ActionCommand DocumentCorrection { get; set; }
+    public ActionCommand OptimizeForText { get; set; }
     public ActionCommand Compress { get; set; }
     public ActionCommand Split { get; set; }
     public ActionCommand Combine { get; set; }

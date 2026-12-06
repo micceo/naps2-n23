@@ -118,7 +118,10 @@ threshold. The default `--thresholdmode` (`auto` = `adaptive`, Sauvola) instead 
 `DoInitialTransforms` and thresholds **last** (`RemotePostProcessor.ThresholdAdaptive`), baking those transforms
 into the black-and-white image. Auto-crop goes through
 `AutoCropper` (`NAPS2.Sdk/Scan/Internal/AutoCropper.cs`), which is shared with the console's `--import`
-post-processing (`AutomatedScanning.PostProcessImportedImage`) - change the mode logic there, not in each caller.
+post-processing (`AutomatedScanning.PostProcessImportedImage`) and the GUI's "Optimize for Text" command
+(`OptimizeForTextOperation`, which repeats the deskew -> auto-crop -> correction -> adaptive threshold chain as
+revertible transforms, the threshold being `AdaptiveBlackWhiteTransform`) - change the mode logic there, not in each
+caller. If the scan-time chain in `RemotePostProcessor` changes, check whether that operation should follow.
 
 ### TWAIN runs in a separate 32-bit worker process
 

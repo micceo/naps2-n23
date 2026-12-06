@@ -68,6 +68,7 @@ public static class InternalDefaults
             EditWithAppPath = "",
             EditWithAppName = "",
             ApplyToAllSelected = false,
+            BlackWhiteAdaptive = true,
             ManualDuplexSettings = new ManualDuplexSettings
             {
                 AlwaysShowPreview = true,
@@ -186,6 +187,7 @@ public static class InternalDefaults
                 ImageSaturation = "",
                 ImageSharpen = "",
                 ImageDocumentCorrection = "",
+                ImageOptimizeForText = "",
                 ImageCompress = "",
                 ImageSplit = "",
                 ImageCombine = "",

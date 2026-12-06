@@ -76,6 +76,21 @@ public class ImageListActions
         _imageList.Mutate(new ImageListMutation.AddTransforms([new CorrectionTransform(CorrectionMode.Document)]),
             Selection);
 
+    public void OptimizeForText()
+    {
+        var images = Selection ?? _imageList.Selection;
+        if (!images.Any())
+        {
+            return;
+        }
+
+        var op = _operationFactory.Create<OptimizeForTextOperation>();
+        if (op.Start(_imageList, images.ToList(), new DeskewParams { ThumbnailSize = _thumbnailController.RenderSize }))
+        {
+            _operationProgress.ShowProgress(op);
+        }
+    }
+
     // TODO: Does it make sense to move this method somewhere else?
     public void Deskew()
     {

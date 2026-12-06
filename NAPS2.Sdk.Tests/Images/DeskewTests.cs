@@ -38,4 +38,15 @@ public class DeskewTests : ContextualTests
         var skewAngle = Deskewer.GetSkewAngle(image);
         Assert.Equal(0, skewAngle);
     }
+
+    [Theory]
+    [InlineData(ImagePixelFormat.BW1)]
+    [InlineData(ImagePixelFormat.Gray8)]
+    public void BlankPage(ImagePixelFormat pixelFormat)
+    {
+        // Without any edges there's no skew (this used to be 20 degrees, the first angle tried)
+        var image = SyntheticImageGenerator.CreateSyntheticImage(ImageContext, pixelFormat, 600, 800, 255);
+        var skewAngle = Deskewer.GetSkewAngle(image);
+        Assert.Equal(0, skewAngle);
+    }
 }

@@ -233,6 +233,7 @@ public class PreviewForm : EtoDialogBase
                 MakeToolButton(Commands.BlackWhite),
                 MakeToolButton(Commands.Sharpen),
                 MakeToolButton(Commands.DocumentCorrection),
+                MakeToolButton(Commands.OptimizeForText),
                 MakeToolButton(Commands.Compress),
                 new SeparatorToolItem(),
                 MakeToolButton(Commands.Split),
@@ -376,6 +377,7 @@ public class PreviewForm : EtoDialogBase
         _previewKsm.Assign(ks.ImageSaturation, Commands.HueSat);
         _previewKsm.Assign(ks.ImageSharpen, Commands.Sharpen);
         _previewKsm.Assign(ks.ImageDocumentCorrection, Commands.DocumentCorrection);
+        _previewKsm.Assign(ks.ImageOptimizeForText, Commands.OptimizeForText);
         _previewKsm.Assign(ks.ImageCompress, Commands.Compress);
         _previewKsm.Assign(ks.ImageSplit, Commands.Split);
         _previewKsm.Assign(ks.ImageCombine, Commands.Combine);

@@ -276,6 +276,12 @@
   <data name="FileInUse" xml:space="preserve">
     <value>Filen kunde inte skrivas över eftersom den används.</value>
   </data>
+  <data name="OptimizingForText" xml:space="preserve">
+    <value>Optimerar för text...</value>
+  </data>
+  <data name="OptimizeForTextProgress" xml:space="preserve">
+    <value>Förlopp för Optimera för text</value>
+  </data>
   <data name="AutoDeskewing" xml:space="preserve">
     <value>Rätar upp...</value>
   </data>

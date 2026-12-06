@@ -1,4 +1,5 @@
 using NAPS2.Images.Bitwise;
+using NAPS2.Sdk.Tests.Asserts;
 using Xunit;
 using static NAPS2.Sdk.Tests.Images.SyntheticImageGenerator;
 
@@ -108,6 +109,19 @@ public class SauvolaTests : ContextualTests
 
         Assert.Equal(W, image.Width);
         using var copy = image.Clone();
+    }
+
+    [Fact]
+    public void Transform()
+    {
+        // AdaptiveBlackWhiteTransform does the same as Binarize, as a (revertible) transform
+        var image = Create(200, image => FillRect(image, 100, 100, 300, 104, 160));
+        using var expected = SauvolaImageOp.Binarize(image, 300);
+
+        using var bw = image.PerformTransform(new AdaptiveBlackWhiteTransform(300));
+
+        Assert.Equal(ImagePixelFormat.BW1, bw.PixelFormat);
+        ImageAsserts.Similar(expected, bw, 0);
     }
 
     private IMemoryImage Create(int background, Action<IMemoryImage> draw = null)

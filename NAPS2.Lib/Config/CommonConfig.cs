@@ -237,4 +237,10 @@ public class CommonConfig
 
     [User]
     public bool ApplyToAllSelected { get; set; }
+
+    /// <summary>
+    /// Whether the Black and White image form uses the adaptive (Sauvola) threshold rather than a global one.
+    /// </summary>
+    [User]
+    public bool BlackWhiteAdaptive { get; set; }
 }

@@ -16,8 +16,8 @@ The goal is to extend `naps2.console.exe` with more command-line control over sc
 previously only available in the GUI's profile editor, plus fix a couple of bugs found along the way while doing
 that.
 
-**Current scope is console-only** (no GUI changes) — it's driving a headless scanning integration. There's a
-longer-term intention to eventually turn this into a complete, fully-functional build (GUI included) suitable
+**The scope is mainly the console**, since it's driving a headless scanning integration. The GUI only gets the
+image-editing side of the console's features (see "Optimize for Text" below). There's a longer-term intention to eventually turn this into a complete, fully-functional build (GUI included) suitable
 for contributing back to the upstream project, but that's future work, not started yet.
 
 ## Changes vs. upstream
@@ -63,6 +63,24 @@ Limitations: large uniform gray areas (wider than the window) become white insid
 the TWAIN and WIA drivers switch to grayscale scanning for it; ESCL, SANE and Apple still deliver the scanner's
 own black-and-white image, which is passed through unchanged.
 
+### New in the GUI: "Optimize for Text" and adaptive "Black and White"
+
+The adaptive threshold above only applies when scanning. For pages that are already in the list (scanned in color
+or grayscale, or imported), the GUI's Image menu and the image viewer's toolbar have a new command, **Optimize for
+Text** (`OptimizeForTextOperation`, `NAPS2.Lib/Images/`). It does what a black-and-white scan with deskew,
+auto-crop and document correction does: deskew, auto-crop (mode `auto`, so the content fallback is used if there's
+no paper edge), document correction, and the adaptive threshold, each detection done on the image with the earlier
+steps applied. Upstream's **Document Correction** command is left as it was (white/black point only, color kept).
+
+The adaptive threshold is a new transform, `AdaptiveBlackWhiteTransform`, so unlike a scan everything is stored as
+transforms on the original image: **Undo** and **Reset** bring back the grayscale or color image. Pages scanned in
+black and white are already 1-bit, so for them only deskew and crop can still change anything.
+
+The **Black and White** dialog has a new "Adaptive (best for text)" check box (on by default, remembered per user
+as `BlackWhiteAdaptive`); the slider then scales the local threshold as `--threshold` does.
+
+Both have English and Swedish texts; other languages show the English text.
+
 ### New console flags: other profile settings
 
 The following existing `ScanProfile` settings were already fully wired up internally (used by the GUI's profile
@@ -107,6 +125,13 @@ outside the crop, and a full page whose content is narrower than 105 mm (a singl
 default): edge first, falling back to content when no edge is found, but only from the flatbed (or an unknown
 source, e.g. `--import`), since a feeder delivers whole pages. **This changes the default for the GUI's
 "Auto-crop scanned pages" checkbox as well** (it has no mode selector; profiles default to `auto`).
+
+### Bug fix: a blank page was deskewed by 20 degrees
+
+`Deskewer` (`NAPS2.Sdk/Images/`) counts edges along candidate lines and picks the best ones. On a page with no edges
+at all every count is 0, and all the "best" lines ended up at the first angle tried, so the page was rotated by 20
+degrees (both "Auto Deskew" in the GUI and deskew while scanning, unless the blank page was excluded first). It now
+returns 0 when there are no edges.
 
 ### Bug fix: TWAIN scans could fail with a cryptic error if the page size exceeded the scanner's physical bed
 

@@ -381,6 +381,12 @@
   <data name="FileInUse" xml:space="preserve">
     <value>The file could not be overwritten because it is currently in use.</value>
   </data>
+  <data name="OptimizingForText" xml:space="preserve">
+    <value>Optimizing for text...</value>
+  </data>
+  <data name="OptimizeForTextProgress" xml:space="preserve">
+    <value>Optimize for Text Progress</value>
+  </data>
   <data name="AutoDeskewing" xml:space="preserve">
     <value>Deskewing...</value>
   </data>

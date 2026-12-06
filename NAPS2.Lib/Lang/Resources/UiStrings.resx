@@ -240,6 +240,12 @@
   <data name="DocumentCorrection" xml:space="preserve">
     <value>Document Correction</value>
   </data>
+  <data name="OptimizeForText" xml:space="preserve">
+    <value>Optimize for Text</value>
+  </data>
+  <data name="AdaptiveThreshold" xml:space="preserve">
+    <value>Adaptive (best for text)</value>
+  </data>
   <data name="Reset" xml:space="preserve">
     <value>Reset</value>
   </data>

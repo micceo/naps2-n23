@@ -42,6 +42,8 @@ internal abstract class AbstractImageTransformer<TImage> where TImage : IMemoryI
                 return PerformTransform(image, thumbnailTransform);
             case BlackWhiteTransform blackWhiteTransform:
                 return PerformTransform(image, blackWhiteTransform);
+            case AdaptiveBlackWhiteTransform adaptiveBlackWhiteTransform:
+                return PerformTransform(image, adaptiveBlackWhiteTransform);
             case GrayscaleTransform grayscaleTransform:
                 return PerformTransform(image, grayscaleTransform);
             case ColorBitDepthTransform colorBitDepthTransform:
@@ -223,6 +225,19 @@ internal abstract class AbstractImageTransformer<TImage> where TImage : IMemoryI
         {
             BlackWhiteThreshold = transform.Threshold / 1000f
         }.Perform(image, monoBitmap);
+        image.Dispose();
+
+        return (TImage) monoBitmap;
+    }
+
+    protected virtual TImage PerformTransform(TImage image, AdaptiveBlackWhiteTransform transform)
+    {
+        if (image.PixelFormat == ImagePixelFormat.BW1)
+        {
+            return image;
+        }
+
+        var monoBitmap = SauvolaImageOp.Binarize(image, transform.Threshold);
         image.Dispose();
 
         return (TImage) monoBitmap;

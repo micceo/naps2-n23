@@ -135,6 +135,12 @@
   <data name="DocumentCorrection" xml:space="preserve">
     <value>Dokumentkorrektion</value>
   </data>
+  <data name="OptimizeForText" xml:space="preserve">
+    <value>Optimera för text</value>
+  </data>
+  <data name="AdaptiveThreshold" xml:space="preserve">
+    <value>Adaptiv (bäst för text)</value>
+  </data>
   <data name="Reset" xml:space="preserve">
     <value>Återställ</value>
   </data>

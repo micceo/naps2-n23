@@ -96,6 +96,24 @@ namespace NAPS2.Lang.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Optimizing for text....
+        /// </summary>
+        internal static string OptimizingForText {
+            get {
+                return ResourceManager.GetString("OptimizingForText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Optimize for Text Progress.
+        /// </summary>
+        internal static string OptimizeForTextProgress {
+            get {
+                return ResourceManager.GetString("OptimizeForTextProgress", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Deskewing....
         /// </summary>
         internal static string AutoDeskewing {

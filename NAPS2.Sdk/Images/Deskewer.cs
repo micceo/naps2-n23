@@ -68,6 +68,11 @@ internal static class Deskewer
         }
 
         var angles = GetAnglesOfBestLines(scores, dCount);
+        if (angles.Length == 0)
+        {
+            // No edges at all (e.g. a blank page)
+            return 0;
+        }
         var cluster = ClusterAngles(angles);
         if (cluster.Length < angles.Length / 2)
         {
@@ -125,7 +130,8 @@ internal static class Deskewer
 
         // Skip "insignificant" lines whose counts aren't close enough to the top 10
         int threshold = (int)(best[BEST_THRESHOLD_INDEX].count * BEST_THRESOLD_FACTOR);
-        var bestWithinThreshold = best.Where(x => x.count >= threshold);
+        // (Without edges every count is 0, which would otherwise make every line "best" at the first angle, -20 degrees)
+        var bestWithinThreshold = best.Where(x => x.count > 0 && x.count >= threshold);
 
         double angleStepSize = (ANGLE_MAX - ANGLE_MIN) / (ANGLE_STEPS - 1);
         var angles = bestWithinThreshold.Select(x => ANGLE_MIN + angleStepSize * x.angleIndex);

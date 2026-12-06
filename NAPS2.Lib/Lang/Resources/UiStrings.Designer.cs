@@ -291,6 +291,24 @@ namespace NAPS2.Lang.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Optimize for Text.
+        /// </summary>
+        internal static string OptimizeForText {
+            get {
+                return ResourceManager.GetString("OptimizeForText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Adaptive (best for text).
+        /// </summary>
+        internal static string AdaptiveThreshold {
+            get {
+                return ResourceManager.GetString("AdaptiveThreshold", resourceCulture);
+            }
+        }
+        
         internal static string Reset {
             get {
                 return ResourceManager.GetString("Reset", resourceCulture);

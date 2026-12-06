@@ -43,8 +43,8 @@ NAPS2.Console.exe [options]
 | `--pagesize` | string | — | Page size: a well-known size (`letter`, `legal`, `a4`, ...) or a dimension (`8.5x11in`). |
 | `--dpi` | int | — | Scan resolution in dots per inch. |
 | `--bitdepth` | string | — | Bit depth: `color`, `gray`, `bw`. |
-| `--threshold` | int | 0 | Black-and-white threshold (with `--bitdepth bw`), range -1000 (more white) to 1000 (more black). |
-| `--thresholdmode` | string | auto | How `--threshold` is applied: `native` (driver capability; twain/wia only, falls back to software), `software` (scan grayscale + threshold afterwards; any driver), `auto` (native if available, else software). |
+| `--threshold` | int | 0 | Black-and-white threshold (with `--bitdepth bw`), range -1000 (more white) to 1000 (more black). With the adaptive mode it scales the local threshold instead (0 = none, ±1000 = ±20 %). |
+| `--thresholdmode` | string | auto | How `--bitdepth bw` pages are made black and white: `adaptive` (scan grayscale, local Sauvola threshold per pixel after deskew/auto-crop; best for text, not photos; grayscale scanning only with twain/wia), `native` (driver capability; twain/wia only, falls back to software), `software` (scan grayscale + one global threshold), `auto` (default; currently the same as adaptive). |
 | `--brightness` | int | — | Brightness adjustment, range -1000 (all black) to +1000 (all white). |
 | `--contrast` | int | — | Contrast adjustment, range -1000 (no contrast) to +1000 (max contrast). |
 | `--brightnesscontrastafterscan` | bool | — | Apply `--brightness`/`--contrast` after scanning (post-processing) instead of during the scan. |
@@ -63,6 +63,9 @@ NAPS2.Console.exe [options]
 | Flag | Type | Default | Description |
 |------|------|---------|-------------|
 | `--deskew` | bool | — | Automatically deskew scanned pages. |
+| `--autocrop` | bool | — | Automatically crop pages to the document, e.g. a receipt on a flatbed. See `--autocropmode`. Also applies to `--import`. |
+| `--autocropmode` | enum | `auto` | How `--autocrop` finds what to crop to: `edge` (the paper's edge against the scanner background), `content` (the ink plus a 4 mm margin, if narrower than 105 mm), `auto` (edge first, then content, except from a feeder). |
+| `--documentcorrection` | bool | — | Automatically correct the white and black points of documents (crisper faint/grayish scans). No effect on `--bitdepth bw`. Also applies to `--import`. |
 | `--rotate` | double | — | Rotate pages clockwise by the given number of degrees. |
 | `--forcepagesize` | bool | — | Stretch the scanned image to match `--pagesize`. |
 | `--croptopagesize` | bool | — | Crop the scanned image to match `--pagesize`. |

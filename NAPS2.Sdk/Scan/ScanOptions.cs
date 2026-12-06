@@ -155,6 +155,12 @@ public class ScanOptions
     public bool AutoCrop { get; set; }
 
     /// <summary>
+    /// How AutoCrop finds what to crop to. The default (Auto) looks for the paper's edge first and falls back to the
+    /// content on a flatbed.
+    /// </summary>
+    public AutoCropMode AutoCropMode { get; set; }
+
+    /// <summary>
     /// The type of automatic correction (e.g. fixing white balance and removing noise) that scanned images should go
     /// through, or CorrectionMode.None for no correction. If AutoDeskew or AutoCrop are true, those happen first.
     /// </summary>

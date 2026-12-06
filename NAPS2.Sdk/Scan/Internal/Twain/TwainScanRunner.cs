@@ -378,7 +378,7 @@ internal class TwainScanRunner
                 source.Capabilities.ICapBitDepth.SetValue(8);
                 break;
             case BitDepth.BlackAndWhite:
-                bool useNativeThreshold = _options.BlackWhiteThresholdMode != BlackWhiteThresholdMode.Software
+                bool useNativeThreshold = _options.BlackWhiteThresholdMode == BlackWhiteThresholdMode.Native
                                           && source.Capabilities.ICapThreshold.IsSupported;
                 if (useNativeThreshold)
                 {
@@ -396,7 +396,7 @@ internal class TwainScanRunner
                             "The scanner does not support a native black and white threshold; falling back to " +
                             "software thresholding.");
                     }
-                    // Scan in grayscale and let RemotePostProcessor apply BlackWhiteThreshold in software.
+                    // Scan in grayscale and let RemotePostProcessor threshold in software (global or adaptive).
                     source.Capabilities.ICapPixelType.SetValue(PixelType.Gray);
                     source.Capabilities.ICapBitDepth.SetValue(8);
                 }

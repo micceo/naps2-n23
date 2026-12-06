@@ -455,7 +455,7 @@ internal class WiaScanDriver : IScanDriver
                     SafeSetProperty(item, WiaPropertyId.IPA_DATATYPE, 3);
                     break;
                 case BitDepth.BlackAndWhite:
-                    bool useNativeThreshold = _options.BlackWhiteThresholdMode != BlackWhiteThresholdMode.Software
+                    bool useNativeThreshold = _options.BlackWhiteThresholdMode == BlackWhiteThresholdMode.Native
                                               && item.Properties.GetOrNull(WIA_IPS_THRESHOLD) != null;
                     if (useNativeThreshold)
                     {
@@ -470,7 +470,7 @@ internal class WiaScanDriver : IScanDriver
                                 "The scanner does not support a native black and white threshold; falling back " +
                                 "to software thresholding.");
                         }
-                        // Scan in grayscale and let RemotePostProcessor apply BlackWhiteThreshold in software.
+                        // Scan in grayscale and let RemotePostProcessor threshold in software (global or adaptive).
                         SafeSetProperty(item, WiaPropertyId.IPA_DATATYPE, 2);
                     }
                     break;

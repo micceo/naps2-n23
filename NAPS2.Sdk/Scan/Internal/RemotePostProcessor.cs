@@ -51,6 +51,10 @@ internal class RemotePostProcessor : IRemotePostProcessor
             _scanningContext.CreateProcessedImage(image, options.MaxQuality, options.Quality, options.PageSize),
             image);
         DoRevertibleTransforms(page, options, postProcessingContext);
+        if (UsesAdaptiveThreshold(options))
+        {
+            ThresholdAdaptive(page, options);
+        }
         postProcessingContext.TempPath = SaveForBackgroundOcr(page, options);
         if (options.ThumbnailSize.HasValue)
         {
@@ -66,7 +70,8 @@ internal class RemotePostProcessor : IRemotePostProcessor
 
     private IMemoryImage DoInitialTransforms(IMemoryImage original, ScanOptions options)
     {
-        // Order matters here: crop/stretch -> scale -> black & white threshold.
+        // Order matters here: crop/stretch -> scale -> black & white threshold. (Only the global threshold; the
+        // adaptive one runs at the end of PostProcess, see ThresholdAdaptive.)
         //
         // Crop/stretch runs first, on the full-resolution image, because it computes physical page dimensions
         // from the image's resolution (upstream fix "Fix crop/stretch compat options with a scaled image").
@@ -88,13 +93,32 @@ internal class RemotePostProcessor : IRemotePostProcessor
             scaled = scaled.PerformTransform(new ScaleTransform(scaleFactor));
         }
 
-        if (!options.UseNativeUI && options.BitDepth == BitDepth.BlackAndWhite)
+        if (!options.UseNativeUI && options.BitDepth == BitDepth.BlackAndWhite && !UsesAdaptiveThreshold(options))
         {
             // Ensure we actually have a black & white image (this is a no-op if we already do)
             scaled = scaled.PerformTransform(new BlackWhiteTransform(options.BlackWhiteThreshold));
         }
 
         return scaled;
+    }
+
+    private static bool UsesAdaptiveThreshold(ScanOptions options) =>
+        !options.UseNativeUI && options.BitDepth == BitDepth.BlackAndWhite &&
+        options.BlackWhiteThresholdMode.IsAdaptive();
+
+    // The adaptive threshold runs last, unlike the global one in DoInitialTransforms: deskewing and auto-cropping work
+    // much better on the grayscale image (the faint paper edge is gone in black & white, and rotating a black & white
+    // image makes jagged strokes). The revertible transforms were rendered on the full-quality grayscale image, so
+    // they're baked into the thresholded image, which replaces the page's grayscale one (only black & white is stored,
+    // and the transforms can't be reverted for this page).
+    private void ThresholdAdaptive(PostProcessingPage page, ScanOptions options)
+    {
+        var data = page.ProcessedImage.PostProcessingData;
+        var bw = SauvolaImageOp.Binarize(page.GetRendered(), options.BlackWhiteThreshold);
+        var processedImage = _scanningContext
+            .CreateProcessedImage(bw, true, options.Quality, options.PageSize)
+            .WithPostProcessingData(data, true);
+        page.ReplaceImage(processedImage, bw);
     }
 
     private IMemoryImage CropAndStretch(IMemoryImage original, ScanOptions options, IMemoryImage scaled)
@@ -187,13 +211,10 @@ internal class RemotePostProcessor : IRemotePostProcessor
         if (options.AutoCrop)
         {
             // Detect the page on the image with the transforms so far (e.g. deskewing) applied
-            var rendered = page.GetRendered();
-            var op = new EdgeDetectionImageOp();
-            op.Perform(rendered);
-            if (op.Left != 0 || op.Top != 0 || op.Right != 0 || op.Bottom != 0)
+            var crop = AutoCropper.GetCropTransform(page.GetRendered(), options.AutoCropMode, options.PaperSource);
+            if (crop != null)
             {
-                page.AddTransform(new CropTransform(
-                    op.Left, op.Right, op.Top, op.Bottom, rendered.Width, rendered.Height));
+                page.AddTransform(crop);
             }
         }
 

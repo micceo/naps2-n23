@@ -439,7 +439,7 @@ internal class EdgeDetectionImageOp : UnaryBitwiseImageOp
     private void ReadScanRow(BitwiseImageData data, int y, int[] luma, int start, int end) =>
         ReadLumaRow(data, y, luma, start, end, _padLeft, _padTop);
 
-    private static unsafe void ReadLumaRow(BitwiseImageData data, int y, int[] luma, int start, int end,
+    internal static unsafe void ReadLumaRow(BitwiseImageData data, int y, int[] luma, int start, int end,
         int xOffset = 0, int yOffset = 0)
     {
         var row = data.ptr + data.stride * (y + yOffset);

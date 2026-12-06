@@ -25,6 +25,19 @@ internal sealed class PostProcessingPage : IDisposable
         ProcessedImage = ProcessedImage.WithTransform(transform, true);
     }
 
+    /// <summary>
+    /// Replaces the ProcessedImage (disposing the old one and the current render) with a new one without transforms.
+    /// Takes ownership of the image, which must have the same content as the new ProcessedImage's storage.
+    /// </summary>
+    public void ReplaceImage(ProcessedImage processedImage, IMemoryImage image)
+    {
+        _rendered?.Dispose();
+        ProcessedImage.Dispose();
+        ProcessedImage = processedImage;
+        _rendered = image;
+        _renderedState = TransformState.Empty;
+    }
+
     public void SetPostProcessingData(PostProcessingData data)
     {
         ProcessedImage = ProcessedImage.WithPostProcessingData(data, true);

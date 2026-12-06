@@ -415,6 +415,20 @@ internal class AutomatedScanning
             using var rendered = image.Render();
             image = image.WithTransform(Deskewer.GetDeskewTransform(rendered), true);
         }
+        // Same order as RemotePostProcessor.DoRevertibleTransforms: auto crop after deskew, then correction
+        if (_options.AutoCrop)
+        {
+            using var rendered = image.Render();
+            var crop = AutoCropper.GetCropTransform(rendered, _options.AutoCropMode ?? AutoCropMode.Auto, null);
+            if (crop != null)
+            {
+                image = image.WithTransform(crop, true);
+            }
+        }
+        if (_options.DocumentCorrection)
+        {
+            image = image.WithTransform(new CorrectionTransform(CorrectionMode.Document), true);
+        }
         return image;
     }
 
@@ -886,12 +900,25 @@ internal class AutomatedScanning
                 ConsoleThresholdMode.Auto => BlackWhiteThresholdMode.Auto,
                 ConsoleThresholdMode.Native => BlackWhiteThresholdMode.Native,
                 ConsoleThresholdMode.Software => BlackWhiteThresholdMode.Software,
+                ConsoleThresholdMode.Adaptive => BlackWhiteThresholdMode.Adaptive,
                 _ => BlackWhiteThresholdMode.Auto
             };
         }
         if (_options.Deskew)
         {
             profile.AutoDeskew = true;
+        }
+        if (_options.AutoCrop)
+        {
+            profile.AutoCrop = true;
+        }
+        if (_options.AutoCropMode != null)
+        {
+            profile.AutoCropMode = _options.AutoCropMode.Value;
+        }
+        if (_options.DocumentCorrection)
+        {
+            profile.DocumentCorrection = true;
         }
         if (_options.RotateDegrees != null)
         {

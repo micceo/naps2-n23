@@ -112,6 +112,14 @@ the full-resolution image's DPI). Scale is deliberately applied *before* thresho
 higher DPI and downscaling acts as oversampling (antialiases before the final binarize) instead of just
 producing a grayscale result; see the comment in that method before reordering anything there.
 
+The revertible transforms that follow (`DoRevertibleTransforms`: brightness/contrast, rotation, deskew, auto-crop,
+document correction) run on the already-thresholded image for `--bitdepth bw` with the global (`software`/`native`)
+threshold. The default `--thresholdmode` (`auto` = `adaptive`, Sauvola) instead skips the threshold in
+`DoInitialTransforms` and thresholds **last** (`RemotePostProcessor.ThresholdAdaptive`), baking those transforms
+into the black-and-white image. Auto-crop goes through
+`AutoCropper` (`NAPS2.Sdk/Scan/Internal/AutoCropper.cs`), which is shared with the console's `--import`
+post-processing (`AutomatedScanning.PostProcessImportedImage`) - change the mode logic there, not in each caller.
+
 ### TWAIN runs in a separate 32-bit worker process
 
 TWAIN drivers are frequently 32-bit-only even on a 64-bit OS/app, so all TWAIN scanning (and some other

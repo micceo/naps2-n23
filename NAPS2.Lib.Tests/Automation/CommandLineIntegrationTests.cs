@@ -1,6 +1,7 @@
 ﻿using System.Threading;
 using Autofac;
 using NAPS2.Automation;
+using NAPS2.Images.Bitwise;
 using NAPS2.ImportExport.Email;
 using NAPS2.Pdf;
 using NAPS2.Scan;
@@ -949,6 +950,67 @@ public class CommandLineIntegrationTests : ContextualTests
         AssertRecoveryCleanedUp();
     }
 
+    [Fact]
+    public async Task AutoCropImport()
+    {
+        // A white receipt in the top-left corner of a flatbed scan, on a white lid. The expected crop (right 1608,
+        // bottom 2038, +/- 20 px) was measured by hand upstream, see EdgeDetectionRealWorldTests.
+        var importPath = P("import.jpg");
+        File.WriteAllBytes(importPath, ImageResources.autocrop_receipt);
+        var outputPath = P("test.png");
+        await _automationHelper.RunCommand(
+            new AutomatedScanningOptions
+            {
+                ImportPath = importPath,
+                AutoCrop = true,
+                OutputPath = outputPath,
+                Verbose = true
+            });
+        using var original = LoadImage(ImageResources.autocrop_receipt);
+        using var cropped = ImageContext.Load(outputPath);
+        Assert.InRange(original.Width - cropped.Width, 1608 - 20, 1608 + 20);
+        Assert.InRange(original.Height - cropped.Height, 2038 - 20, 2038 + 20);
+        AssertRecoveryCleanedUp();
+    }
+
+    [Fact]
+    public async Task AutoCropImportFallsBackToContent()
+    {
+        // A receipt on a lid that's the same white as the paper (as a Canon MF633/635 delivers it): no edge to find, so
+        // the default mode (auto) crops to the content plus 4 mm. A4 at 100 dpi; receipt-like text (words 30x4 px)
+        // from (400, 100) to (630, 888), i.e. 59 mm wide.
+        var importPath = P("import.png");
+        using (var image = ImageContext.Create(827, 1169, ImagePixelFormat.Gray8))
+        {
+            new FillColorImageOp(254, 254, 254, 255).Perform(image);
+            using var word = ImageContext.Create(30, 4, ImagePixelFormat.Gray8);
+            new FillColorImageOp(0, 0, 0, 255).Perform(word);
+            for (int y = 100; y + 4 <= 900; y += 16)
+            {
+                for (int x = 400; x + 30 <= 630; x += 40)
+                {
+                    new CopyBitwiseImageOp { DestXOffset = x, DestYOffset = y }.Perform(word, image);
+                }
+            }
+            image.SetResolution(100, 100);
+            image.Save(importPath, ImageFileFormat.Png);
+        }
+        var outputPath = P("test.png");
+        await _automationHelper.RunCommand(
+            new AutomatedScanningOptions
+            {
+                ImportPath = importPath,
+                AutoCrop = true,
+                OutputPath = outputPath,
+                Verbose = true
+            });
+        using var cropped = ImageContext.Load(outputPath);
+        // 230 + 2 * 16 px margin, 788 + 2 * 16
+        Assert.InRange(cropped.Width, 262 - 2, 262 + 2);
+        Assert.InRange(cropped.Height, 820 - 2, 820 + 2);
+        AssertRecoveryCleanedUp();
+    }
+
     [Fact(Skip = "needs fix for delta slightly above threshold")]
     public async Task Deskew()
     {
@@ -1433,7 +1495,10 @@ public class CommandLineIntegrationTests : ContextualTests
                 TwainProgress = true,
                 ForcePageSize = true,
                 ForcePageSizeCrop = true,
-                FlipDuplexedPages = true
+                FlipDuplexedPages = true,
+                AutoCrop = true,
+                AutoCropMode = AutoCropMode.Content,
+                DocumentCorrection = true
             },
             scanDriverFactoryMock);
 
@@ -1461,7 +1526,42 @@ public class CommandLineIntegrationTests : ContextualTests
                 options.TwainOptions.ShowProgress &&
                 options.StretchToPageSize &&
                 options.CropToPageSize &&
-                options.FlipDuplexedPages),
+                options.FlipDuplexedPages &&
+                options.AutoCrop &&
+                options.AutoCropMode == AutoCropMode.Content &&
+                options.CorrectionMode == CorrectionMode.Document),
+            Arg.Any<CancellationToken>(),
+            Arg.Any<IScanEvents>(),
+            Arg.Any<Action<IMemoryImage>>());
+        AssertRecoveryCleanedUp();
+    }
+
+    [Theory]
+    [InlineData(null, BlackWhiteThresholdMode.Auto)]
+    [InlineData(ConsoleThresholdMode.Adaptive, BlackWhiteThresholdMode.Adaptive)]
+    [InlineData(ConsoleThresholdMode.Native, BlackWhiteThresholdMode.Native)]
+    public async Task ScanWithThresholdMode(ConsoleThresholdMode? consoleMode, BlackWhiteThresholdMode expected)
+    {
+        // Auto (the default) means adaptive in this fork
+        var (scanDriverMock, scanDriverFactoryMock) = CreateDriverMocks();
+
+        await _automationHelper.RunCommand(
+            new AutomatedScanningOptions
+            {
+                Driver = "escl",
+                Device = "test_id2",
+                BitDepth = ConsoleBitDepth.Bw,
+                ThresholdMode = consoleMode,
+                OutputPath = P("test.jpg"),
+                Verbose = true
+            },
+            scanDriverFactoryMock);
+
+        _ = scanDriverMock.Received().Scan(
+            Arg.Is<ScanOptions>(options =>
+                options.BitDepth == BitDepth.BlackAndWhite &&
+                options.BlackWhiteThresholdMode == expected &&
+                options.BlackWhiteThresholdMode.IsAdaptive() == (expected != BlackWhiteThresholdMode.Native)),
             Arg.Any<CancellationToken>(),
             Arg.Any<IScanEvents>(),
             Arg.Any<Action<IMemoryImage>>());

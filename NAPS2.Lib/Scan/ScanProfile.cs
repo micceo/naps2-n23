@@ -118,6 +118,8 @@ public class ScanProfile
 
     public bool AutoCrop { get; set; }
 
+    public AutoCropMode AutoCropMode { get; set; }
+
     public bool DocumentCorrection { get; set; }
 
     public double RotateDegrees { get; set; }

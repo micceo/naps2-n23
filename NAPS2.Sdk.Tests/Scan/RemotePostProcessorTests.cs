@@ -85,6 +85,60 @@ public class RemotePostProcessorTests : ContextualTests
     }
 
     [Fact]
+    public void AdaptiveThresholdRunsAfterAutoCrop()
+    {
+        // The adaptive threshold (the default for black & white) runs last: auto-crop finds the page on the grayscale
+        // image, and the stored result is black & white with the crop baked in (no transforms left)
+        var image = LoadImage(ImageResources.autocrop_doc);
+        var options = new ScanOptions
+        {
+            BitDepth = BitDepth.BlackAndWhite,
+            AutoCrop = true
+        };
+        var result = _remotePostProcessor.PostProcess(image, options, new PostProcessingContext());
+        Assert.Empty(result!.TransformState.Transforms);
+        using var rendered = result.Render();
+        Assert.Equal(ImagePixelFormat.BW1, rendered.UpdateLogicalPixelFormat());
+        Assert.Equal(2550, rendered.Width);
+        Assert.InRange(rendered.Height, 3318 - 20, 3318 + 20);
+    }
+
+    [Fact]
+    public void GlobalThresholdRunsFirst()
+    {
+        // The software (global) threshold still runs before the revertible transforms
+        var image = LoadImage(ImageResources.autocrop_doc);
+        var options = new ScanOptions
+        {
+            BitDepth = BitDepth.BlackAndWhite,
+            BlackWhiteThresholdMode = BlackWhiteThresholdMode.Software,
+            RotateDegrees = 90
+        };
+        var result = _remotePostProcessor.PostProcess(image, options, new PostProcessingContext());
+        Assert.Contains(new RotationTransform(90), result!.TransformState.Transforms);
+        using var rendered = result.Render();
+        Assert.Equal(ImagePixelFormat.BW1, rendered.UpdateLogicalPixelFormat());
+    }
+
+    [Fact]
+    public void AdaptiveThresholdBakesRotation()
+    {
+        var image = LoadImage(ImageResources.autocrop_doc);
+        var options = new ScanOptions
+        {
+            BitDepth = BitDepth.BlackAndWhite,
+            BlackWhiteThresholdMode = BlackWhiteThresholdMode.Adaptive,
+            RotateDegrees = 90
+        };
+        int originalHeight = image.Height;
+        var result = _remotePostProcessor.PostProcess(image, options, new PostProcessingContext());
+        Assert.Empty(result!.TransformState.Transforms);
+        using var rendered = result.Render();
+        Assert.Equal(ImagePixelFormat.BW1, rendered.UpdateLogicalPixelFormat());
+        Assert.Equal(originalHeight, rendered.Width);
+    }
+
+    [Fact]
     public void DocumentCorrection()
     {
         var image = LoadImage(ImageResources.dog);

@@ -93,15 +93,19 @@ public class AutomatedScanningOptions
     public ConsoleBitDepth? BitDepth { get; set; }
 
     [Option("threshold", HelpText = "The black and white threshold to use when scanning with --bitdepth bw," +
-                                    " in the range -1000 (more white) to 1000 (more black), default 0.")]
+                                    " in the range -1000 (more white) to 1000 (more black), default 0. With the" +
+                                    " adaptive --thresholdmode it scales the local threshold instead (0 = none," +
+                                    " +/-1000 = +/-20 %).")]
     public int? BlackWhiteThreshold { get; set; }
 
-    [Option("thresholdmode", HelpText = "How --threshold is applied. \"native\" uses the scanner/driver's own" +
-                                        " threshold capability (only supported by the twain and wia drivers;" +
-                                        " falls back to software if unsupported). \"software\" always scans in" +
-                                        " grayscale and thresholds the image afterwards, which works with any" +
-                                        " driver but is slower and may reduce quality. \"auto\" (default) uses" +
-                                        " native if available, otherwise software.")]
+    [Option("thresholdmode", HelpText = "How --bitdepth bw pages are made black and white. \"adaptive\" scans in" +
+                                        " grayscale and uses a local threshold per pixel (Sauvola) after deskew" +
+                                        " and auto-crop: thin and faint strokes stay whole and a gray background" +
+                                        " becomes white; not suited to photos. Only the twain and wia drivers scan" +
+                                        " in grayscale for this. \"native\" uses the scanner/driver's own" +
+                                        " threshold capability (twain and wia only; falls back to software if" +
+                                        " unsupported). \"software\" scans in grayscale and applies one global" +
+                                        " threshold. \"auto\" (default) is currently the same as adaptive.")]
     public ConsoleThresholdMode? ThresholdMode { get; set; }
 
     [Option("brightness", HelpText = "A brightness adjustment to use when scanning, in the range -1000 (all" +
@@ -160,6 +164,24 @@ public class AutomatedScanningOptions
 
     [Option("deskew", HelpText = "Automatically deskew scanned pages.")]
     public bool Deskew { get; set; }
+
+    [Option("autocrop", HelpText = "Automatically crop scanned pages to the document, e.g. a receipt on a" +
+                                   " flatbed. See --autocropmode.")]
+    public bool AutoCrop { get; set; }
+
+    [Option("autocropmode", HelpText = "How --autocrop finds what to crop to. \"edge\" looks for the paper's edge" +
+                                       " against the scanner background. \"content\" crops to the content (the" +
+                                       " ink) plus a 4 mm margin, if the content is narrower than half an A4" +
+                                       " (105 mm), e.g. a receipt; it works when the paper and the lid are" +
+                                       " equally white, but very light content along the paper's edge can end up" +
+                                       " outside. \"auto\" (default) tries edge first and falls back to content," +
+                                       " except when scanning from a feeder.")]
+    public AutoCropMode? AutoCropMode { get; set; }
+
+    [Option("documentcorrection", HelpText = "Automatically correct the white and black points of scanned" +
+                                             " documents, e.g. to make a faint or grayish scan crisper. Has no" +
+                                             " effect on --bitdepth bw pages, which are already black and white.")]
+    public bool DocumentCorrection { get; set; }
 
     [Option("rotate", HelpText = "Rotates pages clockwise by the specified number of degrees.")]
     public double? RotateDegrees { get; set; }

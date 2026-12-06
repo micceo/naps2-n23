@@ -299,6 +299,7 @@ internal class ScanPerformer : IScanPerformer
             Quality = scanProfile.Quality,
             AutoDeskew = scanProfile.AutoDeskew,
             AutoCrop = scanProfile.AutoCrop,
+            AutoCropMode = scanProfile.AutoCropMode,
             CorrectionMode = scanProfile.DocumentCorrection ? CorrectionMode.Document : CorrectionMode.None,
             RotateDegrees = scanProfile.RotateDegrees,
             BitDepth = scanProfile.BitDepth.ToBitDepth(),
